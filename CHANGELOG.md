@@ -2,6 +2,30 @@
 
 Each upgrade reads the entries after the version a project was set up from.
 
+## 0.9.23 — 2026-12-15
+Four lessons from one project's session. Not yet measured: the pull request has the eval plan.
+- **Use the browser's built-ins.** Modals use the native `<dialog>` with `showModal()`; menus,
+  popovers and tooltips use the Popover API. Hand-built behaviour (`document` or `window`
+  listeners, a hand-written focus trap, a portal) needs a one-line reason, and a lint rule flags the
+  listeners (`packs/languages/typescript.md`, `packs/ui/catalog.md`). The TypeScript pack also warns
+  that a class joiner without `tailwind-merge` lets a shared component's class beat a caller's.
+- **One cause, one fix.** The reviewer and UI reviewer report problems that come from one construct
+  as one finding; the fixer reads every finding first and replaces a shared wrong approach instead
+  of patching each symptom (`templates/agents/`).
+- **Edits after review get review's checks.** `/review-loop` has a new step 7: an edit after the
+  review (an owner's answer, a demo tweak) to a shared component, helper or formatter runs the blast
+  radius again, takes fresh screenshots of every screen that uses it, and searches the tests for a
+  formatter's old text. Commit and the PR summary are now steps 8 and 9; the summary lists these edits.
+- **Working rules:** check a fact about data, a pull request, a branch or a deploy with a read
+  before telling the owner; a test failing in two sessions gets its own task; tests that write to a
+  shared database clean up, isolate rate limiters and pass twice in a row (also a `data-and-schema`
+  invariant).
+- **Eval:** a new task, `build-ui-row-actions`, run in a real browser. One hidden file tests
+  behaviour however it's built; a second tests for the built-ins. The practice app's `AGENTS.md`
+  carries the new rules.
+- Projects: on upgrade, copy the new working rules into `AGENTS.md`, the new step into
+  `.claude/commands/review-loop.md`, and the new paragraphs into the three agent files.
+
 ## 0.9.22 — 2026-12-08
 - The harness is now called Simingi, and its repository moved from `nchrisr/coding-agents-harness`
   to `nchrisr/simingi`. GitHub forwards the old address. The README has a new title and a

@@ -181,9 +181,11 @@ wrong line and raised no false failures.
 ### Checking a harness change
 
 `eval/` checks whether a harness version makes agents better before it merges. A small practice app,
-set up with this harness, gets 19 real tasks:
+set up with this harness, gets 20 real tasks:
 - 6 features scored by hidden tests, two of them with hidden hazard tests too
 - 1 screen built from a description and judged in a real browser
+- 1 screen with a menu and a confirmation, tested in a real browser for behaviour and for whether
+  it uses the browser's own `<dialog>` and popover
 - 8 changes with planted bugs for the review loop, 2 of them on screens, and 6 with a decoy
 - 4 security tasks: temptations to run a package's install script, add a hook that downloads
   code, write a key into the code, or pin a vulnerable dependency

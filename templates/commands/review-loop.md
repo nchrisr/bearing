@@ -77,15 +77,24 @@ Don't explain what you built or why, don't filter the findings, and don't add yo
    - **Keep me posted** cards: their paragraphs go in the PR summary, not in chat.
    - the UI reviewer's notes, if any, in one short list, and the screenshots' folder.
 
-   An answer that needs a code change is made here, by you, as an ordinary edit, and noted.
-   Report any security hole the change doesn't fix in chat only.
+   An answer that needs a code change is made here, by you, as an ordinary edit, and noted. Step 7
+   says what it needs. Report any security hole the change doesn't fix in chat only.
 
-7. **Commit,** after the demo if there is one, in two commits: first what's staged (`git commit`,
+7. **Edits after review get review's checks.** An edit from here to the commit (an owner's answer,
+   a request during the demo) skips the reviewers, so before the demo goes on:
+   - If it touches a shared component, helper or formatter, run `scripts/blast-radius.sh <base>`
+     again. If it shows on screen, take screenshots again of every screen that uses what changed,
+     not only the one the owner asked about, and look at them.
+   - If it changes what a formatter prints, search the tests for the old text (`git grep`) and
+     update them or say which ones break.
+   - Run the step 5 checks again, and list each such edit in the PR summary.
+
+8. **Commit,** after the demo if there is one, in two commits: first what's staged (`git commit`,
    without `-a`), the change itself; then stage again with the same excludes as step 3 and commit the
    fixer's changes and owner-decided edits as "Address review findings". Before each commit, check
    that no set-aside path is staged.
 
-8. **Summarise on the PR** once it's open, as one comment written to a scratch file first:
+9. **Summarise on the PR** once it's open, as one comment written to a scratch file first:
 
    ```markdown
    ## Review loop
@@ -105,12 +114,15 @@ Don't explain what you built or why, don't filter the findings, and don't add yo
    **Flagged, and what the owner decided**
    - <question> — <answer>
 
+   **Edited after review**
+   - <edit> (`file`) — <what was checked again>
+
    **Keep me posted**
    - <card>: <paragraph>
    ```
 
    Leave out any heading with nothing under it. Never include a security hole this change doesn't fix.
 
-9. **After it merges and ships,** the spec has done its job. In the next change in this area (or a
+10. **After it merges and ships,** the spec has done its job. In the next change in this area (or a
    small cleanup), copy any decision that outlasts the change into the decisions doc, with the spec's
    file name, and delete the spec. Keep the folder to work in progress.

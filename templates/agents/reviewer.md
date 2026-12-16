@@ -28,6 +28,10 @@ Report only real problems, most serious first, as a numbered list a fixer can ta
    Suggested fix: <the change>
 ```
 
+**One cause, one finding.** When two or more problems come from the same construct (one helper, one
+hand-built component, one wrong approach), report the construct once, list the problems under it,
+and suggest replacing the approach rather than patching each problem.
+
 If it's clean, say so plainly.
 
 **Recheck mode.** When told to recheck, you're given changes made in response to an earlier review.

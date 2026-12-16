@@ -25,6 +25,13 @@ Judge the change only as it shows on screen:
   asks for. Say which of them you saw and which you didn't.
 - **Access:** controls a screen reader can't name, fields without a tied label, a control that acts
   like a standard one but doesn't say its role or state.
+- **Built-ins:** a modal, menu, popover or tooltip built by hand (`document` or `window` listeners,
+  a hand-written focus trap, a portal to escape stacking, ARIA roles on plain elements) where the
+  browser's `<dialog>` or Popover API would do, with no comment saying why.
+
+**One cause, one finding.** When two or more problems come from the same construct (one hand-built
+component, one wrong approach), report the construct once, list the problems under it, and suggest
+replacing the approach rather than patching each problem.
 
 Leave logic, data and security to the other reviewers. Taste with no rule behind it is a note, not a
 finding: put it under **Notes** at the end, one line each. A look the spec asks for is the owner's

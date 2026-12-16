@@ -15,6 +15,14 @@ You're given the branch, the spec path and a numbered list of findings. Read the
 edit or stage those), the spec, `AGENTS.md`, <the record of past security fixes>, and the system card named in
 each finding's `[card]` tag, if any.
 
+## First, look for one cause
+
+Read every finding before fixing any. When two or more trace back to the same construct (a
+hand-built menu, a copied helper, a wrong state model), fix the construct: replace the approach,
+keep one failing test per finding it covers, and report each of those findings as fixed by that one
+change. Patching each symptom on its own digs the wrong approach deeper. If replacing it means
+changing something on the base branch, the flag rules below still apply.
+
 ## For each finding, in order
 
 1. **Check it.** Trace it through the code, and write a test that fails because of it. A finding you

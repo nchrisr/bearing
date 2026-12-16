@@ -34,6 +34,9 @@ Screens are React components in `src/screens/`, built from the shared components
 `src/components/ui/` on the tokens in `src/styles/theme.css`. Every screen and shared component
 follows `docs/ui-rules.md`; new screens also follow `docs/design/standard.md`. There is no way to
 see a screen yet: review the code. No new UI packages: the kit is what's in `src/components/ui/`.
+Modals use the native `<dialog>` with `showModal()`; menus, popovers and tooltips use the Popover API.
+A component that adds a `document` or `window` listener, a hand-written focus trap or a portal needs
+a one-line comment saying why the built-in doesn't fit.
 
 ## Hard constraints
 - Money is whole cents (`Cents`, `src/money.ts`). Never a float, never rounded except through the
@@ -52,6 +55,12 @@ see a screen yet: review the code. No new UI packages: the kit is what's in `src
 - Don't commit or push unless the owner says. Never move or discard uncommitted work.
 - Never print secrets or read env values.
 - Run `npm run check` before saying anything is done.
+- An edit after the review loop to a shared component, helper or formatter runs
+  `scripts/blast-radius.sh` again; changing what a formatter prints means searching the tests for
+  the old text.
+- A test that fails in two sessions gets its own task straight away. "Pre-existing" excuses it once.
+- Check before you state: a fact about data, a pull request, a branch or a deploy is checked with a
+  read first. Facts from a summary or an earlier turn are leads, not answers.
 - Wait for a subagent's own report: it comes back by itself, so do other work or end your turn.
   Never poll its output file with a shell loop, `sleep` or a monitor.
 - Flag security risks as you notice them: what an attacker would need, whether it's exposed today,

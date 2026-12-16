@@ -47,6 +47,30 @@ The plain-loop override has no clean lint rule; the reviewer checks it (more tha
 - Floating-point money: round at the edges, never compare with `===`.
 - Dates: `new Date('2026-01-02')` is UTC midnight, which shows as the day before in the Americas.
 - Every async button: what happens on a second click while the first is running? (state and timing)
+- A modal, menu, popover or tooltip built by hand: `role="dialog"`, `aria-modal` or `role="menu"` on
+  a plain element, `createPortal` next to `aria-modal`, or `document` or `window` listeners for
+  `keydown`, `pointerdown` or `mousedown` inside a component. See "Use the browser's built-ins".
+- A class joiner that doesn't resolve Tailwind conflicts (`clsx` alone, a template string): a class
+  added to a shared component's base classes silently beats a caller's class of the same kind. Join
+  with `tailwind-merge` (the usual `cn()` helper).
+
+## Use the browser's built-ins (React and plain DOM)
+- **Modals:** the native `<dialog>`, opened with `showModal()`. It traps focus, sits above every
+  stacking context, closes on Escape and returns focus to what opened it. To refuse Escape while a
+  write is in flight, call `preventDefault()` on its `cancel` event. Chrome closes anyway on a second
+  Escape with no click between them, so handle `close` too.
+- **Menus, popovers and tooltips:** the Popover API (the `popover` attribute, `popovertarget` on the
+  button). Click-outside, Escape and the top layer come with it.
+- If the built-in lacks something the screen needs, use the project's kit primitive (Radix, Base UI).
+  Hand-built behaviour (a `document` or `window` listener, a hand-written focus trap, a portal to
+  escape stacking) needs a one-line comment saying why neither fits.
+- Lint for it in components, with that comment as the disable reason:
+  ```js
+  'no-restricted-syntax': ['error', {
+    selector: "CallExpression[callee.object.name=/^(document|window)$/][callee.property.name='addEventListener']",
+    message: 'Use <dialog> or the Popover API. If neither fits, disable this line and say why.',
+  }],
+  ```
 
 ## Dependencies (the `dependencies` card)
 - **Lock file:** commit `package-lock.json` (or `pnpm-lock.yaml`). Install with `npm ci` (or

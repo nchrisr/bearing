@@ -1,0 +1,22 @@
+{
+  "name": "simingi",
+  "owner": { "name": "nchrisr" },
+  "metadata": {
+    "description": "Simingi, the coding agents harness",
+    "version": "0.9.22"
+  },
+  "plugins": [
+    {
+      "name": "simingi",
+      "description": "Set up, upgrade and report findings for the Simingi coding agents harness. The harness itself is still read through your locked source file.",
+      "source": {
+        "source": "github",
+        "repo": "nchrisr/simingi",
+        "ref": "main",
+        "sha": "7dc67171b10f9b4d20f32badd0a99d49f4001d85"
+      },
+      "category": "development",
+      "homepage": "https://github.com/nchrisr/simingi"
+    }
+  ]
+}

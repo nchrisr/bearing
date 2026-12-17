@@ -1,0 +1,8 @@
+{
+  "name": "simingi",
+  "description": "Set up, upgrade and report findings for the Simingi coding agents harness",
+  "version": "0.9.22",
+  "author": { "name": "nchrisr" },
+  "homepage": "https://github.com/nchrisr/simingi",
+  "license": "See LICENSE"
+}

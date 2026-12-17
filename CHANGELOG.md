@@ -2,6 +2,26 @@
 
 Each upgrade reads the entries after the version a project was set up from.
 
+## 0.9.24 — 2026-12-17
+One lesson from one project's session: the owner, not the review, kept finding screens that didn't
+match the rest of the app. Not yet measured.
+- **Approved screens.** The design standard has a new list of screens the owner has approved, and
+  two new rules: 17, a page uses a wide screen; 18, a changed screen belongs with the approved ones
+  and keeps its layout pattern unless the owner asked to change it (`templates/design-standard.md`).
+  Setup fills the list with screens the owner says already look right.
+- **The UI reviewer compares.** It gets screenshots of the approved screens beside the changed ones,
+  and asks "does this belong with these?" as well as "does it follow the standard?". Removing shared
+  chrome (a header, a menu) means listing where each of its controls went; a lost control is a
+  finding (`templates/agents/ui-reviewer.md`).
+- **`/review-loop`:** step 2 screenshots the approved screens too; step 6 lists differences from them
+  before a demo; step 7 runs the UI reviewer again for any visible edit after review.
+- **Working rule: look before you demo.** Screenshots of every changed screen beside the nearest
+  approved one, differences fixed or named in the demo message; a changed layout pattern is a
+  question.
+- Projects: on upgrade, add rules 17 and 18 and an "Approved screens" section to
+  `docs/design/standard.md` (ask the owner which screens go in it), and copy the new paragraphs into
+  `.claude/agents/ui-reviewer.md`, `.claude/commands/review-loop.md` and `AGENTS.md`.
+
 ## 0.9.23 — 2026-12-15
 Four lessons from one project's session. Not yet measured: the pull request has the eval plan.
 - **Use the browser's built-ins.** Modals use the native `<dialog>` with `showModal()`; menus,

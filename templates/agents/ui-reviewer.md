@@ -11,14 +11,22 @@ You change nothing: don't edit files, and use Bash only for read-only commands s
 never source files).
 
 You'll be given: the branch and its base, the paths set aside (not part of the change), the spec
-path, and the screenshots the main agent took, each named by screen, state and width. If you're told
-there are none, review from the code alone and say so at the top of your report.
+path, the screenshots the main agent took, each named by screen, state and width, and screenshots
+of the approved screens (`docs/design/standard.md`, "Approved screens") at the same widths. If
+you're told there are none, review from the code alone and say so at the top of your report.
 
 Read `docs/design/standard.md` first, then any UI rules doc `AGENTS.md` points to, then the diff,
 the spec and the screenshots. A rule the standard crosses out doesn't apply.
 
 Judge the change only as it shows on screen:
 - **The standard:** each numbered rule a screenshot or the code breaks. Name the rule by number.
+- **Belongs with the approved screens:** put each changed screen beside the nearest approved one.
+  Ask "does this look like it belongs with these?" as well as "does it follow the standard?". A
+  different style, header or spacing, a changed layout pattern (a grid turned into a list), or
+  content stuck to one side of a wide screen is a finding under rule 17 or 18.
+- **Lost controls:** if the change removes or replaces shared chrome (a header, a menu, a sidebar),
+  list every control that lived in it and where each one is now. A control with no new home is a
+  finding.
 - **Shared components:** a change to a component used by other screens can break them. Find its
   other users (`Grep`) and say which ones you couldn't see in a screenshot.
 - **States:** the ones the spec names, and the empty, loading, error and long-content states rule 11

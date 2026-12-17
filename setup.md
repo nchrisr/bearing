@@ -127,7 +127,8 @@ that says nothing specific to this project should be cut or rewritten.
 - **Screens** (only if the project has any):
   - **`docs/design/standard.md`** from `<harness>/templates/design-standard.md`. Cross out, with a
     reason, any rule that doesn't fit; keep "Learned in this project" empty until the owner's picks
-    fill it.
+    fill it. Under "Approved screens", list the screens the owner says already look right; add
+    each one the owner approves in a demo from then on.
   - **In `AGENTS.md`, a Screens section:** the UI kit and where shared components live; how to see a
     screen (the exact command and URL, or "no way yet"); that new screens and mockups follow
     `docs/design/standard.md`; and that kits not already in the project come from

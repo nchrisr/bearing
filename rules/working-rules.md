@@ -39,6 +39,12 @@ Copied into a project's `AGENTS.md` at setup, adapted to its words.
 - **Tests that write to a shared database clean up after themselves.** They record every row they
   create and delete it, checking the delete worked. They isolate or reset any rate limiter they
   hit. The suite passes twice in a row on the same database.
+- **Look before you demo.** Before showing the owner a screen or mockup, take screenshots of every
+  screen you changed, at desktop and phone width, and put each beside the nearest screen the owner
+  already approved (`docs/design/standard.md`, "Approved screens"). List the differences in look and
+  layout. Anything not asked for is fixed, or named in the demo message. A redesign keeps a screen's
+  layout pattern unless the owner asked to change it: a changed pattern is a question, not a
+  surprise. Removing shared chrome (a header, a menu): say where each of its controls went.
 - After restarting a server, prove it restarted before asking for a retest.
 - Never run git commands that move or discard uncommitted work without saying so first.
 - When a change needs someone else to act, end with numbered steps: exact commands and buttons,

@@ -63,6 +63,18 @@ minimal.
     fix it.
 16. **No leftover scaffolding.** No placeholder text, default framework styling, or unstyled native
     controls next to styled ones.
+17. **Uses a wide screen.** At desktop width, content doesn't sit in a narrow column on one side
+    with empty space beside it, unless the approved screens do the same.
+18. **Belongs with the approved screens.** A changed screen looks like it comes from the same app
+    as the approved screens below: the same style, header, spacing and layout patterns. A redesign
+    keeps a screen's layout pattern (a card grid stays a grid) unless the owner asked to change it.
+
+## Approved screens
+
+The screens the owner has approved in a demo: the reference a new or changed screen must look like
+it belongs with. One line each, added when the owner approves one.
+
+- <screen: how to reach it (URL or steps), state, date approved>
 
 ## Learned in this project
 

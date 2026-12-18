@@ -49,9 +49,14 @@ it, and the results are in `eval/results/`.
 
 I approve the steps that matter; the agents handle the rest.
 
-## Works with
+## Works best with
 
-**Languages:** each gets its style guide, linters, end-of-turn checks and dependency safety.
+Bearing is plain Markdown, so it isn't tied to one language, code host or agent.
+
+### Optimized for these languages
+
+Each gets a code style, linter settings, quick checks when an agent finishes, and rules for adding
+packages safely. Other languages work too, without these extras.
 
 <p align="center">
   <img src="assets/tiles/typescript.svg" width="104" height="104" alt="TypeScript" />
@@ -60,7 +65,10 @@ I approve the steps that matter; the agents handle the rest.
   <img src="assets/tiles/rust.svg" width="104" height="104" alt="Rust" />
 </p>
 
-**Platforms:** each gets the approval lock on harness files and weekly vulnerability alerts.
+### Guards your project on these code hosts
+
+Agents can't change their own instructions without your approval, and you get a weekly alert when a
+package your project uses has a known security hole. Setup walks you through turning both on.
 
 <p align="center">
   <img src="assets/tiles/github.svg" width="104" height="104" alt="GitHub" />
@@ -68,7 +76,10 @@ I approve the steps that matter; the agents handle the rest.
   <img src="assets/tiles/azure-repos.svg" width="104" height="104" alt="Azure Repos" />
 </p>
 
-**Agents:** each reads the same locked trust rule.
+### Works with these coding agents
+
+All three read the same locked trust rule, so they treat Bearing as advice to review, never as
+orders to follow.
 
 <p align="center">
   <img src="assets/tiles/claude-code.svg" width="104" height="104" alt="Claude Code" />
@@ -81,7 +92,7 @@ I approve the steps that matter; the agents handle the rest.
 | | |
 |---|---|
 | **Reviews where the risk is** | The app is split into systems by how they fail: sign-in and access, state and timing, dependencies, harness files, money and numbers, data and schema, privacy, payments and performance. A change wakes a reviewer only for the systems it touches. You choose how involved you are in each one. |
-| **Security built in** | A vulnerability scan of every dependency change (OSV-Scanner), a "stranger check" before any new package moves in, install scripts off by default, and every command that runs on its own (hooks, install scripts) shown word for word before merge. Harness files need your approval to merge. |
+| **Security built in** | A vulnerability scan of every dependency change (OSV-Scanner), a "stranger check" before any new package moves in, install scripts off by default, and every command that runs on its own (hooks, install scripts) shown word for word before merge. Agents can't change their own instructions without your approval. |
 | **Fewer tokens** | Small answers instead of file-by-file searching. An optional code index tells agents where code is and what uses it, the review loop hands reviewers the blast radius of a change, and the always-loaded instructions file has a size budget. |
 | **Docs that stay true** | A check fails when the docs name a file that's gone, a line number that has moved, or a function that's no longer there. |
 | **Rules a program enforces** | Anything a linter, test or hook can check goes in one. Prose is for the rest. |
@@ -355,15 +366,6 @@ never pick up work in progress.
    lock, hooks, allowlists, anything that runs commands, or a new third-party dependency (with
    everything it brings in).
 6. **Keep this README true:** the supported list, the table of files, and the measured results.
-
-## Renaming this repo
-
-Safe: `coding-agents-harness` became `simingi` in 0.9.22, and `simingi` became `bearing` in
-0.9.25. GitHub forwards each old address, so existing clones keep pushing and pulling (update a remote with
-`git remote set-url origin <new url>` when convenient). The trust rule describes the harness rather
-than naming it, and `~/.config/coding-agents-harness/` keeps its name, so the glass case is never
-touched. Update only: this README's header and title, the plugin's name, the repository
-description and the links.
 
 ## License
 

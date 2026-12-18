@@ -216,6 +216,21 @@ Each write-up has the details, caveats and per-task numbers.
 
 ## Quick start
 
+**On Claude Code**, you can install it as a plugin instead of giving it a path:
+
+```
+/plugin marketplace add nchrisr/simingi
+/plugin install simingi@simingi
+```
+
+The plugin always comes from the latest `main`. Then say "Set up this project with Simingi." To
+get new releases without asking, turn on auto-update once: `/plugin` → Marketplaces → simingi →
+auto-update (it's off by default for plugins outside Anthropic's own). Setup still asks you to clone
+the repo the first time, because agents read the harness through your locked `source` file, not
+from the plugin's folder.
+
+**On any agent** (Claude Code, Codex, Gemini CLI or another):
+
 1. **Clone this repo's `main` branch** anywhere on your machine:
    `git clone -b main https://github.com/nchrisr/simingi.git ~/simingi`
    `main` holds released versions; `develop` is work in progress.
@@ -304,6 +319,7 @@ harness that installs its own safety rule could install a weaker one.
 | `CHANGELOG.md` | What changed in each version, so an upgrade can say what's new. |
 | `CONTRIBUTING.md` | How to send a finding or a change. |
 | `SECURITY.md` | How to report a security problem privately. |
+| `.claude-plugin/`, `skills/` | The Claude Code plugin: where it installs from, and short skills that send the agent to `setup.md`, `upgrade.md` and `finding.md` through your `source` file. |
 | `LICENSE` | MIT. |
 
 ## Changing this repo

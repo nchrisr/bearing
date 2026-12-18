@@ -2,6 +2,12 @@
 
 Each upgrade reads the entries after the version a project was set up from.
 
+## 0.9.29 — 2026-12-18
+- **Plugin installs over HTTPS.** The marketplace named the plugin's repository as `nchrisr/bearing`,
+  which Claude Code fetches over SSH, so installing or updating failed for anyone without GitHub SSH
+  keys. It now uses `https://github.com/nchrisr/bearing.git`.
+- Projects: nothing changes.
+
 ## 0.9.28 — 2026-12-18
 - **⚠ Trust rule change: the glass case moves to `~/.config/bearing/`.** The rule's text now names
   `~/.config/bearing/source` instead of `~/.config/coding-agents-harness/source`, and so do

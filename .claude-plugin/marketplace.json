@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Bearing, the coding agents harness",
-    "version": "0.9.28"
+    "version": "0.9.29"
   },
   "plugins": [
     {
@@ -13,7 +13,7 @@
       "description": "Set up, upgrade and report findings for the Bearing coding agents harness. The harness itself is still read through your locked source file.",
       "source": {
         "source": "git-subdir",
-        "url": "nchrisr/bearing",
+        "url": "https://github.com/nchrisr/bearing.git",
         "path": "plugins/bearing",
         "ref": "main"
       },

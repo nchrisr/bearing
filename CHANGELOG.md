@@ -2,6 +2,14 @@
 
 Each upgrade reads the entries after the version a project was set up from.
 
+## 0.9.27 — 2026-12-18
+- **The plugin moves to `plugins/bearing/`.** Anthropic's plugin directory scans the whole folder
+  it is given, and the repository root holds the eval's code and package files, which the
+  directory takes only from verified organizations. The plugin folder now holds only what the
+  plugin needs: its manifest, icon, three skills, a README and the license. The marketplace
+  installs that folder from `main`, so an install no longer copies the whole harness.
+- Projects: nothing changes. Installed plugins update as usual.
+
 ## 0.9.26 — 2026-12-18
 - **Plugin icon.** `.claude-plugin/icon.png`, the cairn mark on a light background, for the
   listing in Anthropic's plugin directory.

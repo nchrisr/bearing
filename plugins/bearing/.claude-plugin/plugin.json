@@ -1,8 +1,10 @@
 {
   "name": "bearing",
   "description": "Set up, upgrade and report findings for the Bearing coding agents harness",
-  "version": "0.9.26",
-  "author": { "name": "nchrisr" },
+  "version": "0.9.27",
+  "author": {
+    "name": "nchrisr"
+  },
   "homepage": "https://github.com/nchrisr/bearing",
-  "license": "See LICENSE"
+  "license": "MIT"
 }

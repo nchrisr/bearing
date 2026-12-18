@@ -12,8 +12,7 @@
       "source": {
         "source": "github",
         "repo": "nchrisr/simingi",
-        "ref": "main",
-        "sha": "7dc67171b10f9b4d20f32badd0a99d49f4001d85"
+        "ref": "main"
       },
       "category": "development",
       "homepage": "https://github.com/nchrisr/simingi"

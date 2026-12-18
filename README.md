@@ -339,7 +339,7 @@ harness that installs its own safety rule could install a weaker one.
 | `CHANGELOG.md` | What changed in each version, so an upgrade can say what's new. |
 | `CONTRIBUTING.md` | How to send a finding or a change. |
 | `SECURITY.md` | How to report a security problem privately. |
-| `.claude-plugin/`, `skills/` | The Claude Code plugin: where it installs from, and short skills that send the agent to `setup.md`, `upgrade.md` and `finding.md` through your `source` file. |
+| `.claude-plugin/`, `plugins/bearing/` | The Claude Code plugin: the marketplace it installs from, and the plugin itself, with short skills that send the agent to `setup.md`, `upgrade.md` and `finding.md` through your `source` file. |
 | `LICENSE` | MIT. |
 
 ## Changing this repo

@@ -19,7 +19,7 @@ In Claude Code:
 ## What it reads and sends
 
 The skills hold no harness content and run no code. Each one tells Claude to read your locked
-`~/.config/coding-agents-harness/source` file, which names where you get Bearing from (your own
+`~/.config/bearing/source` file, which names where you get Bearing from (your own
 clone, or the GitHub repository), and to read the harness from there. If that file is missing,
 setup stops and walks you through the one-time owner steps in `trust-rule.md` from
 https://github.com/nchrisr/bearing. Claude never creates, edits or locks those files itself.

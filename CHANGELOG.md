@@ -2,6 +2,13 @@
 
 Each upgrade reads the entries after the version a project was set up from.
 
+## 0.9.26 — 2026-12-18
+- **Plugin icon.** `.claude-plugin/icon.png`, the cairn mark on a light background, for the
+  listing in Anthropic's plugin directory.
+- Projects: nothing changes. If you renamed or moved your local copy of the harness, update `path`
+  in your locked `source` file the next time you open the glass case, or agents will read a fresh
+  copy from `url` instead.
+
 ## 0.9.25 — 2026-12-18
 - **Bearing.** The harness is now called Bearing, and its repository moves from `nchrisr/simingi`
   to `nchrisr/bearing`. GitHub forwards the old address. The README opens with a header (a cairn

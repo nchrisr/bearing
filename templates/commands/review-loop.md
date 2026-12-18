@@ -40,10 +40,11 @@ Don't explain what you built or why, don't filter the findings, and don't add yo
    - if the change shows on screen (a screen, a shared component, styles or theme) and the project
      has `docs/design/standard.md`: first take screenshots yourself, the way `AGENTS.md` says to see
      a screen, of each screen the change touches, in the states the spec names, at desktop and phone
-     width (1280 and 390 pixels), saved outside the repo. Then start the `ui-reviewer` subagent with
-     only: the branch and base, the set-aside paths, the spec path and the screenshot paths, each
-     named by screen, state and width. If `AGENTS.md` gives no way to see a screen, tell it there are
-     no screenshots.
+     width (1280 and 390 pixels), saved outside the repo. Take the approved screens the standard
+     lists the same way, at both widths. Then start the `ui-reviewer` subagent with only: the branch
+     and base, the set-aside paths, the spec path and the screenshot paths, each named by screen,
+     state and width, the approved ones marked as such. If `AGENTS.md` gives no way to see a screen,
+     tell it there are no screenshots.
 
    If `harness-files` is touched, also run `scripts/hooks-diff.sh --exclude <path> … <base>` yourself and keep its output
    unchanged for step 6; pass it to that card's system reviewer too. If `dependencies` is touched, do
@@ -76,16 +77,29 @@ Don't explain what you built or why, don't filter the findings, and don't add yo
      time, with what happens either way.
    - **Keep me posted** cards: their paragraphs go in the PR summary, not in chat.
    - the UI reviewer's notes, if any, in one short list, and the screenshots' folder.
+   - before a demo, the differences in look and layout you see between the latest screenshots and
+     the approved screens that the spec didn't ask for. Fix them first, or name them here.
 
-   An answer that needs a code change is made here, by you, as an ordinary edit, and noted.
-   Report any security hole the change doesn't fix in chat only.
+   An answer that needs a code change is made here, by you, as an ordinary edit, and noted. Step 7
+   says what it needs. Report any security hole the change doesn't fix in chat only.
 
-7. **Commit,** after the demo if there is one, in two commits: first what's staged (`git commit`,
+7. **Edits after review get review's checks.** An edit from here to the commit (an owner's answer,
+   a request during the demo) skips the reviewers, so before the demo goes on:
+   - If it touches a shared component, helper or formatter, run `scripts/blast-radius.sh <base>`
+     again.
+   - If it shows on screen, take screenshots again of every screen that uses what changed, not only
+     the one the owner asked about, and of the approved screens, and start the `ui-reviewer` again
+     with the same brief as step 2. Fix what it finds before the demo, or name it in the demo message.
+   - If it changes what a formatter prints, search the tests for the old text (`git grep`) and
+     update them or say which ones break.
+   - Run the step 5 checks again, and list each such edit in the PR summary.
+
+8. **Commit,** after the demo if there is one, in two commits: first what's staged (`git commit`,
    without `-a`), the change itself; then stage again with the same excludes as step 3 and commit the
    fixer's changes and owner-decided edits as "Address review findings". Before each commit, check
    that no set-aside path is staged.
 
-8. **Summarise on the PR** once it's open, as one comment written to a scratch file first:
+9. **Summarise on the PR** once it's open, as one comment written to a scratch file first:
 
    ```markdown
    ## Review loop
@@ -105,12 +119,15 @@ Don't explain what you built or why, don't filter the findings, and don't add yo
    **Flagged, and what the owner decided**
    - <question> — <answer>
 
+   **Edited after review**
+   - <edit> (`file`) — <what was checked again>
+
    **Keep me posted**
    - <card>: <paragraph>
    ```
 
    Leave out any heading with nothing under it. Never include a security hole this change doesn't fix.
 
-9. **After it merges and ships,** the spec has done its job. In the next change in this area (or a
+10. **After it merges and ships,** the spec has done its job. In the next change in this area (or a
    small cleanup), copy any decision that outlasts the change into the decisions doc, with the spec's
    file name, and delete the spec. Keep the folder to work in progress.

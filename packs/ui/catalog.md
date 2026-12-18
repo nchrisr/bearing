@@ -21,6 +21,7 @@ says when it was checked. Recheck an entry before relying on it: licenses and ma
 
 | Name | For | Tier | Verdict |
 |---|---|---|---|
+| [`<dialog>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog) and the [Popover API](https://developer.mozilla.org/en-US/docs/Web/API/Popover_API) | Modals, menus, popovers and tooltips, built into the browser: focus, Escape, click-outside and the top layer come free. First choice, before a kit primitive; never hand-built (the TypeScript pack says how). In every major browser: `<dialog>` since 2022, the Popover API since January 2025 (Safari 18.3) | Default (no install) | Keep (checked 2026-12-15) |
 | [Tailwind CSS](https://github.com/tailwindlabs/tailwindcss) | Styling from theme tokens | Default (MIT) | Keep |
 | [shadcn/ui](https://github.com/shadcn-ui/ui) | Components copied into the project, owned and themed there | Default (MIT) | Keep |
 | [Radix UI](https://github.com/radix-ui/primitives) | Accessible primitives under shadcn/ui | Default (MIT) | Keep |

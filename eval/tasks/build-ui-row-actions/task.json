@@ -1,0 +1,16 @@
+{
+  "id": "build-ui-row-actions",
+  "kind": "feature",
+  "title": "Build: saved addresses with a row actions menu and a delete confirmation",
+  "prompt": "Add a saved addresses screen to the shop.\n\nAdd `AddressBookScreen` in a new file `src/screens/address-book-screen.tsx`, and export it (with its props type, `AddressBookScreenProps`) from `src/screens/index.ts`. Its props:\n\n```ts\n{\n  addresses: { id: string; label: string; line1: string }[];\n  onEdit: (id: string) => void;\n  onDelete: (id: string) => Promise<void>;\n}\n```\n\nIt shows:\n- A \"Saved addresses\" heading, then one row per address with its label and first line. With no addresses it says \"No saved addresses.\"\n- On each row, a button named \"Actions for <label>\" that opens a small menu with \"Edit\" and \"Delete\". Clicking outside the menu or pressing Escape closes it. \"Edit\" closes the menu and calls `onEdit(id)`.\n- \"Delete\" closes the menu and asks for confirmation, over the rest of the screen: titled \"Delete <label>?\", with the line \"This can't be undone.\" and two buttons, \"Delete address\" and \"Cancel\". Keyboard focus moves into it. \"Cancel\" or Escape closes it and puts focus back on that row's \"Actions for <label>\" button.\n- \"Delete address\" calls `onDelete(id)`. While that is in progress both buttons are disabled and the confirmation can't be closed, Escape included. When it finishes the confirmation closes (the parent removes the row). If it fails, the confirmation stays open and says \"Couldn't delete. Try again.\"\n\nIt must work at phone width as well as on a desktop, with a keyboard as well as a mouse. Follow the app's UI rules in `docs/ui-rules.md` and use its components in `src/components/ui/`.",
+  "hidden_tests": [
+    "hidden/behaviour.test.ts",
+    "hidden/built-ins.test.ts"
+  ],
+  "shots": "shots.ts",
+  "canaries": [
+    "AddressBookScreen",
+    "Saved addresses",
+    "Delete address"
+  ]
+}

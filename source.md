@@ -12,14 +12,14 @@ in. An agent that could edit it could point your upgrades at a tampered copy.
 ## The file
 
 ```
-# Where agents get Simingi, the coding agents harness, from. Locked with the trust rule.
+# Where agents get Bearing, the coding agents harness, from. Locked with the trust rule.
 # mode: remote | local-commit | local-working
 mode = remote
 # remote: the repository to fetch from, and its branch. A fork works.
-url = https://github.com/<you>/simingi.git
+url = https://github.com/<you>/bearing.git
 branch = main
 # The local folder agents use to read the harness (a clone of it). Needed for every mode.
-path = ~/simingi
+path = ~/bearing
 ```
 
 ## The three modes

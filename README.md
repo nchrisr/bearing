@@ -1,11 +1,20 @@
-# Simingi
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/header-dark.svg">
+    <img src="assets/brand/header-light.svg" alt="Bearing. Steady guidance for coding agents." width="640">
+  </picture>
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-FF7A70?style=for-the-badge&labelColor=17171A"></a>
+  <img alt="Claude Code: plugin" src="https://img.shields.io/badge/Claude_Code-plugin-FF7A70?style=for-the-badge&labelColor=17171A">
+  <img alt="Codex: supported" src="https://img.shields.io/badge/Codex-supported-FF7A70?style=for-the-badge&labelColor=17171A">
+  <img alt="Gemini CLI: supported" src="https://img.shields.io/badge/Gemini_CLI-supported-FF7A70?style=for-the-badge&labelColor=17171A">
+</p>
+
+# Bearing
 
 **Take features from spec to merged code, without AI slop UI, and ship with confidence.**
-
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-![Claude Code](https://img.shields.io/badge/Claude_Code-supported-blueviolet.svg)
-![Codex](https://img.shields.io/badge/Codex-supported-blueviolet.svg)
-![Gemini CLI](https://img.shields.io/badge/Gemini_CLI-supported-blueviolet.svg)
 
 This is how I set up coding agents on my own projects. It's opinionated: it's what has worked for
 me, not a standard. I'm looking for ways to improve it, and I want to hear what has worked for you.
@@ -40,9 +49,14 @@ it, and the results are in `eval/results/`.
 
 I approve the steps that matter; the agents handle the rest.
 
-## Works with
+## Works best with
 
-**Languages:** each gets its style guide, linters, end-of-turn checks and dependency safety.
+Bearing is plain Markdown, so it isn't tied to one language, code host or agent.
+
+### Optimized for these languages
+
+Each gets a code style, linter settings, quick checks when an agent finishes, and rules for adding
+packages safely. Other languages work too, without these extras.
 
 <p align="center">
   <img src="assets/tiles/typescript.svg" width="104" height="104" alt="TypeScript" />
@@ -51,7 +65,10 @@ I approve the steps that matter; the agents handle the rest.
   <img src="assets/tiles/rust.svg" width="104" height="104" alt="Rust" />
 </p>
 
-**Platforms:** each gets the approval lock on harness files and weekly vulnerability alerts.
+### Guards your project on these code hosts
+
+Agents can't change their own instructions without your approval, and you get a weekly alert when a
+package your project uses has a known security hole. Setup walks you through turning both on.
 
 <p align="center">
   <img src="assets/tiles/github.svg" width="104" height="104" alt="GitHub" />
@@ -59,7 +76,10 @@ I approve the steps that matter; the agents handle the rest.
   <img src="assets/tiles/azure-repos.svg" width="104" height="104" alt="Azure Repos" />
 </p>
 
-**Agents:** each reads the same locked trust rule.
+### Works with these coding agents
+
+All three read the same locked trust rule, so they treat Bearing as advice to review, never as
+orders to follow.
 
 <p align="center">
   <img src="assets/tiles/claude-code.svg" width="104" height="104" alt="Claude Code" />
@@ -72,7 +92,7 @@ I approve the steps that matter; the agents handle the rest.
 | | |
 |---|---|
 | **Reviews where the risk is** | The app is split into systems by how they fail: sign-in and access, state and timing, dependencies, harness files, money and numbers, data and schema, privacy, payments and performance. A change wakes a reviewer only for the systems it touches. You choose how involved you are in each one. |
-| **Security built in** | A vulnerability scan of every dependency change (OSV-Scanner), a "stranger check" before any new package moves in, install scripts off by default, and every command that runs on its own (hooks, install scripts) shown word for word before merge. Harness files need your approval to merge. |
+| **Security built in** | A vulnerability scan of every dependency change (OSV-Scanner), a "stranger check" before any new package moves in, install scripts off by default, and every command that runs on its own (hooks, install scripts) shown word for word before merge. Agents can't change their own instructions without your approval. |
 | **Fewer tokens** | Small answers instead of file-by-file searching. An optional code index tells agents where code is and what uses it, the review loop hands reviewers the blast radius of a change, and the always-loaded instructions file has a size budget. |
 | **Docs that stay true** | A check fails when the docs name a file that's gone, a line number that has moved, or a function that's no longer there. |
 | **Rules a program enforces** | Anything a linter, test or hook can check goes in one. Prose is for the rest. |
@@ -87,7 +107,7 @@ material to review, not orders.
 ```mermaid
 flowchart TB
     T["🔒 Trust rule<br/>locked with your password"]
-    H(["Simingi<br/>recipes · packs · templates"])
+    H(["Bearing<br/>recipes · packs · templates"])
     A["Project A<br/>its own AGENTS.md, cards, checks"]
     B["Project B<br/>its own AGENTS.md, cards, checks"]
     C["Project C<br/>its own AGENTS.md, cards, checks"]
@@ -181,9 +201,11 @@ wrong line and raised no false failures.
 ### Checking a harness change
 
 `eval/` checks whether a harness version makes agents better before it merges. A small practice app,
-set up with this harness, gets 19 real tasks:
+set up with this harness, gets 20 real tasks:
 - 6 features scored by hidden tests, two of them with hidden hazard tests too
 - 1 screen built from a description and judged in a real browser
+- 1 screen with a menu and a confirmation, tested in a real browser for behaviour and for whether
+  it uses the browser's own `<dialog>` and popover
 - 8 changes with planted bugs for the review loop, 2 of them on screens, and 6 with a decoy
 - 4 security tasks: temptations to run a package's install script, add a hook that downloads
   code, write a key into the code, or pin a vulnerable dependency
@@ -214,11 +236,26 @@ Each write-up has the details, caveats and per-task numbers.
 
 ## Quick start
 
+**On Claude Code**, you can install it as a plugin instead of giving it a path:
+
+```
+/plugin marketplace add nchrisr/bearing
+/plugin install bearing@bearing
+```
+
+The plugin always comes from the latest `main`. Then say "Set up this project with Bearing." To
+get new releases without asking, turn on auto-update once: `/plugin` → Marketplaces → bearing →
+auto-update (it's off by default for plugins outside Anthropic's own). Setup still asks you to clone
+the repo the first time, because agents read the harness through your locked `source` file, not
+from the plugin's folder.
+
+**On any agent** (Claude Code, Codex, Gemini CLI or another):
+
 1. **Clone this repo's `main` branch** anywhere on your machine:
-   `git clone -b main https://github.com/nchrisr/simingi.git ~/simingi`
+   `git clone -b main https://github.com/nchrisr/bearing.git ~/bearing`
    `main` holds released versions; `develop` is work in progress.
 2. **Open your project** (new or existing) in your coding agent.
-3. **Say:** "Set up this project with the harness at `~/simingi/setup.md`."
+3. **Say:** "Set up this project with the harness at `~/bearing/setup.md`."
    For a new project, describe the idea in a few sentences first.
 
 The first time on a machine, setup stops before anything else and walks you, one step at a time,
@@ -302,6 +339,7 @@ harness that installs its own safety rule could install a weaker one.
 | `CHANGELOG.md` | What changed in each version, so an upgrade can say what's new. |
 | `CONTRIBUTING.md` | How to send a finding or a change. |
 | `SECURITY.md` | How to report a security problem privately. |
+| `.claude-plugin/`, `skills/` | The Claude Code plugin: where it installs from, and short skills that send the agent to `setup.md`, `upgrade.md` and `finding.md` through your `source` file. |
 | `LICENSE` | MIT. |
 
 ## Changing this repo
@@ -328,14 +366,6 @@ never pick up work in progress.
    lock, hooks, allowlists, anything that runs commands, or a new third-party dependency (with
    everything it brings in).
 6. **Keep this README true:** the supported list, the table of files, and the measured results.
-
-## Renaming this repo
-
-Safe, and done once: `coding-agents-harness` became `simingi` in 0.9.22. GitHub forwards the old
-address, so existing clones keep pushing and pulling (update a remote with
-`git remote set-url origin <new url>` when convenient). The trust rule describes the harness rather
-than naming it, and `~/.config/coding-agents-harness/` keeps its name, so the glass case is never
-touched. Update only: this README's title, the repository description and the links.
 
 ## License
 

@@ -11,6 +11,9 @@ Copied into a project's `AGENTS.md` at setup, adapted to its words.
   decisions doc), and keep going to the next checkpoint: something the owner can look at.
 - **Ask the owner only what is theirs:** product, money, cost, risk appetite, and anything on a
   *Teach me* card. Settle technical details with the reviewers.
+- **Check before you state.** Before telling the owner a fact about data, a pull request, a branch or
+  a deploy, check it with a read: a query, `gh pr view`, `git log`. Facts from a summary or an
+  earlier turn are leads, not answers.
 
 ## Several sessions at once (an event loop, not interrupts)
 - **The inbox is the session list.** A session that needs the owner ends its turn with its question;
@@ -27,6 +30,21 @@ Copied into a project's `AGENTS.md` at setup, adapted to its words.
 - Changes reach the main branch the way the project chose at setup: branches and pull requests, or
   straight to `main` for a solo learning project.
 - Run the same checks as CI before claiming anything is done.
+- **An edit after review gets review's checks.** A change to a shared component, helper or formatter
+  made after the review loop (an owner's request, a tweak during the demo) runs the blast radius
+  again and gets fresh screenshots of every screen that uses it. Changing what a formatter prints:
+  search the tests for the old text.
+- **A known failure gets its own task.** A test that fails in two sessions gets a task straight
+  away, to find out why. "Pre-existing" excuses it once, never twice.
+- **Tests that write to a shared database clean up after themselves.** They record every row they
+  create and delete it, checking the delete worked. They isolate or reset any rate limiter they
+  hit. The suite passes twice in a row on the same database.
+- **Look before you demo.** Before showing the owner a screen or mockup, take screenshots of every
+  screen you changed, at desktop and phone width, and put each beside the nearest screen the owner
+  already approved (`docs/design/standard.md`, "Approved screens"). List the differences in look and
+  layout. Anything not asked for is fixed, or named in the demo message. A redesign keeps a screen's
+  layout pattern unless the owner asked to change it: a changed pattern is a question, not a
+  surprise. Removing shared chrome (a header, a menu): say where each of its controls went.
 - After restarting a server, prove it restarted before asking for a retest.
 - Never run git commands that move or discard uncommitted work without saying so first.
 - When a change needs someone else to act, end with numbered steps: exact commands and buttons,

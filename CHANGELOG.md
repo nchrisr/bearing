@@ -2,6 +2,20 @@
 
 Each upgrade reads the entries after the version a project was set up from.
 
+## 0.9.25 — 2026-12-18
+- **Bearing.** The harness is now called Bearing, and its repository moves from `nchrisr/simingi`
+  to `nchrisr/bearing`. GitHub forwards the old address. The README opens with a header (a cairn
+  with a compass needle, "Steady guidance for coding agents.") in light and dark versions, in
+  `assets/brand/`, with its fonts embedded so GitHub shows them.
+- **A Claude Code plugin.** The repository is its own plugin marketplace:
+  `/plugin marketplace add nchrisr/bearing`, then `/plugin install bearing@bearing`. Installs come
+  from the latest `main`. Its three skills (setup, upgrade, finding) read the harness only through
+  your locked `source` file, never from the plugin's folder, so the trust model is unchanged.
+  Codex, Gemini CLI and other agents keep using the clone.
+- Projects: only the name and links change. Your locked `~/.config/coding-agents-harness/` folder
+  and trust rule stay as they are. If your `source` file names `simingi`, it keeps working; change
+  it to `https://github.com/nchrisr/bearing.git` the next time you open the glass case.
+
 ## 0.9.24 — 2026-12-17
 One lesson from one project's session: the owner, not the review, kept finding screens that didn't
 match the rest of the app. Not yet measured.

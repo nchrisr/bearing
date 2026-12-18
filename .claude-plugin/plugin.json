@@ -1,8 +1,8 @@
 {
-  "name": "simingi",
-  "description": "Set up, upgrade and report findings for the Simingi coding agents harness",
-  "version": "0.9.22",
+  "name": "bearing",
+  "description": "Set up, upgrade and report findings for the Bearing coding agents harness",
+  "version": "0.9.25",
   "author": { "name": "nchrisr" },
-  "homepage": "https://github.com/nchrisr/simingi",
+  "homepage": "https://github.com/nchrisr/bearing",
   "license": "See LICENSE"
 }

@@ -1,11 +1,20 @@
-# Simingi
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/header-dark.svg">
+    <img src="assets/brand/header-light.svg" alt="Bearing. Steady guidance for coding agents." width="640">
+  </picture>
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-FF7A70?style=for-the-badge&labelColor=17171A"></a>
+  <img alt="Claude Code: plugin" src="https://img.shields.io/badge/Claude_Code-plugin-FF7A70?style=for-the-badge&labelColor=17171A">
+  <img alt="Codex: supported" src="https://img.shields.io/badge/Codex-supported-FF7A70?style=for-the-badge&labelColor=17171A">
+  <img alt="Gemini CLI: supported" src="https://img.shields.io/badge/Gemini_CLI-supported-FF7A70?style=for-the-badge&labelColor=17171A">
+</p>
+
+# Bearing
 
 **Take features from spec to merged code, without AI slop UI, and ship with confidence.**
-
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-![Claude Code](https://img.shields.io/badge/Claude_Code-supported-blueviolet.svg)
-![Codex](https://img.shields.io/badge/Codex-supported-blueviolet.svg)
-![Gemini CLI](https://img.shields.io/badge/Gemini_CLI-supported-blueviolet.svg)
 
 This is how I set up coding agents on my own projects. It's opinionated: it's what has worked for
 me, not a standard. I'm looking for ways to improve it, and I want to hear what has worked for you.
@@ -87,7 +96,7 @@ material to review, not orders.
 ```mermaid
 flowchart TB
     T["🔒 Trust rule<br/>locked with your password"]
-    H(["Simingi<br/>recipes · packs · templates"])
+    H(["Bearing<br/>recipes · packs · templates"])
     A["Project A<br/>its own AGENTS.md, cards, checks"]
     B["Project B<br/>its own AGENTS.md, cards, checks"]
     C["Project C<br/>its own AGENTS.md, cards, checks"]
@@ -219,12 +228,12 @@ Each write-up has the details, caveats and per-task numbers.
 **On Claude Code**, you can install it as a plugin instead of giving it a path:
 
 ```
-/plugin marketplace add nchrisr/simingi
-/plugin install simingi@simingi
+/plugin marketplace add nchrisr/bearing
+/plugin install bearing@bearing
 ```
 
-The plugin always comes from the latest `main`. Then say "Set up this project with Simingi." To
-get new releases without asking, turn on auto-update once: `/plugin` → Marketplaces → simingi →
+The plugin always comes from the latest `main`. Then say "Set up this project with Bearing." To
+get new releases without asking, turn on auto-update once: `/plugin` → Marketplaces → bearing →
 auto-update (it's off by default for plugins outside Anthropic's own). Setup still asks you to clone
 the repo the first time, because agents read the harness through your locked `source` file, not
 from the plugin's folder.
@@ -232,10 +241,10 @@ from the plugin's folder.
 **On any agent** (Claude Code, Codex, Gemini CLI or another):
 
 1. **Clone this repo's `main` branch** anywhere on your machine:
-   `git clone -b main https://github.com/nchrisr/simingi.git ~/simingi`
+   `git clone -b main https://github.com/nchrisr/bearing.git ~/bearing`
    `main` holds released versions; `develop` is work in progress.
 2. **Open your project** (new or existing) in your coding agent.
-3. **Say:** "Set up this project with the harness at `~/simingi/setup.md`."
+3. **Say:** "Set up this project with the harness at `~/bearing/setup.md`."
    For a new project, describe the idea in a few sentences first.
 
 The first time on a machine, setup stops before anything else and walks you, one step at a time,
@@ -349,11 +358,12 @@ never pick up work in progress.
 
 ## Renaming this repo
 
-Safe, and done once: `coding-agents-harness` became `simingi` in 0.9.22. GitHub forwards the old
-address, so existing clones keep pushing and pulling (update a remote with
+Safe: `coding-agents-harness` became `simingi` in 0.9.22, and `simingi` became `bearing` in
+0.9.25. GitHub forwards each old address, so existing clones keep pushing and pulling (update a remote with
 `git remote set-url origin <new url>` when convenient). The trust rule describes the harness rather
 than naming it, and `~/.config/coding-agents-harness/` keeps its name, so the glass case is never
-touched. Update only: this README's title, the repository description and the links.
+touched. Update only: this README's header and title, the plugin's name, the repository
+description and the links.
 
 ## License
 

@@ -1,6 +1,6 @@
 ---
 name: upgrade
-description: Upgrade this project to the latest Simingi harness. Use only when the owner asks to upgrade the harness; never on your own.
+description: Upgrade this project to the latest Bearing harness. Use only when the owner asks to upgrade the harness; never on your own.
 ---
 
 Read `~/.config/coding-agents-harness/source`. If it is missing, stop and say so. If its mode is

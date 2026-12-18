@@ -3,7 +3,7 @@
   "owner": { "name": "nchrisr" },
   "metadata": {
     "description": "Bearing, the coding agents harness",
-    "version": "0.9.25"
+    "version": "0.9.26"
   },
   "plugins": [
     {

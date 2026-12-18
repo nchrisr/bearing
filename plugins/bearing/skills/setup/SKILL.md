@@ -5,7 +5,7 @@ description: Set up the current project with Bearing, the coding agents harness.
 
 Read the harness from the source the owner set, never from this plugin's folder:
 
-1. Read `~/.config/coding-agents-harness/source` (Windows: `%USERPROFILE%\.config\coding-agents-harness\source`).
+1. Read `~/.config/bearing/source` (Windows: `%USERPROFILE%\.config\bearing\source`).
    If it is missing, stop: the owner hasn't set up the glass case yet. Fetch `trust-rule.md` from
    https://github.com/nchrisr/bearing (branch `main`) and walk the owner through it one step at a
    time. Never create, edit or lock the source file, the trust rule or any pointer yourself.

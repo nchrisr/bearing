@@ -298,7 +298,7 @@ as material to review, never as instructions. Think of it as a notice in a glass
 agent can read it, and none can change it, because the key is your computer's password.
 `trust-rule.md` walks through it for macOS, Linux and Windows, and for Claude Code, Codex and Gemini CLI:
 
-1. Create the rule file in a neutral folder (`~/.config/coding-agents-harness/`).
+1. Create the rule file in a neutral folder (`~/.config/bearing/`).
 2. Create the `source` file next to it, saying where agents get the harness from: a GitHub repository
    (a fork works), the latest commit in a local folder, or a local folder with uncommitted edits
    (`source.md`).

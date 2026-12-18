@@ -3,8 +3,8 @@
 Every setup and upgrade reads the harness from one **source**, set in a small file you keep in the
 glass case next to the trust rule:
 
-- macOS and Linux: `~/.config/coding-agents-harness/source`
-- Windows: `%USERPROFILE%\.config\coding-agents-harness\source`
+- macOS and Linux: `~/.config/bearing/source`
+- Windows: `%USERPROFILE%\.config\bearing\source`
 
 It's locked with the rule because whoever controls it controls what every project's upgrade brings
 in. An agent that could edit it could point your upgrades at a tampered copy.

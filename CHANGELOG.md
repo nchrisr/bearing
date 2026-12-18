@@ -2,6 +2,19 @@
 
 Each upgrade reads the entries after the version a project was set up from.
 
+## 0.9.28 — 2026-12-18
+- **⚠ Trust rule change: the glass case moves to `~/.config/bearing/`.** The rule's text now names
+  `~/.config/bearing/source` instead of `~/.config/coding-agents-harness/source`, and so do
+  `source.md`, `setup.md`, `upgrade.md`, the plugin's skills and the README. Nothing else in the
+  rule changes. Agents read only the new folder, so this upgrade needs the owner first:
+  1. Unlock the old folder and its files (`chflags nouchg`, or `chattr -i` on Linux, with `sudo`).
+  2. Make `~/.config/bearing/`, put the new `trust-rule.md` text and your `source` file in it, then
+     lock both files and the folder the way `trust-rule.md` says.
+  3. Change the pointer in each agent's personal instructions file (for Claude Code,
+     `@~/.config/bearing/trust-rule.md` in `~/.claude/CLAUDE.md`), and lock it again.
+  4. Remove the old `~/.config/coding-agents-harness/` folder.
+- Projects: nothing else changes.
+
 ## 0.9.27 — 2026-12-18
 - **The plugin moves to `plugins/bearing/`.** Anthropic's plugin directory scans the whole folder
   it is given, and the repository root holds the eval's code and package files, which the

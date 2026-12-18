@@ -1,0 +1,21 @@
+{
+  "name": "bearing",
+  "owner": { "name": "nchrisr" },
+  "metadata": {
+    "description": "Bearing, the coding agents harness",
+    "version": "0.9.25"
+  },
+  "plugins": [
+    {
+      "name": "bearing",
+      "description": "Set up, upgrade and report findings for the Bearing coding agents harness. The harness itself is still read through your locked source file.",
+      "source": {
+        "source": "github",
+        "repo": "nchrisr/bearing",
+        "ref": "main"
+      },
+      "category": "development",
+      "homepage": "https://github.com/nchrisr/bearing"
+    }
+  ]
+}

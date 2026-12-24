@@ -8,8 +8,11 @@ Each upgrade reads the entries after the version a project was set up from.
   repeats the page, no ornamental or glowing dots, no icon beside a single line of copy, and no
   marketing paragraph longer than two short sentences. The `ui-reviewer` gets a matching "Filler"
   check that lists each such element as a finding.
-- Projects: add rule 19 and its Sources line to `docs/design/standard.md`, and take the new
-  `ui-reviewer`. Existing screens aren't re-reviewed; the rule applies to new and changed ones.
+- **Design standard: no decorative separators.** A new rule 20 says not to join pieces of text
+  with a middle dot, bullet or pipe; each piece gets its own place or plain words. The
+  `ui-reviewer` flags each one, and checks whether two joined values can be equal or empty.
+- Projects: add rules 19 and 20 and their Sources line to `docs/design/standard.md`, and take the
+  new `ui-reviewer`. Existing screens aren't re-reviewed; the rules apply to new and changed ones.
 
 ## 0.9.29 — 2026-12-18
 - **Plugin installs over HTTPS.** The marketplace named the plugin's repository as `nchrisr/bearing`,

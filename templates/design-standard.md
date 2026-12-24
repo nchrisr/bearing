@@ -78,6 +78,11 @@ minimal.
     - glowing or pulsing dots, status dots that track no real status, and other ornamental dots
     - an icon beside a single line of copy, where the words already say it
     - a marketing paragraph longer than two short sentences: use short bullets instead
+20. **No decorative separators.** Don't join pieces of text with a middle dot, bullet or pipe
+    ("Author · 2m ago"). Give each piece its own place: a title with a smaller line under it, a
+    label and its value, or plain words ("by Author", "2 minutes ago"). Before joining two values
+    any way, check they can't be equal or empty ("GOOG · GOOG"). A separator stays only where the
+    owner's design calls for one.
 
 ## Approved screens
 
@@ -97,4 +102,5 @@ Rules added from the owner's picks and rejections, each with the date and the re
 - Rules 1 to 3 and the overcorrection note: adapted from Tobia Donadon's write-up of the Construct
   Design guide (four default looks, signature move, swap test).
 - Rules 4 to 16: the harness's UI research brief, 2026-12-04.
-- Rule 19: a harness finding, 2026-12-24 (decorative filler on a redesigned public page).
+- Rules 19 and 20: harness findings, 2026-12-24 (decorative filler on a redesigned public page;
+  middle dots as a default separator).

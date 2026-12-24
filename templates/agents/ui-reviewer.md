@@ -40,6 +40,9 @@ Judge the change only as it shows on screen:
   no action (rule 19): a pill that repeats the page, an ornamental dot, an icon beside one line of
   copy, a marketing paragraph over two short sentences. Each one is a finding, unless the spec
   asks for it.
+- **Separators:** each place text is joined with a middle dot, bullet or pipe (rule 20) is a
+  finding, unless the spec asks for it. Where two values are joined any way, check in the code
+  whether they can be equal or empty, and say what the screen would show then.
 
 **One cause, one finding.** When two or more problems come from the same construct (one hand-built
 component, one wrong approach), report the construct once, list the problems under it, and suggest

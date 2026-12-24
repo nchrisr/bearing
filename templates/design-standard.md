@@ -69,6 +69,16 @@ minimal.
     as the approved screens below: the same style, header, spacing and layout patterns. A redesign
     keeps a screen's layout pattern (a card grid stays a grid) unless the owner asked to change it.
 
+## Leave out
+
+19. **Every element carries information or an action.** Decoration the page would be cleaner
+    without comes out. Unless the owner asks for one, don't add:
+    - a pill or badge whose text repeats what the page already says (eyebrow labels like
+      "Early access", "New", "Beta")
+    - glowing or pulsing dots, status dots that track no real status, and other ornamental dots
+    - an icon beside a single line of copy, where the words already say it
+    - a marketing paragraph longer than two short sentences: use short bullets instead
+
 ## Approved screens
 
 The screens the owner has approved in a demo: the reference a new or changed screen must look like
@@ -87,3 +97,4 @@ Rules added from the owner's picks and rejections, each with the date and the re
 - Rules 1 to 3 and the overcorrection note: adapted from Tobia Donadon's write-up of the Construct
   Design guide (four default looks, signature move, swap test).
 - Rules 4 to 16: the harness's UI research brief, 2026-12-04.
+- Rule 19: a harness finding, 2026-12-24 (decorative filler on a redesigned public page).

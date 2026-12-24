@@ -36,6 +36,10 @@ Judge the change only as it shows on screen:
 - **Built-ins:** a modal, menu, popover or tooltip built by hand (`document` or `window` listeners,
   a hand-written focus trap, a portal to escape stacking, ARIA roles on plain elements) where the
   browser's `<dialog>` or Popover API would do, with no comment saying why.
+- **Filler:** for each new or changed screen, list every element that carries no information and
+  no action (rule 19): a pill that repeats the page, an ornamental dot, an icon beside one line of
+  copy, a marketing paragraph over two short sentences. Each one is a finding, unless the spec
+  asks for it.
 
 **One cause, one finding.** When two or more problems come from the same construct (one hand-built
 component, one wrong approach), report the construct once, list the problems under it, and suggest

@@ -2,6 +2,18 @@
 
 Each upgrade reads the entries after the version a project was set up from.
 
+## 0.9.30 — 2026-12-24
+- **Design standard: leave out decoration.** A new rule 19 ("Leave out") says every element on a
+  screen carries information or an action. Unless the owner asks for one: no pill or badge that
+  repeats the page, no ornamental or glowing dots, no icon beside a single line of copy, and no
+  marketing paragraph longer than two short sentences. The `ui-reviewer` gets a matching "Filler"
+  check that lists each such element as a finding.
+- **Design standard: no decorative separators.** A new rule 20 says not to join pieces of text
+  with a middle dot, bullet or pipe; each piece gets its own place or plain words. The
+  `ui-reviewer` flags each one, and checks whether two joined values can be equal or empty.
+- Projects: add rules 19 and 20 and their Sources line to `docs/design/standard.md`, and take the
+  new `ui-reviewer`. Existing screens aren't re-reviewed; the rules apply to new and changed ones.
+
 ## 0.9.29 — 2026-12-18
 - **Plugin installs over HTTPS.** The marketplace named the plugin's repository as `nchrisr/bearing`,
   which Claude Code fetches over SSH, so installing or updating failed for anyone without GitHub SSH

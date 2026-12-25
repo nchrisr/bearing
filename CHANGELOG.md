@@ -2,6 +2,13 @@
 
 Each upgrade reads the entries after the version a project was set up from.
 
+## 0.9.31 — 2026-12-24
+- **The spec critic runs again after a redesign.** In `/spec`, if fixing the critic's findings
+  changed a chosen option or added a file to the spec's Changes, the critic reads the new spec
+  once more before the owner sees it. A second redesign goes to the owner with both reports
+  instead of a third run.
+- Projects: take the new `.claude/commands/spec.md`.
+
 ## 0.9.30 — 2026-12-24
 - **Design standard: leave out decoration.** A new rule 19 ("Leave out") says every element on a
   screen carries information or an action. Unless the owner asks for one: no pill or badge that

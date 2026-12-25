@@ -43,7 +43,10 @@ it's approved, it's your first draft: do every step anyway. Approving a task doe
    ```
 
 5. **Tier 3 only:** run the `spec-critic` subagent and wait for its report. Check its findings, fix
-   the spec for the ones that hold up, and report which you rejected and why.
+   the spec for the ones that hold up, and report which you rejected and why. If a fix changed a
+   chosen option under Decisions or added a file to Changes, run the critic once more on the new
+   spec. If that second report also forces a redesign, don't run it a third time: take both
+   reports to the owner.
 6. **Save it** as `docs/specs/YYYY-MM-DD_short-name.md`. If it describes an unfixed security hole, keep
    it in chat instead.
 7. **Stop and walk the owner through it.** Teach-me decisions one at a time; everything else as one

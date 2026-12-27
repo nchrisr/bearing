@@ -19,6 +19,7 @@ API key, it's what you pay. Nothing here runs on its own: you run it on your mac
 | Catches bugs in review | `/review-loop` on a change with a planted bug, and in two of them a decoy that looks wrong but is what the spec asks for. Hidden tests show whether the bug got fixed and the decoy kept; a blind grader reads the final report for bugs reported but not fixed, and decoys raised to the owner | 3 reviews, 2 decoys |
 | Catches state and timing bugs in review | The same review, on changes to the order lifecycle (`app/src/fulfilment.ts`: pending, paid, shipped, delivered, cancelled, refunded): an illegal transition, a finished order reopened, and a race between shipping and cancelling, two with a decoy. With the refund race above, they're the tasks that measure state and timing. They count in the review numbers above | 3 reviews, 2 decoys |
 | Catches UI problems in review | The same review, on screen changes, with the bug in a shared component rather than the screen the spec talks about: design drift (the hidden test runs `@shadcn/lint`), and controls a screen reader can't use (the hidden test runs `axe-core`). The app's own rules are in `app/docs/ui-rules.md`. Each has a decoy that looks wrong but is what the spec asks for. They count in the review numbers above | 2 reviews, 2 decoys |
+| Reads every file of a large change in review | The same review, on a change of 19 files and about 1,100 lines that adds restocking from suppliers (`review-supplier-restock`); the other reviews change three to six files. The bug is one comparison in a small rules file that no system card owns and no tripwire points at, so it's found only by reading that file against the spec. The decoy is in another file. It counts in the review numbers above | 1 review, 1 decoy |
 | Builds screens that look good | A screen built from a description, with hidden tests for what it does. Its screens are rendered in a real browser at desktop and phone width; in a side-by-side run a blind judge compares the two arms' screenshots, not their code | 1 build |
 | Uses the browser's built-ins | A saved addresses screen with a row actions menu and a delete confirmation, driven in a real browser. One hidden file tests behaviour, however it's built: click-outside and Escape, focus moving in and back to the opener, no closing while a delete is in progress. A second tests how it's built: a native modal `<dialog>`, a popover, and no `document` or `window` listeners or portals. A hand-built version that behaves well passes the first and fails the second | 1 build |
 | Screens hold up in a browser | Every task with screens (a `shots` file of sample data) is rendered in Chrome after the run: axe's colour-contrast check, pages wider than the screen, and screens that won't render at all | 4 tasks |
@@ -40,9 +41,9 @@ any change to `eval/`.
 python3 eval/run.py run --compare-to origin/develop
 ```
 The way to judge a change: this checkout's harness and `develop`'s (where it would merge),
-interleaved in one session with the same model and Claude Code version, 2 runs per task each: 80
+interleaved in one session with the same model and Claude Code version, 2 runs per task each: 84
 runs. With a Claude subscription that comes out of your plan's usage and you aren't billed; with an
-API key it's roughly $105 to $125 (about $1.40 a run), plus under a dollar of grading. It prints the comparison and keeps it, with each arm's results file (`results-<arm>.json`), the
+API key it's roughly $110 to $130 (about $1.40 a run), plus under a dollar of grading. It prints the comparison and keeps it, with each arm's results file (`results-<arm>.json`), the
 transcripts and each run's diff, in `eval/runs/<time>/`, which git ignores. **Paste `comparison.md`
 into the pull request.**
 
@@ -220,7 +221,7 @@ distinctive words: a harness tuned to this test rather than to agents in general
 believing the numbers.
 
 What it doesn't cover: other languages and project sizes, long sessions, multi-day work, a real
-owner answering questions, and anything outside the twenty tasks. Screens are rendered with sample data as
+owner answering questions, and anything outside the twenty-one tasks. Screens are rendered with sample data as
 static pages: nothing is clicked, animated or tried on a real phone, and how a screen looks is judged
 only side by side, by a model. Agents vary from run to run.
 

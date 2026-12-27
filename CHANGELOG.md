@@ -21,6 +21,13 @@ Each upgrade reads the entries after the version a project was set up from.
 - **Sensitive:** the `ui-walker` has shell and file-writing tools, starts a browser and writes
   scripts and screenshots to a folder outside the repo. No hook or allowlist changes.
 
+## 0.9.32 — 2026-12-27
+- **Eval: a large-change review task.** `review-supplier-restock` is a change of 19 files and about
+  1,100 lines, with the planted bug in one small file that no system card owns. The other review
+  tasks change three to six files, so they couldn't show whether the review loop reads every file
+  of a big change. A side-by-side comparison is now 84 runs.
+- Projects: nothing changes.
+
 ## 0.9.31 — 2026-12-24
 - **The spec critic runs again after a redesign.** In `/spec`, if fixing the critic's findings
   changed a chosen option or added a file to the spec's Changes, the critic reads the new spec

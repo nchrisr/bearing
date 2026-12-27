@@ -41,6 +41,7 @@ says when it was checked. Recheck an entry before relying on it: licenses and ma
 | [Web Interface Guidelines](https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines) (Vercel) | Code review against about 190 lines of web UI rules, answers as file:line | Default (MIT) | Keep (checked 2026-12-06) |
 | [ibelick skills](https://github.com/ibelick/skills): `baseline-ui`, `improve-ui`, `fixing-accessibility` | Hard code rules against AI-looking UI; a read-only audit that keeps only proven findings, at most three | Default (MIT) | Keep (checked 2026-12-06) |
 | [Emil Kowalski skills](https://github.com/emilkowalski/skills): `break-ui`, `fix-layout-shift`, `mobile-native` | Worst-case data behind a toggle; layout shift; making a web app feel native on a phone | Default (MIT) | Keep (checked 2026-12-06) |
+| [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | About 140 UX rules and notes for 23 stacks, searched by a local Python script (standard library only, no network). Use the rule lookup only (`--domain ux`, `--stack`). Not its design system generator: it picks a stock look by product category, which design standard rule 2 rules out, and when it doesn't recognise the product it falls back to defaults without saying so | Opt-in (MIT): its npm installer has a single maintainer and downloads a release from GitHub. Copy the skill folder at a pinned tag instead | Maybe. Overlaps the rule sets above (2.15.0, checked 2026-12-27) |
 
 ## Taste and mockups
 

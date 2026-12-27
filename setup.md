@@ -122,8 +122,8 @@ that says nothing specific to this project should be cut or rewritten.
   installs, install scripts off except an approved list (proved by a full build and test run), and a
   weekly scan: on GitHub, Dependabot alerts and security updates (an owner step: free, but it's a
   setting); elsewhere, a scheduled pipeline. If OSV-Scanner isn't installed, say how to install it.
-- **`.claude/agents/`:** `reviewer`, `spec-critic`, `fixer`, `system-reviewer`, `large-reader` from
-  the templates, and `ui-reviewer` for a project with screens.
+- **`.claude/agents/`:** `reviewer`, `spec-critic`, `fixer`, `system-reviewer`, `large-reader`,
+  `check-writer`, `check-prover` from the templates, and `ui-reviewer` for a project with screens.
 - **Screens** (only if the project has any):
   - **`docs/design/standard.md`** from `<harness>/templates/design-standard.md`. Cross out, with a
     reason, any rule that doesn't fit; keep "Learned in this project" empty until the owner's picks
@@ -134,7 +134,7 @@ that says nothing specific to this project should be cut or rewritten.
     `docs/design/standard.md`; and that kits not already in the project come from
     `<harness>/packs/ui/catalog.md`, defaults first, anything else only on the owner's yes, through
     the `dependencies` card.
-- **`.claude/commands/`:** `spec`, `review-loop` from the templates.
+- **`.claude/commands/`:** `spec`, `review-loop`, `make-check` from the templates.
 - **`.claude/hooks/large-read-gate.sh`** from the template, unchanged. It stops reads of more than 350
   lines at once from a larger file (`LARGE_READ_LINES` changes it) and points the agent at a line
   range or `large-reader`.
@@ -163,15 +163,19 @@ that says nothing specific to this project should be cut or rewritten.
     - `hooks.AfterTool` on `write_file|replace`: the formatter, never failing the edit.
   - **`.gemini/agents/`:** the agents from the templates, the same text with Gemini's frontmatter:
     `name`, `description`, and `tools` as a list of Gemini's tool names. Reviewers get
-    `[read_file, grep_search, glob, list_directory, run_shell_command]`; the fixer adds
-    `write_file` and `replace`.
-  - **`.gemini/commands/`:** `spec.toml` and `review-loop.toml`: `description`, and `prompt` holding
+    `[read_file, grep_search, glob, list_directory, run_shell_command]`; the fixer, the
+    check-writer and the check-prover add `write_file` and `replace`.
+  - **`.gemini/commands/`:** `spec.toml`, `review-loop.toml` and `make-check.toml`: `description`, and `prompt` holding
     the template's text with `$ARGUMENTS` written as `{{args}}`. No `!{...}` shell injection in a
     prompt; the agent runs commands itself, where the allowlist applies.
   - An on-demand procedure becomes a skill in `.agents/skills/`, which Gemini and other agents both read.
 - **Linter settings** I approved from the language packs.
 - **Decisions doc** (for example `docs/decisions.md`): each entry gives the decision, its date, why, and
   what was rejected. Seed it with the review loop and the systems approach.
+- **`docs/learnings.md`** from `<harness>/templates/learnings.md`: what the project has taught its
+  agents, one line each, with where each lesson is applied. Start it empty unless Phase 1 found
+  past bugs that already have a test: list those, naming the test. `AGENTS.md` keeps one line: read
+  it before a spec, and when something slips through, run `/make-check` and add a line.
 - **`docs/specs/README.md`:** the folder holds work in progress only. Files are named
   `YYYY-MM-DD_short-name.md`: the date, one underscore, then lowercase words joined by dashes
   (`^\d{4}-\d{2}-\d{2}_[a-z0-9]+(-[a-z0-9]+)*\.md$`). A spec records decisions when written and isn't
@@ -220,6 +224,10 @@ Don't just say it's done. Check and report each, including what you couldn't che
    fix it; the recheck should see only the fixer's changes. Tell me before deleting the branch.
    With Gemini CLI as well, run the dry run in Gemini too, and check that each reviewer saw only what
    the loop gave it: Gemini's docs don't say how much of the conversation a subagent receives.
+5. Dry-run `/make-check` on the same throwaway branch, on a small made-up mistake that a guard test
+   can catch. The check-writer should get only what was seen; its check should fail on the mistake;
+   the check-prover should break the rule a second way in its throwaway copy and report Holds; and
+   the throwaway copy should be gone afterwards (`git worktree list`).
 
 Hooks, agents and commands may only load in a new session; tell me if so. Then give me numbered owner
 steps: the approval lock's platform settings and a first real task to try. List what you created and what you skipped, and why. Wait

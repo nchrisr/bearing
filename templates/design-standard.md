@@ -10,12 +10,15 @@ is crossed out here with a reason, not silently ignored.
 
 ## The idea comes first
 
-Before a mockup is drawn, write two lines at the top of it:
+Before a mockup is drawn, write three lines at the top of it:
 
 - **The idea:** one sentence on what makes this product's screen different from any other app's.
 - **The signature move:** the one interaction someone would describe to a friend.
+- **What to avoid:** two or three ways a screen for this kind of product lets its users down (a
+  money screen that hides a fee, a health screen that jokes). Written for this product by the owner
+  and the agent, not taken from a list.
 
-Then the screens must carry both.
+Then the screens must carry the first two and show none of the third.
 
 1. **One signature move.** Each screen or flow has one interaction specific to this product, named
    before the design starts. Fade-in on scroll, hover lifts and spinners are polish, not a
@@ -120,6 +123,7 @@ Rules added from the owner's picks and rejections, each with the date and the re
 
 - Rules 1 to 3 and the overcorrection note: adapted from Tobia Donadon's write-up of the Construct
   Design guide (four default looks, signature move, swap test).
+- The "What to avoid" line: adapted from the per-product avoid lists in UI UX Pro Max, 2026-12-27.
 - Rules 4 to 16: the harness's UI research brief, 2026-12-04.
 - Rules 19 and 20: harness findings, 2026-12-24 (decorative filler on a redesigned public page;
   middle dots as a default separator).

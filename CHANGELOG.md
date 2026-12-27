@@ -20,6 +20,16 @@ Each upgrade reads the entries after the version a project was set up from.
   test or development run can reach a live key or real recipients today, closing that is its own
   task. Nothing new runs on its own: no hook, allowlist or dependency changes.
 
+## 0.9.33 — 2026-12-27
+- **Design standard: text that repeats, is cut off, or wraps too far.** A new "Text" section:
+  rule 21 says the same words don't appear twice in one view; rule 22 says no text is cut off at
+  phone or desktop width, with an ellipsis only for content that data supplies and only where
+  the full text is one step away; rule 23 keeps a heading or card title to two lines at desktop
+  width and three at phone width, and a button, tab or column heading to one. The `ui-reviewer`
+  gets a matching check for each, and each one it finds is a finding.
+- Projects: add rules 21 to 23 and their Sources line to `docs/design/standard.md`, and take the
+  new `ui-reviewer`. Existing screens aren't re-reviewed; the rules apply to new and changed ones.
+
 ## 0.9.32 — 2026-12-27
 - **Eval: a large-change review task.** `review-supplier-restock` is a change of 19 files and about
   1,100 lines, with the planted bug in one small file that no system card owns. The other review

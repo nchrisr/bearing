@@ -63,6 +63,8 @@ a one-line comment saying why the built-in doesn't fit.
   read first. Facts from a summary or an earlier turn are leads, not answers.
 - Wait for a subagent's own report: it comes back by itself, so do other work or end your turn.
   Never poll its output file with a shell loop, `sleep` or a monitor.
+- Two sessions never edit the same file: before working beside other work, run
+  `scripts/in-flight.sh` with the files you expect to change.
 - Flag security risks as you notice them: what an attacker would need, whether it's exposed today,
   and what would fix it. Never write an unfixed security hole into a committed file.
 

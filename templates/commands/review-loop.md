@@ -28,6 +28,9 @@ Don't explain what you built or why, don't filter the findings, and don't add yo
    again. Each stdout line is a card, its setting for this change, and why it woke.
    Cards set to `trust` need no reviewer. Then run `scripts/blast-radius.sh <base>`: the functions the
    change touched and every other file that uses them. Keep its output unchanged.
+   Then run `scripts/in-flight.sh` with the files the change touched (`git diff --name-only <base>`,
+   plus its untracked files). A "same file" crossing the spec doesn't already name goes to the
+   owner in step 6, with the branch's name: one of the two will have to merge the other's work.
 
 2. **Review, in parallel.** Start, in one message (each reports back by itself; don't poll its output
    file from the shell or a monitor):
@@ -76,6 +79,7 @@ Don't explain what you built or why, don't filter the findings, and don't add yo
    - the counts: findings, fixed, rejected, flagged; then each flagged item as a question, one at a
      time, with what happens either way.
    - **Keep me posted** cards: their paragraphs go in the PR summary, not in chat.
+   - each file this change shares with another branch in flight, and which branch.
    - the UI reviewer's notes, if any, in one short list, and the screenshots' folder.
    - before a demo, the differences in look and layout you see between the latest screenshots and
      the approved screens that the spec didn't ask for. Fix them first, or name them here.

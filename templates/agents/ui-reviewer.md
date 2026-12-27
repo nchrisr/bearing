@@ -43,6 +43,19 @@ Judge the change only as it shows on screen:
 - **Separators:** each place text is joined with a middle dot, bullet or pipe (rule 20) is a
   finding, unless the spec asks for it. Where two values are joined any way, check in the code
   whether they can be equal or empty, and say what the screen would show then.
+- **Repeated text:** for each new or changed screen, read every piece of text on it and list any
+  words that appear twice in the same view (rule 21): a heading and the line under it, a card title
+  and its section's heading, a label and its value. Where two neighbours are filled from data, check
+  in the code whether they can hold the same value. Each one is a finding, unless the spec asks for
+  it.
+- **Cut-off text:** in each screenshot, at both widths, look for text clipped by its container,
+  hidden under another element, run off the edge of the screen, or ending in an ellipsis (rule 22).
+  In the code of the changed screens, find what limits text (a fixed width or height, hidden
+  overflow, no wrapping, a line clamp) and say what the longest real content would show there. If
+  no screenshot shows long content, say so: you couldn't rule it out.
+- **Long titles:** count the lines each heading, card title, button, tab and column heading takes
+  at each width (rule 23). One over its limit is a finding: name the text, the width and the number
+  of lines.
 
 **One cause, one finding.** When two or more problems come from the same construct (one hand-built
 component, one wrong approach), report the construct once, list the problems under it, and suggest

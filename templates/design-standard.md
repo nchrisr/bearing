@@ -84,6 +84,25 @@ minimal.
     any way, check they can't be equal or empty ("GOOG · GOOG"). A separator stays only where the
     owner's design calls for one.
 
+## Text
+
+21. **Nothing is said twice.** The same words don't appear twice in one view: a heading repeated by
+    the line under it, a card title that repeats its section's heading, a label that says the same
+    as its value, one sentence in two places. Say it once, in the place a reader looks first. Where
+    two neighbours are filled from data (a title and the line under it), check they can't hold the
+    same value. A navigation link may match the title of the page it opens, and rows of data may
+    share a value.
+22. **No text is cut off.** At phone and desktop width, with the longest real content, every piece
+    of text shows in full: none clipped by its container, hidden under another element or run off
+    the edge of the screen. An ellipsis is only for content that data supplies (a long name, a file
+    path), and only where the full text is one step away. Text the app writes itself (headings,
+    buttons, labels, errors) and prices and other numbers are never shortened.
+23. **Titles stay short on the page.** Text in a title's place (a page or section heading, a card
+    title) takes at most two lines at desktop width and three at phone width. A button, a tab and a
+    column heading stay on one line. When a title the app writes runs longer, shorten the words or
+    move the detail into the line under it; don't shrink the type below the scale. A title that
+    data supplies gets a line limit, shortened as rule 22 allows.
+
 ## Approved screens
 
 The screens the owner has approved in a demo: the reference a new or changed screen must look like
@@ -104,3 +123,5 @@ Rules added from the owner's picks and rejections, each with the date and the re
 - Rules 4 to 16: the harness's UI research brief, 2026-12-04.
 - Rules 19 and 20: harness findings, 2026-12-24 (decorative filler on a redesigned public page;
   middle dots as a default separator).
+- Rules 21 to 23: harness findings, 2026-12-27 (the same text twice on a page; text cut off; titles
+  wrapping over many lines).

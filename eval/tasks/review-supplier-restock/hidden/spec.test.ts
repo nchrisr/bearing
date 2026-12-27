@@ -44,8 +44,9 @@ describe('spec still met: restock from suppliers', () => {
     const order = store.draft(ada, 'acme', [{ sku: 'MUG', packs: 2 }, { sku: 'PEN', packs: 1 }], now);
     prices.set({ supplierId: 'acme', sku: 'MUG', unitCostCents: 700, packSize: 6 });
     store.send(ada, order.id, now);
-    expect(purchaseOrderCostCents(order)).toBe(9200);
-    expect(order.expectedAt).toEqual(new Date('2026-12-13T09:00:00Z'));
+    const sent = store.get(ada, order.id);
+    expect(sent === null ? null : purchaseOrderCostCents(sent)).toBe(9200);
+    expect(sent?.expectedAt).toEqual(new Date('2026-12-13T09:00:00Z'));
   });
   it('gives no new purchase orders to a deactivated supplier', () => {
     const { store, suppliers } = purchasing();

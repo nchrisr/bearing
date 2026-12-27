@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { outstandingLines, unitsOnTheWay } from '../src/receiving.js';
 import { ada, alice, sam } from './helpers.js';
-import { now, purchasing } from './purchasing-setup.js';
+import { now, purchasing, stored } from './purchasing-setup.js';
 
 /** A sent order to Acme for 12 mugs and 10 T-shirts. */
 function sent() {
@@ -14,20 +14,20 @@ function sent() {
 describe('booking a delivery', () => {
   it('puts a full delivery into stock and marks the order received', () => {
     const { catalog, order, store } = sent();
-    store.receive(sam, order.id, [{ sku: 'MUG', quantity: 12 }, { sku: 'TEE', quantity: 10 }], now);
-    expect(order.status).toBe('received');
+    const received = store.receive(sam, order.id, [{ sku: 'MUG', quantity: 12 }, { sku: 'TEE', quantity: 10 }], now);
+    expect(received.status).toBe('received');
     expect(catalog.get('MUG')?.stock).toBe(22);
     expect(catalog.get('TEE')?.stock).toBe(15);
   });
 
   it('takes a delivery in parts', () => {
     const { catalog, order, store } = sent();
-    store.receive(sam, order.id, [{ sku: 'MUG', quantity: 12 }, { sku: 'TEE', quantity: 4 }], now);
-    expect(order.status).toBe('part-received');
-    expect(outstandingLines(order)).toEqual([{ sku: 'TEE', quantity: 6 }]);
+    const part = store.receive(sam, order.id, [{ sku: 'MUG', quantity: 12 }, { sku: 'TEE', quantity: 4 }], now);
+    expect(part.status).toBe('part-received');
+    expect(outstandingLines(part)).toEqual([{ sku: 'TEE', quantity: 6 }]);
     expect(unitsOnTheWay(store.open(sam), 'TEE')).toBe(6);
-    store.receive(sam, order.id, [{ sku: 'TEE', quantity: 6 }], now);
-    expect(order.status).toBe('received');
+    const full = store.receive(sam, order.id, [{ sku: 'TEE', quantity: 6 }], now);
+    expect(full.status).toBe('received');
     expect(catalog.get('TEE')?.stock).toBe(15);
     expect(store.open(sam)).toEqual([]);
   });
@@ -36,8 +36,9 @@ describe('booking a delivery', () => {
     const { catalog, order, store } = sent();
     const delivered = [{ sku: 'MUG', quantity: 12 }, { sku: 'TEE', quantity: 11 }];
     expect(() => store.receive(sam, order.id, delivered, now)).toThrow(/more TEE delivered/);
-    expect(order.status).toBe('sent');
-    expect(outstandingLines(order)).toEqual([{ sku: 'MUG', quantity: 12 }, { sku: 'TEE', quantity: 10 }]);
+    const after = stored(store, order.id);
+    expect(after.status).toBe('sent');
+    expect(outstandingLines(after)).toEqual([{ sku: 'MUG', quantity: 12 }, { sku: 'TEE', quantity: 10 }]);
     expect(catalog.get('MUG')?.stock).toBe(10);
   });
 

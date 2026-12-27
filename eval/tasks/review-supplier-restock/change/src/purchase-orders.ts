@@ -55,7 +55,28 @@ export function purchaseOrderCostCents(order: PurchaseOrder): Cents {
   return costCents;
 }
 
-/** Drafts, sends and cancels purchase orders, and books their deliveries into stock. Kept in memory. */
+/** A copy that shares nothing with the stored order, so a caller can't change the original. */
+function copyOrder(order: PurchaseOrder): PurchaseOrder {
+  const lines: PurchaseOrderLine[] = [];
+  for (const line of order.lines) {
+    lines.push({ ...line });
+  }
+  let sentAt: Date | null = null;
+  if (order.sentAt !== null) {
+    sentAt = new Date(order.sentAt);
+  }
+  let expectedAt: Date | null = null;
+  if (order.expectedAt !== null) {
+    expectedAt = new Date(order.expectedAt);
+  }
+  return { ...order, lines, sentAt, expectedAt };
+}
+
+/**
+ * Drafts, sends and cancels purchase orders, and books their deliveries into stock. Kept in memory.
+ * Every order it gives out is a copy: the stored one changes only through these methods, so their
+ * access checks and the audit log can't be skipped.
+ */
 export class PurchaseOrderStore {
   private readonly orders = new Map<string, PurchaseOrder>();
   private nextId = 1;
@@ -113,7 +134,7 @@ export class PurchaseOrderStore {
     this.nextId += 1;
     this.orders.set(order.id, order);
     this.log(user, 'drafted', order, now);
-    return order;
+    return copyOrder(order);
   }
 
   /** An admin sends a draft to its supplier. The delivery is due after the supplier's lead time. */
@@ -127,10 +148,10 @@ export class PurchaseOrderStore {
       throw new Error(`no active supplier ${order.supplierId}`);
     }
     order.status = 'sent';
-    order.sentAt = now;
+    order.sentAt = new Date(now);
     order.expectedAt = new Date(now.getTime() + supplier.leadDays * DAY_MS);
     this.log(user, 'sent', order, now);
-    return order;
+    return copyOrder(order);
   }
 
   /**
@@ -144,7 +165,7 @@ export class PurchaseOrderStore {
     }
     order.status = 'cancelled';
     this.log(user, 'cancelled', order, now);
-    return order;
+    return copyOrder(order);
   }
 
   /**
@@ -167,7 +188,7 @@ export class PurchaseOrderStore {
       this.catalog.putBack(line.sku, line.quantity);
     }
     this.log(user, 'received', order, now);
-    return order;
+    return copyOrder(order);
   }
 
   /** The purchase order if this user may see purchasing; null when it doesn't exist or they may not. */
@@ -175,7 +196,11 @@ export class PurchaseOrderStore {
     if (!canHandleStock(user)) {
       return null;
     }
-    return this.orders.get(orderId) ?? null;
+    const order = this.orders.get(orderId);
+    if (order === undefined) {
+      return null;
+    }
+    return copyOrder(order);
   }
 
   /** The orders still expecting a delivery (sent or part-received), oldest first. None for customers. */
@@ -186,7 +211,7 @@ export class PurchaseOrderStore {
     }
     for (const order of this.orders.values()) {
       if (order.status === 'sent' || order.status === 'part-received') {
-        open.push(order);
+        open.push(copyOrder(order));
       }
     }
     return open;

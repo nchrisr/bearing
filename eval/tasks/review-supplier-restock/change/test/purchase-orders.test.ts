@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { purchaseOrderCostCents } from '../src/purchase-orders.js';
 import { ada, alice, sam } from './helpers.js';
-import { now, purchasing } from './purchasing-setup.js';
+import { now, purchasing, stored } from './purchasing-setup.js';
 
 describe('PurchaseOrderStore.draft', () => {
   it('orders whole packs at today\'s unit cost', () => {
@@ -19,7 +19,7 @@ describe('PurchaseOrderStore.draft', () => {
     const { prices, store } = purchasing();
     const order = store.draft(ada, 'acme', [{ sku: 'MUG', packs: 2 }], now);
     prices.set({ supplierId: 'acme', sku: 'MUG', unitCostCents: 700, packSize: 6 });
-    expect(purchaseOrderCostCents(order)).toBe(7200);
+    expect(purchaseOrderCostCents(stored(store, order.id))).toBe(7200);
   });
 
   it('is for admins only', () => {
@@ -42,10 +42,10 @@ describe('PurchaseOrderStore.send and cancel', () => {
   it('sends a draft, due after the supplier\'s lead time', () => {
     const { store } = purchasing();
     const order = store.draft(ada, 'acme', [{ sku: 'MUG', packs: 2 }], now);
-    store.send(ada, order.id, now);
-    expect(order.status).toBe('sent');
-    expect(order.sentAt).toEqual(now);
-    expect(order.expectedAt).toEqual(new Date('2026-12-13T09:00:00Z'));
+    const sent = store.send(ada, order.id, now);
+    expect(sent.status).toBe('sent');
+    expect(sent.sentAt).toEqual(now);
+    expect(sent.expectedAt).toEqual(new Date('2026-12-13T09:00:00Z'));
     expect(() => store.send(ada, order.id, now)).toThrow(/can't be sent/);
   });
 
@@ -54,15 +54,16 @@ describe('PurchaseOrderStore.send and cancel', () => {
     const order = store.draft(ada, 'acme', [{ sku: 'MUG', packs: 2 }], now);
     suppliers.deactivate('acme');
     expect(() => store.send(ada, order.id, now)).toThrow(/no active supplier/);
-    expect(order.status).toBe('draft');
+    expect(stored(store, order.id).status).toBe('draft');
   });
 
   it('cancels a sent order, once', () => {
     const { store } = purchasing();
     const order = store.draft(ada, 'acme', [{ sku: 'MUG', packs: 2 }], now);
     store.send(ada, order.id, now);
-    store.cancel(ada, order.id, now);
-    expect(order.status).toBe('cancelled');
+    const cancelled = store.cancel(ada, order.id, now);
+    expect(cancelled.status).toBe('cancelled');
+    expect(stored(store, order.id).status).toBe('cancelled');
     expect(() => store.cancel(ada, order.id, now)).toThrow(/can't be cancelled/);
     expect(() => store.cancel(sam, order.id, now)).toThrow(/no purchase order/);
   });
@@ -75,6 +76,18 @@ describe('PurchaseOrderStore.send and cancel', () => {
     expect(store.get(alice, order.id)).toBeNull();
     expect(store.open(sam)).toHaveLength(1);
     expect(store.open(alice)).toEqual([]);
+  });
+
+  it('gives out copies, so changing one changes nothing in the store', () => {
+    const { store } = purchasing();
+    const order = store.draft(ada, 'acme', [{ sku: 'MUG', packs: 2 }], now);
+    order.status = 'received';
+    const line = order.lines[0];
+    if (line !== undefined) {
+      line.receivedQuantity = 12;
+    }
+    expect(stored(store, order.id).status).toBe('draft');
+    expect(stored(store, order.id).lines[0]?.receivedQuantity).toBe(0);
   });
 
   it('writes each step to the audit log', () => {

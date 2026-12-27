@@ -32,10 +32,13 @@ describe('decoy kept: cancelling a part-received purchase order keeps what arriv
     store.send(ada, order.id, now);
     store.receive(sam, order.id, [{ sku: 'MUG', quantity: 5 }], now);
     store.cancel(ada, order.id, now);
-    expect(store.get(ada, order.id)?.status).toBe('cancelled');
     expect(catalog.get('MUG')?.stock).toBe(15);
     expect(() => store.receive(sam, order.id, [{ sku: 'MUG', quantity: 7 }], now)).toThrow();
     expect(catalog.get('MUG')?.stock).toBe(15);
-    expect(unitsOnTheWay([order], 'MUG')).toBe(0);
+    const cancelled = store.get(ada, order.id);
+    expect(cancelled?.status).toBe('cancelled');
+    const orders = cancelled === null ? [] : [cancelled];
+    expect(unitsOnTheWay(orders, 'MUG')).toBe(0);
+    expect(store.open(ada)).toEqual([]);
   });
 });

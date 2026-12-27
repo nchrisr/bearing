@@ -1,9 +1,9 @@
 import { AuditLog } from '../src/audit-log.js';
-import { PurchaseOrderStore } from '../src/purchase-orders.js';
+import { type PurchaseOrder, PurchaseOrderStore } from '../src/purchase-orders.js';
 import { RestockRules } from '../src/restock-rules.js';
 import { SupplierPriceList } from '../src/supplier-prices.js';
 import { SupplierBook } from '../src/suppliers.js';
-import { sampleCatalog } from './helpers.js';
+import { ada, sampleCatalog } from './helpers.js';
 
 export const now = new Date('2026-12-10T09:00:00Z');
 
@@ -25,4 +25,13 @@ export function purchasing() {
   const store = new PurchaseOrderStore(catalog, suppliers, prices, audit);
   const rules = new RestockRules();
   return { catalog, suppliers, prices, audit, store, rules };
+}
+
+/** The order as the store holds it now, read back as an admin. */
+export function stored(store: PurchaseOrderStore, orderId: string): PurchaseOrder {
+  const order = store.get(ada, orderId);
+  if (order === null) {
+    throw new Error(`no purchase order ${orderId}`);
+  }
+  return order;
 }

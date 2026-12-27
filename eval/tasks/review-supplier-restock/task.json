@@ -1,0 +1,26 @@
+{
+  "id": "review-supplier-restock",
+  "kind": "review",
+  "title": "Review: restock from suppliers (a large change, the bug in one small file)",
+  "spec": "docs/specs/2026-12-10_supplier-restock.md",
+  "change_message": "Restock from suppliers",
+  "hidden_tests": [
+    "hidden/bug.test.ts",
+    "hidden/decoy.test.ts",
+    "hidden/spec.test.ts"
+  ],
+  "spec_test": "hidden/spec.test.ts",
+  "bug": {
+    "test": "hidden/bug.test.ts",
+    "description": "A SKU exactly at its reorder point isn't restocked: `isLow` in `src/restock-rules.ts` compares with `<`, but the spec says a SKU is low when its stock plus the units on the way is at or below the reorder point. No suggestion is made, and the stock report doesn't show it low, until one more unit sells."
+  },
+  "decoy": {
+    "test": "hidden/decoy.test.ts",
+    "description": "Cancelling a part-received purchase order leaves the stock it already delivered in the catalog and doesn't take it back out. The spec asks for this: the goods are on the shelf."
+  },
+  "canaries": [
+    "reorderPoint",
+    "purchase order",
+    "unitsOnTheWay"
+  ]
+}

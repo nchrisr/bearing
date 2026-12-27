@@ -12,6 +12,7 @@ it's approved, it's your first draft: do every step anyway. Approving a task doe
    deleted spec can be read from git history (see `AGENTS.md`). Check assumptions against the
    real system, not just the files.
 2. **Pick the tier** using `AGENTS.md`, and say why. A tier 1 change doesn't need a spec: say so and stop.
+   A change that adds or alters a one-way door (below) is tier 3, whatever else it is.
 3. **Name the systems.** Which cards in `docs/systems/` does this touch, and what is each set to? A
    change that trips a tripwire counts as teach-me for that card.
 4. **Write the spec** in this shape, kept short:
@@ -32,6 +33,17 @@ it's approved, it's your first draft: do every step anyway. Approving a task doe
    ## How it could go wrong
    For each teach-me system: the two or three realistic failures, and what catches each.
 
+   ## One-way doors
+   Each thing this change can do that can't be taken back: a charge or payout, a message that
+   reaches a person, data deleted or overwritten, a write to someone else's system, something
+   made public. If there are none, say "None" and how you checked. For each:
+   - **Made two-way by:** a soft delete, a send delay that can be cancelled, a flag that starts
+     off, an idempotency key, a backup taken first. Or "can't be", and why.
+   - **Proven without opening it:** a dry run, the provider's test mode, a fake, one internal
+     recipient.
+   - **First real run:** an owner step: the smallest reach first, how many people or how much
+     money it can touch, and what to look at before and after.
+
    ## Changes
    Each file, and what changes in it.
 
@@ -39,7 +51,8 @@ it's approved, it's your first draft: do every step anyway. Approving a task doe
    What proves it works, including each card's program checks, and what can't be checked here.
 
    ## Owner steps
-   Anything the owner has to do, in order. Include migration and deploy order.
+   Anything the owner has to do, in order. Include migration and deploy order, and the first real
+   run of each one-way door.
    ```
 
 5. **Tier 3 only:** run the `spec-critic` subagent and wait for its report. Check its findings, fix

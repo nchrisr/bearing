@@ -14,4 +14,5 @@ only repeats generic advice isn't earning its place.
 | `data-and-schema` | Teach me | lost data; code and schema disagree during a deploy |
 | `privacy` | Teach me | personal data reaches the wrong place |
 | `payments` | Teach me | a charge taken twice, or not at all |
+| `outbound-messages` | Teach me | a message sent to the wrong people, or twice, that can't be recalled |
 | `performance` | Keep me posted | a page or job slows as data grows |

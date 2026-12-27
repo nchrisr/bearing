@@ -69,12 +69,15 @@ Don't explain what you built or why, don't filter the findings, and don't add yo
 
 5. **Confirm.** Run the same checks as CI yourself, and the UI tests if the change shows on screen. If
    any fail, say so with the output. Don't change the fixer's work to make them pass; flag it instead.
+   Nothing in this loop opens a one-way door: checks run on fakes, a test mode or a dry run.
 
 6. **Tell the owner, by the dial,** in plain language:
    - **Teach me** cards: each system reviewer's briefing, one system at a time, checking it makes sense
      before the next. For `harness-files`, show the hooks diff word for word first, before any summary.
    - the counts: findings, fixed, rejected, flagged; then each flagged item as a question, one at a
      time, with what happens either way.
+   - each one-way door in the spec: how it was proven without opening it, and the owner step for
+     its first real run.
    - **Keep me posted** cards: their paragraphs go in the PR summary, not in chat.
    - the UI reviewer's notes, if any, in one short list, and the screenshots' folder.
    - before a demo, the differences in look and layout you see between the latest screenshots and

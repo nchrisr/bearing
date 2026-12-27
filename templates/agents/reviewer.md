@@ -18,7 +18,8 @@ System reviewers check each touched system card separately. You check the whole 
 - **The rules:** each hard constraint in `AGENTS.md`, and the code style overrides (plain code over
   clever syntax; unknown is explicit).
 - **Correctness:** real bugs and edge cases, traced through the code rather than guessed.
-- **Tests:** do they cover what changed?
+- **Tests:** do they cover what changed? For a change that shows on screen, does each flow the
+  spec lists have a browser test that does its steps and checks its outcome?
 
 Report only real problems, most serious first, as a numbered list a fixer can take one at a time:
 

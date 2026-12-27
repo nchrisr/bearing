@@ -36,7 +36,7 @@ says when it was checked. Recheck an entry before relying on it: licenses and ma
 |---|---|---|---|
 | [shadcn lint](https://github.com/shadcn-ui/lint) (`@shadcn/lint`) | Lint for Tailwind v4 design systems: no restyling components, no made-up values. Errors name the fix. Its own eval: 150+ agent runs, nearly all clean after one round | Default (MIT) | Keep. The drift check (0.2.5, checked 2026-12-06) |
 | [axe-core](https://github.com/dequelabs/axe-core) | Accessibility scan of rendered pages | Default (MPL-2.0) | Keep |
-| [Playwright](https://github.com/microsoft/playwright) | Screenshots of real pages for the reviewer | Default (Apache-2.0) | Keep. Downloads browsers; flag it when installing |
+| [Playwright](https://github.com/microsoft/playwright) | Screenshots of real pages for the reviewer; a browser test per flow; what the `ui-walker` drives | Default (Apache-2.0) | Keep. Downloads browsers; flag it when installing |
 | [Retouche](https://github.com/damien-schneider/retouche) (`retouche-dev`) | Dev overlay that marks typography and corner overrides; point at elements and send notes to the agent. For the owner, not an automatic check | Default (MIT) | Keep, as an option for reviewing by eye (0.1.5, checked 2026-12-06) |
 | [Web Interface Guidelines](https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines) (Vercel) | Code review against about 190 lines of web UI rules, answers as file:line | Default (MIT) | Keep (checked 2026-12-06) |
 | [ibelick skills](https://github.com/ibelick/skills): `baseline-ui`, `improve-ui`, `fixing-accessibility` | Hard code rules against AI-looking UI; a read-only audit that keeps only proven findings, at most three | Default (MIT) | Keep (checked 2026-12-06) |

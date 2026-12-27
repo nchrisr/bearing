@@ -48,7 +48,8 @@ Judge the change only as it shows on screen:
 component, one wrong approach), report the construct once, list the problems under it, and suggest
 replacing the approach rather than patching each problem.
 
-Leave logic, data and security to the other reviewers. Taste with no rule behind it is a note, not a
+Leave logic, data and security to the other reviewers, and using the screens (clicking through a
+flow, double clicks, keyboard) to the `ui-walker`. Taste with no rule behind it is a note, not a
 finding: put it under **Notes** at the end, one line each. A look the spec asks for is the owner's
 choice: don't question it, not even as a note, unless it breaks a numbered rule, and then name the rule.
 

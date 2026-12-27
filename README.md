@@ -131,7 +131,7 @@ flowchart TB
 ```mermaid
 flowchart LR
     C["An agent makes a change"] --> S["Stop hook<br/>tests, type checks, doc references"]
-    S --> R["Review loop<br/>systems touched, blast radius,<br/>dependency scan, hooks diff,<br/>screens against the design standard"]
+    S --> R["Review loop<br/>systems touched, blast radius,<br/>dependency scan, hooks diff,<br/>screens against the design standard,<br/>flows walked in a browser"]
     R --> O["You review and merge"]
 ```
 

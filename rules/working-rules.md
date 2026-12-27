@@ -45,6 +45,9 @@ Copied into a project's `AGENTS.md` at setup, adapted to its words.
   layout. Anything not asked for is fixed, or named in the demo message. A redesign keeps a screen's
   layout pattern unless the owner asked to change it: a changed pattern is a question, not a
   surprise. Removing shared chrome (a header, a menu): say where each of its controls went.
+- **A report starts at the feature map.** Given "the sidebar is slow", a screenshot or a question
+  mark, find the area in `docs/features/` first: what it is, how to get there, which files. Then
+  open it and see the problem yourself before reading the code.
 - **Use it before you demo.** A screenshot shows how a screen looks, not whether it works. Where
   the app opens in a browser, do each flow you changed yourself, start to finish, before showing
   it: click it, don't read it.

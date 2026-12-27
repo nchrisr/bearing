@@ -19,7 +19,8 @@ System reviewers check each touched system card separately. You check the whole 
   clever syntax; unknown is explicit).
 - **Correctness:** real bugs and edge cases, traced through the code rather than guessed.
 - **Tests:** do they cover what changed? For a change that shows on screen, does each flow the
-  spec lists have a browser test that does its steps and checks its outcome?
+  spec lists have a browser test that does its steps and checks its outcome? If the diff adds,
+  moves, renames or removes a screen or a control, is its area file in `docs/features/` updated?
 
 Report only real problems, most serious first, as a numbered list a fixer can take one at a time:
 

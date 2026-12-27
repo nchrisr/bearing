@@ -29,6 +29,7 @@ changing something on the base branch, the flag rules below still apply.
    can show with a failing test is real. A typecheck or lint result is not that test. For a
    `[walk]` finding, that test is a browser test that does what the walker did, where the project
    has a browser test runner; where it has none, the closest test of the component or handler.
+   A `[map]` finding needs no test: correct the area file in `docs/features/` to match the screen.
 2. **Decide**, in one of three ways:
    - **Fixed:** it's real, yours to fix, and you have a test that fails because of it. Make the
      smallest change that fixes it, keep the failing test and make it pass. Follow `AGENTS.md`. Only a

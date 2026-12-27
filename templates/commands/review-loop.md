@@ -39,7 +39,7 @@ Don't explain what you built or why, don't filter the findings, and don't add yo
      and the blast-radius output;
    - if the change shows on screen (a screen, a shared component, styles or theme) and the project
      has `docs/design/standard.md`: first take screenshots yourself, the way `AGENTS.md` says to see
-     a screen, of each screen the change touches, in the states the spec names, at desktop and phone
+     a screen and the feature map (`docs/features/`) says to reach it, of each screen the change touches, in the states the spec names, at desktop and phone
      width (1280 and 390 pixels), saved outside the repo. Take the approved screens the standard
      lists the same way, at both widths. Then start the `ui-reviewer` subagent with only: the branch
      and base, the set-aside paths, the spec path and the screenshot paths, each named by screen,
@@ -57,7 +57,8 @@ Don't explain what you built or why, don't filter the findings, and don't add yo
    the same with `scripts/deps-check.sh`, with the same excludes.
 
    Merge every numbered finding into one list, renumbered, each keeping its wording and `[card]` tag
-   (`[ui]` for the UI reviewer's, `[walk]` for the UI walker's). The UI reviewer's and the
+   (`[ui]` for the UI reviewer's, `[walk]` for the UI walker's, `[map]` for a feature map entry
+   the walker found wrong: the fix for those is the area file). The UI reviewer's and the
    walker's notes are not findings: keep them for step 6.
    Add, as findings too, any problem a system reviewer noted outside its own card, tagged
    `[noticed by <card>]`, word for word. Where several findings describe the same problem in the same

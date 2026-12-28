@@ -21,6 +21,10 @@ Copied into a project's `AGENTS.md` at setup, adapted to its words.
 - **Only the session the owner is talking to uses voice.** A background session never speaks unless
   the owner spoke to it first in that session.
 - **One task, one session, one worktree.** Only one session at a time changes the database schema.
+- **Two sessions never edit the same file.** Before starting work beside other work, run
+  `scripts/in-flight.sh` with the files you expect to change. A shared file means one waits for
+  the other; a shared card with different files is named to the owner. To choose what can start
+  together from a list, use `/pick-parallel`.
 - **Wait for a subagent's own report.** A subagent in the background reports back by itself when it
   ends; until then do other work or end your turn. Never wait with a shell loop that polls its
   output file, a `sleep`, a monitor or a timed wakeup: the loop outlives the report and holds the

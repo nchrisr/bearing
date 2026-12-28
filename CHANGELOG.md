@@ -2,7 +2,7 @@
 
 Each upgrade reads the entries after the version a project was set up from.
 
-## 0.9.44 — 2026-12-27
+## 0.9.46 — 2026-12-27
 - **Eval: the practice app can be opened and used.** `npm run preview` in `eval/app` serves its
   screens with sample data kept in memory, and a line under each screen counts what it was asked
   to do. The practice app's `AGENTS.md` says how to open it, so the review loop can take real
@@ -12,6 +12,24 @@ Each upgrade reads the entries after the version a project was set up from.
   The button reads and announces as held while an order is being placed, but a second press
   places a second order. Its spec lists Flows. One decoy.
 - No change for projects.
+
+## 0.9.45 — 2026-12-27
+- **Parallel work that doesn't cross.** The only rule for several sessions was one schema change
+  at a time; spotting two tasks on the same files was left to the model. A new script,
+  `scripts/in-flight.sh`, lists where a set of paths crosses the unmerged branches and the other
+  worktrees' uncommitted files: the same file, or a different file on the same system card. It
+  only reads.
+- **`/spec` runs it** on the spec's Changes: a shared file means one task waits for the other; a
+  shared card is named to the owner. **`/review-loop` runs it again** on what the change really
+  touched.
+- **`/pick-parallel`:** give it a list of things to build and a number. It sizes each item (files,
+  cards, tier), leaves out what crosses work in flight, and picks a set with no shared file, at
+  most one schema change, and nothing waiting on anything else in the set.
+- Projects: take `scripts/in-flight.sh`, `.claude/commands/pick-parallel.md` and the new `spec`
+  and `review-loop`; add the "Two sessions never edit the same file" working rule.
+- **Sensitive:** setup adds `scripts/in-flight.sh` to the allowlist beside the other review
+  scripts, so it runs without asking. It runs `git worktree list`, `git for-each-ref`, `git diff
+  --name-only` and `git ls-files`, in this repository and in its other worktrees.
 
 ## 0.9.43 — 2026-12-27
 - **A UI walker: someone uses the change before the owner does.** Until now a change on screen was

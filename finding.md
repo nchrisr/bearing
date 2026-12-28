@@ -3,6 +3,9 @@
 A finding is how a lesson from one project reaches every project.
 
 ## In the project
+The project keeps its own lesson first: a check where a program can catch it (`/make-check`), and a
+line in `docs/learnings.md`. A finding is the part of the lesson that is true in every project.
+
 When something slipped through, ask the session: "Should the harness have caught this? Write a
 harness finding." It writes this, in chat or a scratch file, never committed to the project:
 
@@ -19,7 +22,7 @@ the wrong system, no card, no check, a rule in prose that a tool could have enfo
 
 **Strip the project out.** No code, names, file paths, customers or numbers that identify it. If the
 lesson can't be stated without them, it's a project rule, not a harness rule: it goes in the project's
-own `AGENTS.md` or card instead.
+own `AGENTS.md`, card or `docs/learnings.md` instead.
 
 **Sort the lesson first.** Is it about *how the agent works* (how it checks, searches, plans, reviews
 or verifies), true whatever the project builds? Then it's a harness finding. Is it *what an expert in

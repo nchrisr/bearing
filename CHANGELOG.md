@@ -2,6 +2,26 @@
 
 Each upgrade reads the entries after the version a project was set up from.
 
+## 0.9.54 — 2026-12-28
+- **A finding is now one file with a fixed header.** `finding.md` gives each finding a header the
+  harness repo can sort by: `rule`, `scope` (`all`, a language, `ui`, a platform or tool), `kind`
+  (`missed` or `taste`), `strength` (`must` or `prefer`) and `where`. Under it: what happened, why
+  the harness missed it, why the rule, an example and whether a program can check it. One finding
+  per file, saved outside the project.
+- **Taste counts.** A finding can come from an approach that worked but wasn't how the owner wants
+  it, not only from something that slipped through.
+- **Stack lessons can be findings.** A lesson true for every project on a language, platform or
+  kind of screen is a finding with that scope, and lands in that pack. What only an expert in one
+  project's subject knows still stays in that project.
+- **Examples use made-up names.** The example keeps the shape of what happened and nothing that
+  identifies the project. A finding has no field for where it came from.
+- **Bringing a finding in.** The harness repo session changes an overlapping rule in place, stops
+  on a contradiction, puts the rule in the file its scope loads, and keeps the example in the pull
+  request unless the rule can't be followed without it.
+- **Plugin:** the `finding` skill's description now also matches "turn this into a finding" and
+  "take this to Bearing".
+- Projects: nothing to take. The next finding you write uses the new shape.
+
 ## 0.9.53 — 2026-12-28
 - **Eval: four held-out tasks.** A change worked over against the same tasks can come to fit them.
   So four tasks, one of each sort (`feature-discount-limits`, `review-carrier-updates`,

@@ -96,7 +96,7 @@ orders to follow.
 | **Fewer tokens** | Small answers instead of file-by-file searching. An optional code index tells agents where code is and what uses it, the review loop hands reviewers the blast radius of a change, and the always-loaded instructions file has a size budget. |
 | **Docs that stay true** | A check fails when the docs name a file that's gone, a line number that has moved, or a function that's no longer there. |
 | **Rules a program enforces** | Anything a linter, test or hook can check goes in one. Prose is for the rest. |
-| **It learns** | When something slips through, `/make-check` turns it into a check that fails if it happens again, written and proven by agents that weren't there, and the project logs the lesson with where it's applied. The part that's true everywhere becomes a finding, then a harness change, and every project picks it up on its next upgrade. |
+| **It learns** | When something slips through, `/make-check` turns it into a check that fails if it happens again, written and proven by agents that weren't there, and the project logs the lesson with where it's applied. The part that's true everywhere, or for every project on the same stack, becomes a finding, and so does an approach that worked but wasn't to your taste. A finding becomes a harness change, and every project picks it up on its next upgrade. |
 
 ## How it works
 
@@ -328,7 +328,9 @@ harness that installs its own safety rule could install a weaker one.
   agent writes the check from what was seen, another proves it fails when the rule is broken, and
   the lesson goes in `docs/learnings.md`.
 - **Something slipped through:** in that project, "Should the harness have caught this? Write a
-  harness finding." Bring the finding here and ask for a change. Review it as a pull request.
+  harness finding." Bring the finding file here and ask for a change. Review it as a pull request.
+- **It worked, but not to your taste:** in that project, "Turn what we just did into a finding for
+  the harness." The same file, marked `taste`, and the same way in.
 
 ## What's here
 
@@ -336,7 +338,7 @@ harness that installs its own safety rule could install a weaker one.
 |---|---|
 | `setup.md` | The prompt for setting up a new or existing project. Start here. |
 | `upgrade.md` | The prompt for bringing a project up to the latest harness version. |
-| `finding.md` | How a project reports something the harness should have caught. |
+| `finding.md` | How a project reports something the harness should have caught, or an approach the owner corrected, and how this repo takes it in. |
 | `evaluate.md` | How to test a tool or rule fairly before adopting it. |
 | `eval/` | The evaluation suite: a practice app, tasks, runner, scorer and results per version. |
 | `trust-rule.md` | The rule that keeps harness content from acting as instructions. |
@@ -364,8 +366,8 @@ way. **Pull requests go to `develop`.** `main` holds released versions only: the
 `develop` into `main` to release, and projects read the harness from `main` (`source.md`), so they
 never pick up work in progress.
 
-1. **Start from a finding** (`finding.md`), with the project stripped out: no code, names, file paths,
-   customers, secrets or incidents that identify a project. If the lesson can't be stated without
+1. **Start from a finding** (`finding.md`), with the project stripped out: no names, file paths,
+   customers, secrets or incidents that identify a project, and no code copied from one. If the lesson can't be stated without
    them, it belongs in that project, not here.
 2. **One concern per branch,** cut from `develop`. Name the branch after the change.
 3. **Prove it.** A new check runs on a real project and on made-up cases that must pass and must fail.

@@ -1,5 +1,5 @@
 name: Harness finding
-description: Something a coding agent got wrong that the harness should have caught.
+description: Something a coding agent got wrong, or did in a way you had to correct, that the harness should cover.
 title: "Finding: "
 labels: ["finding"]
 body:
@@ -13,7 +13,7 @@ body:
     id: what-happened
     attributes:
       label: What happened
-      description: The bug, slowdown or risky move, in general terms.
+      description: The bug, slowdown, risky move or approach you corrected, in general terms.
     validations:
       required: true
   - type: textarea
@@ -27,9 +27,10 @@ body:
     id: kind
     attributes:
       label: What kind of lesson is it?
-      description: "`finding.md`: how the agent works belongs in the harness; what an expert in your subject knows belongs in your project."
+      description: "`finding.md`: how the agent works, or what holds for every project on a stack, belongs in the harness; what an expert in your project's subject knows belongs in your project."
       options:
         - How the agent works (checks, searches, plans, reviews, verifies)
+        - True for every project on a language, platform or kind of screen
         - What an expert in the subject knows
         - Not sure
     validations:
@@ -38,7 +39,36 @@ body:
     id: proposed-rule
     attributes:
       label: Proposed rule
-      description: The general rule, written so it fits any project.
+      description: One line, written as an instruction, so it fits any project it applies to.
+  - type: input
+    id: scope
+    attributes:
+      label: Scope
+      description: "`all`, a language (python, rust, typescript...), `ui`, or a platform or tool."
+  - type: dropdown
+    id: finding-kind
+    attributes:
+      label: Missed or taste?
+      options:
+        - Missed (the agent got it wrong)
+        - Taste (it worked, but not how I want it)
+  - type: dropdown
+    id: strength
+    attributes:
+      label: Strength
+      options:
+        - Must
+        - Prefer
+  - type: textarea
+    id: why-rule
+    attributes:
+      label: Why the rule
+      description: One or two sentences, so an agent can judge a case the rule doesn't name.
+  - type: textarea
+    id: example
+    attributes:
+      label: Example
+      description: What the agent did, then what you wanted, rewritten with made-up names. No code copied from your project.
   - type: input
     id: where
     attributes:

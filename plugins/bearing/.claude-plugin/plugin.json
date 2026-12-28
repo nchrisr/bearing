@@ -1,7 +1,7 @@
 {
   "name": "bearing",
   "description": "Set up, upgrade and report findings for the Bearing coding agents harness",
-  "version": "0.9.33",
+  "version": "0.9.40",
   "author": {
     "name": "nchrisr"
   },

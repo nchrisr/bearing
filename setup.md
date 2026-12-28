@@ -131,14 +131,20 @@ that says nothing specific to this project should be cut or rewritten.
   weekly scan: on GitHub, Dependabot alerts and security updates (an owner step: free, but it's a
   setting); elsewhere, a scheduled pipeline. If OSV-Scanner isn't installed, say how to install it.
 - **`.claude/agents/`:** `reviewer`, `spec-critic`, `fixer`, `system-reviewer`, `large-reader`,
-  `check-writer`, `check-prover` from the templates, and `ui-reviewer` for a project with screens.
+  `check-writer`, `check-prover` from the templates, `ui-reviewer` for a project with screens, and
+  `ui-walker` for one whose screens open in a browser.
 - **Screens** (only if the project has any):
   - **`docs/design/standard.md`** from `<harness>/templates/design-standard.md`. Cross out, with a
     reason, any rule that doesn't fit; keep "Learned in this project" empty until the owner's picks
     fill it. Under "Approved screens", list the screens the owner says already look right; add
     each one the owner approves in a demo from then on.
+  - **Browser tests** (web projects): Playwright, from the catalog, through the `dependencies`
+    card. It downloads browsers: say so, and how big, before installing. One browser test per
+    flow, run in CI. If the project has no browser tests yet, say so in the owner steps and offer
+    the first one as a task; don't write a suite during setup.
   - **In `AGENTS.md`, a Screens section:** the UI kit and where shared components live; how to see a
-    screen (the exact command and URL, or "no way yet"); that new screens and mockups follow
+    screen (the exact command and URL, or "no way yet"); the test account and sample data a walk
+    signs in with, never a real one; that new screens and mockups follow
     `docs/design/standard.md`; and that kits not already in the project come from
     `<harness>/packs/ui/catalog.md`, defaults first, anything else only on the owner's yes, through
     the `dependencies` card.
@@ -172,7 +178,8 @@ that says nothing specific to this project should be cut or rewritten.
   - **`.gemini/agents/`:** the agents from the templates, the same text with Gemini's frontmatter:
     `name`, `description`, and `tools` as a list of Gemini's tool names. Reviewers get
     `[read_file, grep_search, glob, list_directory, run_shell_command]`; the fixer, the
-    check-writer and the check-prover add `write_file` and `replace`.
+    check-writer and the check-prover add `write_file` and `replace`; the `ui-walker` adds
+    `write_file`.
   - **`.gemini/commands/`:** `spec.toml`, `review-loop.toml`, `make-check.toml` and `pick-parallel.toml`: `description`, and `prompt` holding
     the template's text with `$ARGUMENTS` written as `{{args}}`. No `!{...}` shell injection in a
     prompt; the agent runs commands itself, where the allowlist applies.
@@ -219,7 +226,9 @@ Don't just say it's done. Check and report each, including what you couldn't che
    For Gemini CLI, run it once more with `GEMINI_PROJECT_DIR` set instead of `CLAUDE_PROJECT_DIR`,
    and confirm `.gemini/settings.json` is valid JSON too.
    For a project with screens, take one screenshot the way `AGENTS.md` says and look at it: it shows
-   the screen with its data, not an error page or a blank one.
+   the screen with its data, not an error page or a blank one. Where the app opens in a browser,
+   start the `ui-walker` on one existing flow, written as three or four steps: it should finish the
+   flow, save its screenshots outside the repo, and leave nothing behind.
 2. Run `scripts/systems-touched.sh` on a sample change touching one card's files, and on one that
    trips another card's tripwire. Confirm both cards are listed with the right setting. Then test
    **every** `watch` pattern with two added lines: one that creates the risky thing (must trip) and one

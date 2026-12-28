@@ -51,6 +51,10 @@ it's approved, it's your first draft: do every step anyway. Approving a task doe
    ## Testing
    What proves it works, including each card's program checks, and what can't be checked here.
 
+   **Flows** (only if the change shows on screen): each thing a person does with it, as numbered
+   steps from a starting screen, and what they should see at the end. Each flow gets a browser
+   test, where the project has a browser test runner, and is walked in the review.
+
    ## Owner steps
    Anything the owner has to do, in order. Include migration and deploy order, and the first real
    run of each one-way door.

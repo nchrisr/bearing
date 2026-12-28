@@ -18,7 +18,8 @@ System reviewers check each touched system card separately. You check the whole 
 - **The rules:** each hard constraint in `AGENTS.md`, and the code style overrides (plain code over
   clever syntax; unknown is explicit).
 - **Correctness:** real bugs and edge cases, traced through the code rather than guessed.
-- **Tests:** do they cover what changed?
+- **Tests:** do they cover what changed? For a change that shows on screen, does each flow the
+  spec lists have a browser test that does its steps and checks its outcome?
 - **One-way doors:** does the diff do anything that can't be taken back (a charge, a message to a
   person, a delete or overwrite, a write to an outside system, a publish) that the spec doesn't
   list? For each one listed: is it built the way the spec says, and can a test, a retry or a

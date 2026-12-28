@@ -38,9 +38,6 @@ Judge the change only as it shows on screen:
   up for it (2.5.8); an action that needs dragging, with no click or keyboard way to do it (2.5.7);
   a sign-in field that blocks paste or a password manager (3.3.8); content that moves or rotates by
   itself for more than five seconds with no way to pause it (2.2.2).
-- **Contradictions:** where the spec and the standard ask for things that can't both hold on this
-  screen (a dense table in a style built on blur, a second accent beside rule 8), name both sides
-  and the rule. Don't pick one: it goes to the owner as a question.
 - **Built-ins:** a modal, menu, popover or tooltip built by hand (`document` or `window` listeners,
   a hand-written focus trap, a portal to escape stacking, ARIA roles on plain elements) where the
   browser's `<dialog>` or Popover API would do, with no comment saying why.

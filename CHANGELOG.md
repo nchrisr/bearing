@@ -2,6 +2,24 @@
 
 Each upgrade reads the entries after the version a project was set up from.
 
+## 0.9.41 — 2026-12-27
+- **`/make-check`: turn something that went wrong into a check.** The session writes down only what
+  was seen. A new `check-writer` agent, which wasn't there, finds the cause and writes the cheapest
+  program that catches the whole kind of mistake: a lint rule, a guard test, a unit test or a
+  browser test. A new `check-prover` agent then breaks the rule a different way in a throwaway copy
+  of the repo, and the check must fail; it also tries a near miss, which must pass. One retry, then
+  the owner. A check for a problem that isn't fixed yet is committed with its fix, not alone.
+- **A learnings log.** `docs/learnings.md` holds what the project has taught its agents, one line
+  each, with where each lesson is applied: a check's name and file, or `prose`. `/spec` and the
+  `spec-critic` read it; `/make-check` and the review loop add to it. The doc-reference check
+  fails if a check it names is moved or deleted.
+- **Working rules:** when something slips through, make it a check, record it, then ask whether the
+  harness should have caught it.
+- Projects: take `.claude/commands/make-check.md`, the `check-writer` and `check-prover` agents,
+  and the new `spec`, `review-loop` and `spec-critic`; add `docs/learnings.md` from the template
+  and the one-line pointer in `AGENTS.md`; replace the "When something slips through" working rule.
+  Nothing new runs on its own: no hook, allowlist or dependency changes.
+
 ## 0.9.40 — 2026-12-27
 - **Eval: a browser that hangs no longer stops the run or leaves Chrome behind.** On macOS, headless
   Chrome sometimes stops answering before its first tab opens (its main thread waits forever in the

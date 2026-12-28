@@ -2,7 +2,7 @@
 
 Each upgrade reads the entries after the version a project was set up from.
 
-## 0.9.49 — 2026-12-27
+## 0.9.50 — 2026-12-27
 - **Eval: the practice app can be opened and used.** `npm run preview` in `eval/app` serves its
   screens with sample data kept in memory, and a line under each screen counts what it was asked
   to do. The practice app's `AGENTS.md` says how to open it, so the review loop can take real
@@ -12,6 +12,14 @@ Each upgrade reads the entries after the version a project was set up from.
   The button reads and announces as held while an order is being placed, but a second press
   places a second order. Its spec lists Flows. One decoy.
 - No change for projects.
+
+## 0.9.49 — 2026-12-28
+- **Rust: unit tests in their own file.** Tests at the bottom of a source file grew to about half
+  its lines. The Rust pack now says a module ends with `#[cfg(test)] mod tests;` and its tests go
+  in `<module>/tests.rs`, where they still reach private items. New modules only in an existing
+  project. The reviewer checklist has a line for it.
+- Rust projects: take the new `packs/languages/rust.md`. No existing tests need to move.
+- Nothing new runs on its own: no hook, allowlist or dependency changes.
 
 ## 0.9.48 — 2026-12-28
 - **Repetitive or empty code is a decision.** In `/spec`, code a design needs written out by hand

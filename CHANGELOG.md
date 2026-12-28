@@ -2,6 +2,26 @@
 
 Each upgrade reads the entries after the version a project was set up from.
 
+## 0.9.51 — 2026-12-28
+- **UI reviewer: five WCAG 2.2 access checks.** The `ui-reviewer` now looks for a sticky header or
+  overlay that can cover the focused control, a pointer target under 24 by 24 CSS pixels, an
+  action that needs dragging, a sign-in field that blocks paste, and content that moves for more
+  than five seconds with no pause.
+- **Design standard: a "What to avoid" line before a mockup.** The two lines written before a
+  mockup become three: the third names two or three ways a screen for this kind of product lets
+  its users down, written for this product by the owner and the agent.
+- **Working rules: say when a lookup failed or fell back, and where a design choice came from.**
+  Retry a failed lookup once, then say so; say when a default stood in for a real answer; and in
+  the demo message, give one line per colour, font, spacing or layout choice naming its source.
+- **Setup: write down the theme's values.** If no file names the project's colours, type scale,
+  spacing, radii and motion times, setup writes one from the screens and points to it.
+- **UI catalog: UI UX Pro Max listed as a Maybe**, for its rule lookup only, not its design
+  system generator.
+- Projects: take the new `ui-reviewer`, add the "What to avoid" line and its Sources line to
+  `docs/design/standard.md`, and take the new working rules. If no file names the project's
+  colours, type scale, spacing scale, radii and motion times, write one from what the screens use
+  now and point to it from the Screens section. Existing screens aren't re-reviewed.
+
 ## 0.9.50 — 2026-12-27
 - **Eval: the practice app can be opened and used.** `npm run preview` in `eval/app` serves its
   screens with sample data kept in memory, and a line under each screen counts what it was asked

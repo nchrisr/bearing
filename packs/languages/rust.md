@@ -22,6 +22,17 @@ The rules that matter most (from the guides it builds on; read the Google guide 
 - Errors are typed (`Result<T, E>` with a meaningful `E`); a library never panics on bad input.
 - Public items have doc comments, with an example where it helps.
 
+## Common traits on a generic type
+`derive` puts its requirement on the type parameter itself (`T: Clone`), even when only the field
+that holds it needs one (`Rc<T>`, `PhantomData<T>`). For `Clone`, `Debug`, `PartialEq` and the like on
+a generic type, try in this order:
+1. `#[derive(...)]`.
+2. If `derive` puts the wrong requirement on the type parameter, ask whether the type needs that
+   parameter at all.
+3. If it does, the `derive-where` crate, which puts the requirement where you say. It's a
+   procedural macro, so the stranger check comes first (see Dependencies).
+4. By hand, when the behaviour is custom or the crate isn't worth adding. The spec says which.
+
 ## End-of-turn hook checks
 `cargo clippy --all-targets -- -D warnings` · `cargo test`. File types: `\.(rs|toml)$`.
 

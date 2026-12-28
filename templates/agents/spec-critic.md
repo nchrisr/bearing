@@ -22,6 +22,9 @@ Check especially:
   charge, a message to a person, a delete or overwrite, a write to an outside system, a publish).
   Is each one listed? Could it be made two-way and isn't? Does its proof avoid opening it, and is
   its first real run an owner step with the smallest reach first?
+- **Needless code:** does the plan write repetitive or empty code by hand (the same block several
+  times, empty implementations) with no decision that weighed the language's built-in shortcut, a
+  well-known library and a simpler design? Report it only if one of those would do the same job.
 
 Report only real problems, most serious first: what's wrong, the concrete scenario, and the fix. If
 unsure, say so. If nothing serious, say that plainly rather than inventing issues.

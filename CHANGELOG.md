@@ -2,6 +2,25 @@
 
 Each upgrade reads the entries after the version a project was set up from.
 
+## 0.9.43 — 2026-12-27
+- **A UI walker: someone uses the change before the owner does.** Until now a change on screen was
+  judged from still screenshots and from the code. A new `ui-walker` agent opens the app in a real
+  browser with the project's Playwright and walks each flow the spec lists, finding controls by
+  role and name. Then it tries to break each one: double clicks, keyboard only, reload and Back,
+  bad input, slow and failing requests, phone width. It works on this machine or a named test
+  environment only, never opens a one-way door, and cleans up what it creates.
+- **Specs list Flows** for a change that shows on screen: the steps a person takes and what they
+  should see. Each gets a browser test where the project has a runner; the `reviewer` checks for
+  it, and the `fixer` proves a `[walk]` finding with one.
+- **Working rules:** use it before you demo.
+- Projects with screens that open in a browser: take the `ui-walker` agent and the new `spec`,
+  `review-loop`, `reviewer`, `fixer` and `ui-reviewer`; add the test account and sample data to
+  the Screens section of `AGENTS.md`. Playwright is needed for the walker; if it isn't installed,
+  the review loop says no one used the change in a browser. Installing it goes through the
+  `dependencies` card and downloads browsers.
+- **Sensitive:** the `ui-walker` has shell and file-writing tools, starts a browser and writes
+  scripts and screenshots to a folder outside the repo. No hook or allowlist changes.
+
 ## 0.9.42 — 2026-12-27
 - **One-way doors.** An action that can't be taken back (a charge or payout, a message that reaches
   a person, data deleted or overwritten, a write to someone else's system, something made public)

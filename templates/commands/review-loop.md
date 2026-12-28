@@ -1,5 +1,5 @@
 ---
-description: Review a finished tier 2 or 3 change with a general reviewer, one system reviewer per touched card, a UI reviewer when it shows on screen, and a separate fixer; then brief the owner by the dial
+description: Review a finished tier 2 or 3 change with a general reviewer, one system reviewer per touched card, a UI reviewer and a UI walker when it shows on screen, and a separate fixer; then brief the owner by the dial
 argument-hint: <spec path, if not obvious from the branch>
 ---
 
@@ -45,13 +45,20 @@ Don't explain what you built or why, don't filter the findings, and don't add yo
      and base, the set-aside paths, the spec path and the screenshot paths, each named by screen,
      state and width, the approved ones marked as such. If `AGENTS.md` gives no way to see a screen,
      tell it there are no screenshots.
+   - if the change shows on screen, the spec lists Flows, and `AGENTS.md` says how to open the app
+     in a browser on this machine: the `ui-walker` subagent, with only: the branch and base, the
+     set-aside paths, the spec path, the command and address from `AGENTS.md`, and a new folder
+     outside the repo for its scripts and screenshots. Start the app yourself first, and prove it
+     is up. If the app can't be opened that way, or Playwright isn't installed, don't start it:
+     say in step 6 that no one used the change in a browser.
 
    If `harness-files` is touched, also run `scripts/hooks-diff.sh --exclude <path> … <base>` yourself and keep its output
    unchanged for step 6; pass it to that card's system reviewer too. If `dependencies` is touched, do
    the same with `scripts/deps-check.sh`, with the same excludes.
 
    Merge every numbered finding into one list, renumbered, each keeping its wording and `[card]` tag
-   (`[ui]` for the UI reviewer's). The UI reviewer's notes are not findings: keep them for step 6.
+   (`[ui]` for the UI reviewer's, `[walk]` for the UI walker's). The UI reviewer's and the
+   walker's notes are not findings: keep them for step 6.
    Add, as findings too, any problem a system reviewer noted outside its own card, tagged
    `[noticed by <card>]`, word for word. Where several findings describe the same problem in the same
    place, keep one, with every reviewer's tag, and note how many reviewers raised it; count it once.
@@ -80,6 +87,8 @@ Don't explain what you built or why, don't filter the findings, and don't add yo
      its first real run.
    - **Keep me posted** cards: their paragraphs go in the PR summary, not in chat.
    - the UI reviewer's notes, if any, in one short list, and the screenshots' folder.
+   - the flows the UI walker walked, the tries it couldn't make, and its screenshots' folder; or
+     that no one used the change in a browser, and why.
    - before a demo, the differences in look and layout you see between the latest screenshots and
      the approved screens that the spec didn't ask for. Fix them first, or name them here.
 
@@ -93,6 +102,7 @@ Don't explain what you built or why, don't filter the findings, and don't add yo
    - If it shows on screen, take screenshots again of every screen that uses what changed, not only
      the one the owner asked about, and of the approved screens, and start the `ui-reviewer` again
      with the same brief as step 2. Fix what it finds before the demo, or name it in the demo message.
+     If it changes what a control in a listed flow does, start the `ui-walker` again on that flow.
    - If it changes what a formatter prints, search the tests for the old text (`git grep`) and
      update them or say which ones break.
    - Run the step 5 checks again, and list each such edit in the PR summary.

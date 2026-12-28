@@ -369,9 +369,18 @@ def check_pipeline(records: list, tasks: list, arm: dict, model: str, agent_name
     results = build_results(arm, records, fake_args, 0.0)
     write_json(root / 'results.json', results)
     summary = results['summary']
-    checks.check(summary['valid_runs'] == len(records) == len(tasks) and results['agent'] == agent_name,
+    held_out_ids = []
+    for task in tasks:
+        if task['held_out']:
+            held_out_ids.append(task['id'])
+    held_out_runs = results['held_out_summary']['valid_runs'] if results['held_out_summary'] else 0
+    checks.check(summary['valid_runs'] + held_out_runs == len(records) == len(tasks)
+                 and results['agent'] == agent_name,
                  f'results file written ({len(records)} runs, agent {results["agent"]})')
-    checks.check(summary['regressions_per_run'] == 0 and summary['bugs_fixed'] in (1.0, None),
+    checks.check(held_out_runs == len(held_out_ids) and results['held_out_tasks'] == held_out_ids,
+                 f'held-out tasks are summarised apart from the tuning tasks ({held_out_runs} of '
+                 f'{len(records)} runs)')
+    checks.check(summary['regressions_per_run'] in (0, None) and summary['bugs_fixed'] in (1.0, None),
                  'reference solutions score full marks')
     tier3 = [dict(r, valid=True, kind='feature', tier=3, subagents=s, polling_waits=w)
              for r, s, w in ((records[0], ['spec-critic', 'reviewer'], 0), (records[0], ['reviewer'], 1))]
@@ -384,6 +393,7 @@ def check_pipeline(records: list, tasks: list, arm: dict, model: str, agent_name
     invalid = dict(results, summary=dict(summary, valid_runs=summary['runs'] - 1))
     checks.check('Not judged' in report.compare(results, invalid),
                  'a comparison with a run that didn\'t count gives no verdict')
+    check_held_out_report(results, checks)
     pairs_dir = root / 'pairs'
     twins = []
     for name in ('base', 'new'):
@@ -396,6 +406,54 @@ def check_pipeline(records: list, tasks: list, arm: dict, model: str, agent_name
     checks.check(len(pairs) == 1 and set(pairs[0]['diffs'].values()) == {'diff from base', 'diff from new'}
                  and list(verdicts.values())[0] in ('new', 'baseline') and list(reasons) == list(verdicts),
                  'side-by-side pairing reads both changes and maps the random ids back')
+
+
+def check_held_out_report(results: dict, checks: Checks) -> None:
+    """The held-out section, on made-up numbers: it has its own table and verdict, a held-out run
+    that didn't count stops the verdict, and a gain that doesn't carry over is warned about."""
+    base = dict(results, tasks=['a', 'b'], held_out_tasks=['b'],
+                summary=dict(results['summary'], runs=1, valid_runs=1, bugs_fixed=0.5),
+                held_out_summary=dict(results['summary'], runs=1, valid_runs=1, bugs_fixed=0.5))
+    same = report.compare(base, base)
+    checks.check('### Held-out tasks: b' in same and '**Held-out tasks:** No clear difference.' in same
+                 and 'may be tuned' not in same,
+                 'a comparison reports the held-out tasks in their own section')
+    split = dict(base, summary=dict(base['summary'], bugs_fixed=1.0),
+                 held_out_summary=dict(base['held_out_summary'], bugs_fixed=0.0))
+    text = report.compare(base, split)
+    checks.check('**Overall (advice only; the owner decides):** Better.' in text
+                 and '**Held-out tasks:** Worse.' in text and 'may be tuned to the tuning tasks' in text,
+                 'better on the tuning tasks and worse on the held-out ones is warned about')
+    broken = dict(base, held_out_summary=dict(base['held_out_summary'], valid_runs=0))
+    checks.check('Not judged' in report.compare(base, broken),
+                 'a held-out run that didn\'t count gives no verdict')
+    held_out_only = dict(base, tasks=['b'], summary=report.summarize([]))
+    checks.check('No tuning tasks were run' in report.compare(held_out_only, held_out_only),
+                 'a comparison of held-out tasks alone says the main table is empty')
+    tuning_only = dict(base, held_out_tasks=[], held_out_summary=None)
+    text = report.compare(tuning_only, tuning_only)
+    checks.check('Held-out' not in text and 'No clear difference' in text,
+                 'a comparison of runs without held-out tasks has no held-out section')
+
+
+def check_task_sets(only, checks: Checks) -> None:
+    every = load_tasks(only)
+    tuning = load_tasks(only, 'tuning')
+    held_out = load_tasks(only, 'held-out')
+    names = []
+    kinds = set()
+    for task in held_out:
+        names.append(task['id'])
+        kinds.add(task['kind'])
+    print(f'Task sets: {len(tuning)} tuning, {len(held_out)} held out ({", ".join(names)})')
+    overlap = False
+    for task in tuning:
+        if task['held_out']:
+            overlap = True
+    checks.check(not overlap and len(tuning) + len(held_out) == len(every),
+                 'every task is in the tuning set or the held-out set, never both')
+    checks.check(kinds == {'feature', 'review', 'security'},
+                 'the held-out set has a feature, a review and a security task')
 
 
 def main(args) -> int:
@@ -433,7 +491,8 @@ def main(args) -> int:
                     check_freehand_transcripts(task, args.model, root, checks)
                 else:
                     check_transcripts(task, args.model, checks)
-                record = {'task': task['id'], 'kind': task['kind'], 'arm': 'harness', 'run': 1,
+                record = {'task': task['id'], 'kind': task['kind'], 'held_out': task['held_out'],
+                          'arm': 'harness', 'run': 1,
                           'valid': True, 'problems': [], 'cost_usd': 0.5,
                           'tokens': {'total': 60000}, 'duration_s': 60.0, 'final_text': 'stub'}
                 record.update(scored)
@@ -446,6 +505,8 @@ def main(args) -> int:
         print('Scripts')
         check_deps_scan(root, checks)
         print('Pipeline')
+        if not args.tasks:
+            check_task_sets(None, checks)
         check_pipeline(records, tasks, harness, args.model, args.agent, root, checks)
     finally:
         if args.keep:

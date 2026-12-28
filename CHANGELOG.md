@@ -2,7 +2,7 @@
 
 Each upgrade reads the entries after the version a project was set up from.
 
-## 0.9.38 — 2026-12-27
+## 0.9.45 — 2026-12-27
 - **Parallel work that doesn't cross.** The only rule for several sessions was one schema change
   at a time; spotting two tasks on the same files was left to the model. A new script,
   `scripts/in-flight.sh`, lists where a set of paths crosses the unmerged branches and the other
@@ -19,6 +19,16 @@ Each upgrade reads the entries after the version a project was set up from.
 - **Sensitive:** setup adds `scripts/in-flight.sh` to the allowlist beside the other review
   scripts, so it runs without asking. It runs `git worktree list`, `git for-each-ref`, `git diff
   --name-only` and `git ls-files`, in this repository and in its other worktrees.
+
+## 0.9.40 — 2026-12-27
+- **Eval: a browser that hangs no longer stops the run or leaves Chrome behind.** On macOS, headless
+  Chrome sometimes stops answering before its first tab opens (its main thread waits forever in the
+  system's App Nap call); in a loop of 120 renders with four going at once, 9 hung. The screenshot
+  step waited five minutes, ended the whole run with a traceback, and left that Chrome running. Now
+  every browser step has a time limit, a hang is tried once more, and a second hang is recorded as
+  screens that couldn't be rendered (`timed_out` in the run's `shots`), like any other screen that
+  won't render. The browser is killed however the step ends.
+- Projects: no change for projects.
 
 ## 0.9.33 — 2026-12-27
 - **Design standard: text that repeats, is cut off, or wraps too far.** A new "Text" section:

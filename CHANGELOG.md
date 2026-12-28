@@ -38,6 +38,24 @@ Each upgrade reads the entries after the version a project was set up from.
 - **Sensitive:** the `ui-walker` has shell and file-writing tools, starts a browser and writes
   scripts and screenshots to a folder outside the repo. No hook or allowlist changes.
 
+## 0.9.42 — 2026-12-27
+- **One-way doors.** An action that can't be taken back (a charge or payout, a message that reaches
+  a person, data deleted or overwritten, a write to someone else's system, something made public)
+  now has its own rules. A spec lists each one its change adds or alters: how it's made two-way,
+  how it's proven without opening it, and its first real run as an owner step with the smallest
+  reach first. Adding or altering one makes a change tier 3. The `spec-critic` and the `reviewer`
+  look for one-way doors the spec doesn't list.
+- **Checking never opens one.** A new working rule: tests, reviewers, the fixer and demos use a
+  fake, a test mode or a dry run, and an agent asks before its own one-way actions (a force push,
+  a deploy, a delete, a send).
+- **A new starter card, `outbound-messages`:** nothing reaches a real person from a test or
+  development run, a message is sent once, and a bulk send can be stopped part-way.
+- Projects: take the new `spec`, `review-loop`, `spec-critic`, `reviewer` and `fixer`; add the
+  "One-way doors" working rules and the tier 3 wording to `AGENTS.md`; list the project's one-way
+  doors there; add the `outbound-messages` card if the project sends email, SMS or push. If a
+  test or development run can reach a live key or real recipients today, closing that is its own
+  task. Nothing new runs on its own: no hook, allowlist or dependency changes.
+
 ## 0.9.41 — 2026-12-27
 - **`/make-check`: turn something that went wrong into a check.** The session writes down only what
   was seen. A new `check-writer` agent, which wasn't there, finds the cause and writes the cheapest

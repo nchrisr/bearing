@@ -36,9 +36,14 @@ Find out:
 - Which coding agents the owner uses here: Claude Code, Codex, Gemini CLI. The pointers found in the
   glass case check are a good guide
 - **Its systems, cut by how they fail:** sign-in and access, data and schema, money and numbers,
-  privacy, payments, performance, state and timing, and anything this project has that those miss.
+  privacy, payments, outbound messages, performance, state and timing, and anything this project
+  has that those miss.
   For each: which files, and what has already gone wrong (git history, fix commits, docs)
 - Rules the code or history already implies, especially from past bugs
+- **Its one-way doors:** what it can do that can't be taken back (charges, messages to people,
+  deletes, writes to outside systems, publishing). For each: where the code is, and whether a test
+  or a development run could reach the live one today (which keys and addresses the test and
+  development settings hold; check, don't guess)
 - **Screens:** whether it has any (web pages, app screens), their UI kit, where shared components
   live, and how someone can see a screen with sample data: a dev server and its URLs, Storybook, an
   emulator, a screenshot test. If there's no way, say so
@@ -74,7 +79,8 @@ object to. A long question sheet wears the owner out; most technical choices are
    agents spend many tool calls finding code here; otherwise leave it out.
 
 **Decide and list** (one "here's what I chose" list, a line each, with the reason; I object line by line):
-- the systems, their cards, settings, files and tripwires; the tier 3 list
+- the systems, their cards, settings, files and tripwires; the tier 3 list, which includes every
+  one-way door found in Phase 1
 - the language packs and which lint rules go on now or later
 - the platform pack and its committed file
 - the agents to write files for (Phase 3), from the ones the owner uses
@@ -182,6 +188,10 @@ that says nothing specific to this project should be cut or rewritten.
     the template's text with `$ARGUMENTS` written as `{{args}}`. No `!{...}` shell injection in a
     prompt; the agent runs commands itself, where the allowlist applies.
   - An on-demand procedure becomes a skill in `.agents/skills/`, which Gemini and other agents both read.
+- **One-way doors:** in `AGENTS.md`, the list from Phase 1 with where each lives, and the working
+  rules for them. Where a test or development run could reach a live one, say so in the owner
+  steps: closing that is the first task, not part of setup. Where the project has a test runner, a
+  guard test that fails if the test settings hold a live key or a real sender.
 - **Linter settings** I approved from the language packs.
 - **Decisions doc** (for example `docs/decisions.md`): each entry gives the decision, its date, why, and
   what was rejected. Seed it with the review loop and the systems approach.

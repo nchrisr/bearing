@@ -2,6 +2,14 @@
 
 Each upgrade reads the entries after the version a project was set up from.
 
+## 0.9.49 — 2026-12-28
+- **Rust: unit tests in their own file.** Tests at the bottom of a source file grew to about half
+  its lines. The Rust pack now says a module ends with `#[cfg(test)] mod tests;` and its tests go
+  in `<module>/tests.rs`, where they still reach private items. New modules only in an existing
+  project. The reviewer checklist has a line for it.
+- Rust projects: take the new `packs/languages/rust.md`. No existing tests need to move.
+- Nothing new runs on its own: no hook, allowlist or dependency changes.
+
 ## 0.9.47 — 2026-12-27
 - **A feature map: how to get to everything in the app.** An agent that can open the app still
   doesn't know where anything is. `docs/features/` now holds one file per area, written from the

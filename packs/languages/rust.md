@@ -22,6 +22,14 @@ The rules that matter most (from the guides it builds on; read the Google guide 
 - Errors are typed (`Result<T, E>` with a meaningful `E`); a library never panics on bad input.
 - Public items have doc comments, with an example where it helps.
 
+## Where unit tests go
+A module's unit tests go in their own file, not at the bottom of the source file, where they can
+grow to half its lines and make the code harder to read. `parser.rs` ends with
+`#[cfg(test)] mod tests;` and the tests are in `parser/tests.rs` (for `lib.rs` or `main.rs`:
+`src/tests.rs`). The tests are still a child module, so `use super::*;` reaches private items as
+before. In an existing project this applies to new modules only; leave inline tests where they
+are unless the task is to move them.
+
 ## End-of-turn hook checks
 `cargo clippy --all-targets -- -D warnings` · `cargo test`. File types: `\.(rs|toml)$`.
 
@@ -46,6 +54,7 @@ the code is on a measured hot path. The reviewer checks this; don't silence Clip
 - Holding a lock across an `.await`. Blocking calls inside async code.
 - Integer overflow: wraps in release builds. Use `checked_*` for money and counts.
 - Errors swallowed with `let _ =` or `.ok()`.
+- A new module with its tests inline (`mod tests { ... }`) instead of in their own file.
 
 ## Dependencies (the `dependencies` card)
 - **Lock file:** commit `Cargo.lock` for applications and binaries; build with `--locked`.

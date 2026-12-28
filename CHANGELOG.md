@@ -2,6 +2,23 @@
 
 Each upgrade reads the entries after the version a project was set up from.
 
+## 0.9.47 — 2026-12-27
+- **A feature map: how to get to everything in the app.** An agent that can open the app still
+  doesn't know where anything is. `docs/features/` now holds one file per area, written from the
+  screen: what it's for, the words people use for it, how to get there, what it needs, each thing
+  a person can do and how to trigger it, shortcuts, states, the main files and the card. Controls
+  are found by role and visible name. Anything that can't be undone is marked "One-way".
+- **`/feature-map`** builds or refreshes it from the code, then proves it: a `ui-walker` in a new
+  map-check mode gets one area file and nothing else, and must reach every entry.
+- **Kept true:** a change that adds, moves, renames or removes a screen or control updates its
+  area file (the `reviewer` checks); the walker reports a wrong entry as a `[map]` finding; the
+  doc-reference check fails on a file the map names that's gone.
+- **Working rules:** a report starts at the feature map.
+- Projects with screens: take `.claude/commands/feature-map.md` and the new `ui-walker`, `spec`,
+  `review-loop`, `reviewer` and `fixer`; run `/feature-map` to build `docs/features/`, an area at
+  a time for a large app; add the one-line pointer in `AGENTS.md`.
+- Nothing new runs on its own: no hook, allowlist or dependency changes.
+
 ## 0.9.45 — 2026-12-27
 - **Parallel work that doesn't cross.** The only rule for several sessions was one schema change
   at a time; spotting two tasks on the same files was left to the model. A new script,

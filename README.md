@@ -294,6 +294,8 @@ Keep this list up to date with every change to `packs/` or `rules/`.
 - **One builder agent per change; a reviewer per critical system**, woken only when a change touches
   that system's files. The author never judges their own work.
 - **Rules a program can check go in a program** (linter, guard test, hook). Prose is for the rest.
+- **A feature map** tells an agent how to get to everything a person can do in the app, so it can
+  use a screen, or place a vague report, without hunting through the code.
 
 ## Before you start
 

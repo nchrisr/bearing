@@ -2,7 +2,7 @@
 
 Each upgrade reads the entries after the version a project was set up from.
 
-## 0.9.37 — 2026-12-27
+## 0.9.44 — 2026-12-27
 - **Eval: the practice app can be opened and used.** `npm run preview` in `eval/app` serves its
   screens with sample data kept in memory, and a line under each screen counts what it was asked
   to do. The practice app's `AGENTS.md` says how to open it, so the review loop can take real
@@ -13,7 +13,7 @@ Each upgrade reads the entries after the version a project was set up from.
   places a second order. Its spec lists Flows. One decoy.
 - No change for projects.
 
-## 0.9.36 — 2026-12-27
+## 0.9.43 — 2026-12-27
 - **A UI walker: someone uses the change before the owner does.** Until now a change on screen was
   judged from still screenshots and from the code. A new `ui-walker` agent opens the app in a real
   browser with the project's Playwright and walks each flow the spec lists, finding controls by
@@ -31,6 +31,16 @@ Each upgrade reads the entries after the version a project was set up from.
   `dependencies` card and downloads browsers.
 - **Sensitive:** the `ui-walker` has shell and file-writing tools, starts a browser and writes
   scripts and screenshots to a folder outside the repo. No hook or allowlist changes.
+
+## 0.9.40 — 2026-12-27
+- **Eval: a browser that hangs no longer stops the run or leaves Chrome behind.** On macOS, headless
+  Chrome sometimes stops answering before its first tab opens (its main thread waits forever in the
+  system's App Nap call); in a loop of 120 renders with four going at once, 9 hung. The screenshot
+  step waited five minutes, ended the whole run with a traceback, and left that Chrome running. Now
+  every browser step has a time limit, a hang is tried once more, and a second hang is recorded as
+  screens that couldn't be rendered (`timed_out` in the run's `shots`), like any other screen that
+  won't render. The browser is killed however the step ends.
+- Projects: no change for projects.
 
 ## 0.9.33 — 2026-12-27
 - **Design standard: text that repeats, is cut off, or wraps too far.** A new "Text" section:

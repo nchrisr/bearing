@@ -31,6 +31,11 @@ it's approved, it's your first draft: do every step anyway. Approving a task doe
    - **Chosen:** which, and why
    - **Still uncertain:** what we don't know yet
 
+   Code the design needs written out by hand that repeats or does nothing (the same block several
+   times, empty implementations) is a decision too. Its options: the language's built-in
+   shortcut, a well-known library, and a simpler design that doesn't need the code. Give the cost
+   of each before choosing to write it by hand.
+
    ## How it could go wrong
    For each teach-me system: the two or three realistic failures, and what catches each.
 

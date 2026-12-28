@@ -32,6 +32,8 @@
      "replace": [["default=$(git symbolic-ref -q --short refs/remotes/origin/HEAD) || {", "default=main || {"]]},
     {"template": "templates/scripts/deps-check.sh", "dest": "scripts/deps-check.sh", "mode": "755",
      "replace": [["default=$(git symbolic-ref -q --short refs/remotes/origin/HEAD) || {", "default=main || {"]]},
+    {"template": "templates/scripts/in-flight.sh", "dest": "scripts/in-flight.sh", "mode": "755", "replace": []},
+    {"template": "templates/commands/pick-parallel.md", "dest": ".claude/commands/pick-parallel.md", "replace": []},
     {"template": "templates/scripts/doc-refs-check.py", "dest": "scripts/doc-refs-check.py", "mode": "755", "replace": []}
   ]
 }

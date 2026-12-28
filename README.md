@@ -289,6 +289,8 @@ Keep this list up to date with every change to `packs/` or `rules/`.
   in the project: what must always be true, what pulls a change up to the owner, and how it breaks.
 - **The involvement dial** on each card says how involved the owner is: *Teach me*, *Keep me
   posted*, *Trust*, or *I build it, you coach*.
+- **Parallel work never shares a file.** A script lists where a plan crosses the branches and
+  worktrees in flight; `/pick-parallel` chooses what can start together from a list.
 - **One builder agent per change; a reviewer per critical system**, woken only when a change touches
   that system's files. The author never judges their own work.
 - **Rules a program can check go in a program** (linter, guard test, hook). Prose is for the rest.

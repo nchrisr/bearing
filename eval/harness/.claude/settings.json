@@ -11,6 +11,7 @@
       "Bash(npx vitest run:*)",
       "Bash(scripts/systems-touched.sh:*)",
       "Bash(scripts/blast-radius.sh:*)",
+      "Bash(scripts/in-flight.sh:*)",
       "Bash(scripts/hooks-diff.sh:*)",
       "Bash(scripts/deps-check.sh:*)",
       "Bash(python3 scripts/doc-refs-check.py:*)"

@@ -2,7 +2,7 @@
 
 Each upgrade reads the entries after the version a project was set up from.
 
-## 0.9.46 — 2026-12-27
+## 0.9.47 — 2026-12-27
 - **A feature map: how to get to everything in the app.** An agent that can open the app still
   doesn't know where anything is. `docs/features/` now holds one file per area, written from the
   screen: what it's for, the words people use for it, how to get there, what it needs, each thing
@@ -18,6 +18,24 @@ Each upgrade reads the entries after the version a project was set up from.
   `review-loop`, `reviewer` and `fixer`; run `/feature-map` to build `docs/features/`, an area at
   a time for a large app; add the one-line pointer in `AGENTS.md`.
 - Nothing new runs on its own: no hook, allowlist or dependency changes.
+
+## 0.9.45 — 2026-12-27
+- **Parallel work that doesn't cross.** The only rule for several sessions was one schema change
+  at a time; spotting two tasks on the same files was left to the model. A new script,
+  `scripts/in-flight.sh`, lists where a set of paths crosses the unmerged branches and the other
+  worktrees' uncommitted files: the same file, or a different file on the same system card. It
+  only reads.
+- **`/spec` runs it** on the spec's Changes: a shared file means one task waits for the other; a
+  shared card is named to the owner. **`/review-loop` runs it again** on what the change really
+  touched.
+- **`/pick-parallel`:** give it a list of things to build and a number. It sizes each item (files,
+  cards, tier), leaves out what crosses work in flight, and picks a set with no shared file, at
+  most one schema change, and nothing waiting on anything else in the set.
+- Projects: take `scripts/in-flight.sh`, `.claude/commands/pick-parallel.md` and the new `spec`
+  and `review-loop`; add the "Two sessions never edit the same file" working rule.
+- **Sensitive:** setup adds `scripts/in-flight.sh` to the allowlist beside the other review
+  scripts, so it runs without asking. It runs `git worktree list`, `git for-each-ref`, `git diff
+  --name-only` and `git ls-files`, in this repository and in its other worktrees.
 
 ## 0.9.43 — 2026-12-27
 - **A UI walker: someone uses the change before the owner does.** Until now a change on screen was

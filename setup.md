@@ -119,6 +119,8 @@ that says nothing specific to this project should be cut or rewritten.
 - **`scripts/systems-touched.sh`**, **`scripts/hooks-diff.sh`**, **`scripts/deps-check.sh`** and
   **`scripts/blast-radius.sh`** from the templates, unchanged: with no base given, they compare with
   where the branch left origin's default branch.
+- **`scripts/in-flight.sh`** from the template, unchanged. It lists where a set of paths crosses
+  the unmerged branches and the other worktrees' uncommitted files. It only reads.
 - **`scripts/doc-refs-check.py`** from the template, run by the Stop hook and in CI. It fails when
   `AGENTS.md` or `docs/` names a file that's gone, a line past a file's end, or a function no longer
   where the doc says, and when a card's `owns` path no longer exists. Write references it can follow:
@@ -152,7 +154,7 @@ that says nothing specific to this project should be cut or rewritten.
     `docs/design/standard.md`; and that kits not already in the project come from
     `<harness>/packs/ui/catalog.md`, defaults first, anything else only on the owner's yes, through
     the `dependencies` card.
-- **`.claude/commands/`:** `spec`, `review-loop`, `make-check` from the templates.
+- **`.claude/commands/`:** `spec`, `review-loop`, `make-check`, `pick-parallel` from the templates.
 - **`.claude/hooks/large-read-gate.sh`** from the template, unchanged. It stops reads of more than 350
   lines at once from a larger file (`LARGE_READ_LINES` changes it) and points the agent at a line
   range or `large-reader`.
@@ -163,7 +165,7 @@ that says nothing specific to this project should be cut or rewritten.
   of those tools' configs, and list them in the hook's `local_only`. A failure that names only files
   in those folders is reported to the owner without stopping the turn.
 - **`.claude/settings.json`**, merged with any existing settings: an allowlist of read-only git
-  commands and this project's check commands only; the Stop hook with a timeout longer than the checks
+  commands, the review scripts (`in-flight.sh` among them) and this project's check commands only; the Stop hook with a timeout longer than the checks
   and a status message; a PostToolUse formatter hook on `Edit|Write|MultiEdit` that never fails the edit;
   a PreToolUse hook on `Read` running `large-read-gate.sh`.
 - **Gemini CLI** (only if the owner uses it). The same pieces, in Gemini's places. Agents and commands
@@ -184,7 +186,7 @@ that says nothing specific to this project should be cut or rewritten.
     `[read_file, grep_search, glob, list_directory, run_shell_command]`; the fixer, the
     check-writer and the check-prover add `write_file` and `replace`; the `ui-walker` adds
     `write_file`.
-  - **`.gemini/commands/`:** `spec.toml`, `review-loop.toml` and `make-check.toml`: `description`, and `prompt` holding
+  - **`.gemini/commands/`:** `spec.toml`, `review-loop.toml`, `make-check.toml` and `pick-parallel.toml`: `description`, and `prompt` holding
     the template's text with `$ARGUMENTS` written as `{{args}}`. No `!{...}` shell injection in a
     prompt; the agent runs commands itself, where the allowlist applies.
   - An on-demand procedure becomes a skill in `.agents/skills/`, which Gemini and other agents both read.
@@ -240,6 +242,9 @@ Don't just say it's done. Check and report each, including what you couldn't che
    **every** `watch` pattern with two added lines: one that creates the risky thing (must trip) and one
    that only mentions it, such as a message or a comparison (must not trip). Tighten any pattern that
    trips on the mention.
+   Run `scripts/in-flight.sh` from a second worktree with one uncommitted edit: from the first,
+   naming that file must print "same file" and the second worktree's branch; naming an untouched
+   file must print nothing. Remove the worktree.
 3. Run `scripts/hooks-diff.sh` on a sample change that adds one hook command; confirm the command
    appears word for word. Confirm CI, the formatter and the linter pass with the new files.
    Run `scripts/doc-refs-check.py`. If it fails on docs the project already had, don't fix them here:

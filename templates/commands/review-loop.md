@@ -28,6 +28,9 @@ Don't explain what you built or why, don't filter the findings, and don't add yo
    again. Each stdout line is a card, its setting for this change, and why it woke.
    Cards set to `trust` need no reviewer. Then run `scripts/blast-radius.sh <base>`: the functions the
    change touched and every other file that uses them. Keep its output unchanged.
+   Then run `scripts/in-flight.sh` with the files the change touched (`git diff --name-only <base>`,
+   plus its untracked files). A "same file" crossing the spec doesn't already name goes to the
+   owner in step 6, with the branch's name: one of the two will have to merge the other's work.
 
 2. **Review, in parallel.** Start, in one message (each reports back by itself; don't poll its output
    file from the shell or a monitor):
@@ -87,6 +90,7 @@ Don't explain what you built or why, don't filter the findings, and don't add yo
    - each one-way door in the spec: how it was proven without opening it, and the owner step for
      its first real run.
    - **Keep me posted** cards: their paragraphs go in the PR summary, not in chat.
+   - each file this change shares with another branch in flight, and which branch.
    - the UI reviewer's notes, if any, in one short list, and the screenshots' folder.
    - the flows the UI walker walked, the tries it couldn't make, and its screenshots' folder; or
      that no one used the change in a browser, and why.

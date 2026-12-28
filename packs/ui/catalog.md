@@ -17,6 +17,10 @@ be, `--ignore-scripts`, stranger check.
 **Verdicts:** keep (worth using), maybe (useful for some projects), parked (later work). Each entry
 says when it was checked. Recheck an entry before relying on it: licenses and maintenance change.
 
+**Freshness:** `python3 packs/ui/check_catalog.py` lists the entries with no "checked" date or one
+past its limit: 90 days for an entry that names a version, 365 days for the rest. It only reads
+this file. After rechecking an entry, write the date in its verdict as `checked YYYY-MM-DD`.
+
 ## Web: components and styling
 
 | Name | For | Tier | Verdict |

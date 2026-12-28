@@ -2,6 +2,13 @@
 
 Each upgrade reads the entries after the version a project was set up from.
 
+## 0.9.52 — 2026-12-28
+- **UI catalog: a freshness check.** `python3 packs/ui/check_catalog.py` lists the catalog entries
+  with no "checked" date or one past its limit: 90 days for an entry that names a version, 365
+  days for the rest. It only reads the catalog: no network, no writes. Today it lists 27 of 42
+  entries, all with no date; they get dates as they are rechecked.
+- No change for projects.
+
 ## 0.9.51 — 2026-12-28
 - **UI reviewer: five WCAG 2.2 access checks.** The `ui-reviewer` now looks for a sticky header or
   overlay that can cover the focused control, a pointer target under 24 by 24 CSS pixels, an

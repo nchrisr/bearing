@@ -19,6 +19,8 @@ Read "Changing this repo" in the README first. In short:
 - Prove it: a new check runs on made-up cases that must pass and must fail; a new tool or rule is
   tested as `evaluate.md` says. A change to templates, rules or packs runs the evaluation
   (`eval/README.md`) against `develop` on your own account, and the comparison goes in the pull request.
+  While you work on the change, run the tuning tasks only (`--set tuning`); for the pull request, run
+  every task once, which is the default, so the comparison has its held-out section.
   The owner reruns it before merging rather than trusting the numbers.
 - Bump `VERSION` and add a `CHANGELOG.md` entry written for the projects that will upgrade.
 - Flag anything sensitive at the top: the trust rule, hooks, allowlists, anything that runs

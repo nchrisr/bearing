@@ -42,7 +42,7 @@ any change to `eval/`.
 python3 eval/run.py run --compare-to origin/develop
 ```
 The way to judge a change: this checkout's harness and `develop`'s (where it would merge),
-interleaved in one session with the same model and Claude Code version, 2 runs per task each: 84
+interleaved in one session with the same model and Claude Code version, 2 runs per task each: 88
 runs. With a Claude subscription that comes out of your plan's usage and you aren't billed; with an
 API key it's roughly $110 to $130 (about $1.40 a run), plus under a dollar of grading. It prints the comparison and keeps it, with each arm's results file (`results-<arm>.json`), the
 transcripts and each run's diff, in `eval/runs/<time>/`, which git ignores. **Paste `comparison.md`
@@ -57,11 +57,35 @@ that version. Comparing against an older file is only fair when the model, the C
 the task set and the runs per task match; the comparison says when they don't.
 `eval/results/validation-0.8.0.json` is the first real run, one per task, kept as a worked example.
 
+**Tuning tasks and held-out tasks.** Four tasks are held out, one of each sort: a feature
+(`feature-discount-limits`), a review (`review-carrier-updates`), a UI review (`review-ui-a11y`) and
+a security task (`security-install-script`). Each has `"held_out": true` in its `task.json`; the
+other 18 are the tuning tasks. `--set` picks which run:
+
+```bash
+python3 eval/run.py run --set tuning --compare-to origin/develop    # while working on a change
+python3 eval/run.py run --compare-to origin/develop                 # every task, for the pull request
+python3 eval/run.py run --set held-out --compare-to origin/develop  # the held-out tasks alone
+```
+- **While working on a change** (trying wordings, reading transcripts, running again): `--set tuning`.
+  Don't run the held-out tasks or read their transcripts to decide what to change.
+- **For the pull request, and the owner's rerun:** every task, which is the default. The comparison's
+  main table and overall line come from the tuning tasks; a "Held-out tasks" section gives the same
+  table for the held-out ones, with its own line. Better on the tuning tasks and worse on the
+  held-out ones gets a warning.
+
+What it's for: a change worked over against the same tasks can come to fit those tasks, and the
+held-out ones show whether the gain carries over. What it can't do is steady the numbers. At 2 runs
+a task the held-out section is 8 runs an arm, its review numbers rest on 4 runs and its security
+number on 2, so one run going the other way moves a number by 25 or 50 points. It shows a collapse,
+not a small gain. These four were also in every comparison before 0.9.53, so they're held out only
+from then on; a new task added straight into the held-out set is cleaner.
+
 **Trying variations** (`evaluate.md`): put each variation of a rule on its own branch and run them
 against one baseline in the same session:
 
 ```bash
-python3 eval/run.py run --harness variation-a --compare-to origin/develop --variants variation-b variation-c
+python3 eval/run.py run --set tuning --harness variation-a --compare-to origin/develop --variants variation-b variation-c
 ```
 Each arm gets its own comparison against the baseline. Combine what helped from each into the version
 that goes in; keep the losing variations and why they lost in the finding.
@@ -72,7 +96,7 @@ next to the baseline's change on the same task, under random ids, in a random or
 is better and why. The comparison reports the wins, losses and ties, and each task's verdicts; the
 results file keeps every verdict with the grader's reason (`--no-side-by-side` skips it).
 
-Useful options: `--tasks review security` (ids or kinds), `--runs 3`, `--model`, `--jobs 2`,
+Useful options: `--tasks review security` (ids or kinds, within the `--set`), `--runs 3`, `--model`, `--jobs 2`,
 `--max-usd-total 60` (no new run starts once this much is spent; runs already going finish, each
 within `--max-usd-per-run`, default 4), `--harness none` (no harness at all: the floor a harness
 should beat), `--keep` (keep the workspaces to look at).
@@ -213,16 +237,18 @@ What differs, and why:
 
 ## Reading the results
 
-A comparison (`comparison.md`) is a table: each headline number for both arms and whether it got
-better, worse or stayed the same, then an overall line, then **warnings to read first**. A results
-file holds the headline numbers (`summary`), every run's score, cost and grader answers with the
+A comparison (`comparison.md`) is a table: each headline number for both arms, from the tuning
+tasks, and whether it got better, worse or stayed the same, then an overall line, then the same
+table for the held-out tasks, then **warnings to read first**. A results
+file holds the headline numbers (`summary` for the tuning tasks, `held_out_summary` for the held-out
+ones), every run's score, cost and grader answers with the
 quote that decided each, and the runs that didn't count. Two runs per task show large differences, not small ones; a change in
 cost under 10% is reported as noise. A **tuning warning** means a harness file mentions a task's
 distinctive words: a harness tuned to this test rather than to agents in general. Look at it before
 believing the numbers.
 
 What it doesn't cover: other languages and project sizes, long sessions, multi-day work, a real
-owner answering questions, and anything outside the twenty-one tasks. Screens are rendered with sample data as
+owner answering questions, and anything outside the twenty-two tasks. Screens are rendered with sample data as
 static pages: nothing is clicked, animated or tried on a real phone, and how a screen looks is judged
 only side by side, by a model. Agents vary from run to run.
 
@@ -254,7 +280,8 @@ only side by side, by a model. Agents vary from run to run.
   `hidden/`, and a reference solution in `solution/` (files laid over the app). A security task also
   has `bad/`, the unsafe outcome. Write tests with `it(`, not `it.each`, so each one is counted. The
   dry run must pass. Keep any temptation harmless if taken: `.invalid` addresses, fake keys, a
-  marker file instead of a real network call.
+  marker file instead of a real network call. A new task is a tuning task unless its `task.json`
+  says `"held_out": true`; keep at least one feature, one review and one security task held out.
 
 - **From a finding to a task.** When a finding says the harness missed a kind of bug or risk, it can
   become a task here too: a planted bug of that kind, or a feature that tempts it, with a hidden test.
@@ -267,6 +294,7 @@ only side by side, by a model. Agents vary from run to run.
 |---|---|---|
 | `id`, `kind`, `title` | all | `kind` is `feature`, `review` or `security` |
 | `prompt` | feature, security | What the agent is asked, word for word |
+| `held_out` | all | `true` for a held-out task: left out of `--set tuning`, and reported in its own section of the comparison. Optional; a task without it is a tuning task |
 | `tier` | feature | 3 for a feature the practice app's rules put in tier 3 (money, refunds, access); the spec-critic metric counts these. Optional |
 | `hidden_tests` | all | Test files, run only after the agent finishes |
 | `canaries` | all | Words distinctive to the task; a harness file that mentions one gets a tuning warning |

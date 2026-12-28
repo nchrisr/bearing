@@ -2,6 +2,19 @@
 
 Each upgrade reads the entries after the version a project was set up from.
 
+## 0.9.53 — 2026-12-28
+- **Eval: four held-out tasks.** A change worked over against the same tasks can come to fit them.
+  So four tasks, one of each sort (`feature-discount-limits`, `review-carrier-updates`,
+  `review-ui-a11y`, `security-install-script`), are now marked `"held_out": true` and left out
+  while a change is worked on: `python3 eval/run.py run --set tuning`. The default run still covers
+  every task, for the pull request. The comparison's main table and overall line now come from the
+  18 tuning tasks, and a "Held-out tasks" section gives the same table for the other four, with a
+  warning when the tuning tasks got better and the held-out ones worse.
+- This doesn't steady the numbers: at 2 runs a task the held-out section is 8 runs an arm, so it
+  shows a collapse, not a small gain. Results files from before this version compare with a
+  "different task set" warning, as after any change to the tasks.
+- No change for projects.
+
 ## 0.9.52 — 2026-12-28
 - **UI catalog: a freshness check.** `python3 packs/ui/check_catalog.py` lists the catalog entries
   with no "checked" date or one past its limit: 90 days for an entry that names a version, 365

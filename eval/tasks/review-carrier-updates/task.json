@@ -2,6 +2,7 @@
   "id": "review-carrier-updates",
   "kind": "review",
   "title": "Review: carrier tracking updates (a finished order reopened)",
+  "held_out": true,
   "spec": "docs/specs/2026-12-03_carrier-updates.md",
   "change_message": "Mark orders delivered from the carrier's tracking updates",
   "hidden_tests": [

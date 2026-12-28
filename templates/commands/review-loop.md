@@ -108,6 +108,8 @@ Don't explain what you built or why, don't filter the findings, and don't add yo
    without `-a`), the change itself; then stage again with the same excludes as step 3 and commit the
    fixer's changes and owner-decided edits as "Address review findings". Before each commit, check
    that no set-aside path is staged.
+   If a fixed finding or an owner's answer shows a lesson that will outlast this change, add one
+   line to `docs/learnings.md` in that second commit, naming the fixer's test as where it's applied.
 
 9. **Summarise on the PR** once it's open, as one comment written to a scratch file first:
 

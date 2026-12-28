@@ -2,6 +2,16 @@
 
 Each upgrade reads the entries after the version a project was set up from.
 
+## 0.9.40 — 2026-12-27
+- **Eval: a browser that hangs no longer stops the run or leaves Chrome behind.** On macOS, headless
+  Chrome sometimes stops answering before its first tab opens (its main thread waits forever in the
+  system's App Nap call); in a loop of 120 renders with four going at once, 9 hung. The screenshot
+  step waited five minutes, ended the whole run with a traceback, and left that Chrome running. Now
+  every browser step has a time limit, a hang is tried once more, and a second hang is recorded as
+  screens that couldn't be rendered (`timed_out` in the run's `shots`), like any other screen that
+  won't render. The browser is killed however the step ends.
+- Projects: no change for projects.
+
 ## 0.9.33 — 2026-12-27
 - **Design standard: text that repeats, is cut off, or wraps too far.** A new "Text" section:
   rule 21 says the same words don't appear twice in one view; rule 22 says no text is cut off at

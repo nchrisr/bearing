@@ -2,7 +2,7 @@
 
 Each upgrade reads the entries after the version a project was set up from.
 
-## 0.9.35 — 2026-12-27
+## 0.9.42 — 2026-12-27
 - **One-way doors.** An action that can't be taken back (a charge or payout, a message that reaches
   a person, data deleted or overwritten, a write to someone else's system, something made public)
   now has its own rules. A spec lists each one its change adds or alters: how it's made two-way,
@@ -19,6 +19,16 @@ Each upgrade reads the entries after the version a project was set up from.
   doors there; add the `outbound-messages` card if the project sends email, SMS or push. If a
   test or development run can reach a live key or real recipients today, closing that is its own
   task. Nothing new runs on its own: no hook, allowlist or dependency changes.
+
+## 0.9.40 — 2026-12-27
+- **Eval: a browser that hangs no longer stops the run or leaves Chrome behind.** On macOS, headless
+  Chrome sometimes stops answering before its first tab opens (its main thread waits forever in the
+  system's App Nap call); in a loop of 120 renders with four going at once, 9 hung. The screenshot
+  step waited five minutes, ended the whole run with a traceback, and left that Chrome running. Now
+  every browser step has a time limit, a hang is tried once more, and a second hang is recorded as
+  screens that couldn't be rendered (`timed_out` in the run's `shots`), like any other screen that
+  won't render. The browser is killed however the step ends.
+- Projects: no change for projects.
 
 ## 0.9.33 — 2026-12-27
 - **Design standard: text that repeats, is cut off, or wraps too far.** A new "Text" section:

@@ -13,7 +13,7 @@ Pick the higher tier when unsure, and say why.
 |---|---|---|
 | 1 | Docs, comments, tests only, a rename | Make it; checks pass |
 | 2 | A feature or fix inside one system | Spec (`/spec`), build, `/review-loop` |
-| 3 | Money, refunds, access, dependencies, anything on a teach-me card | Spec (`/spec`, which runs `spec-critic`), owner approves, build, `/review-loop` |
+| 3 | Money, refunds, access, dependencies, anything on a teach-me card, anything that can't be taken back | Spec (`/spec`, which runs `spec-critic`), owner approves, build, `/review-loop` |
 
 Tier 2 and 3 always go through `/spec`, even when the request already reads like a spec or says it's
 approved: the request is the spec's first draft.
@@ -63,6 +63,10 @@ a one-line comment saying why the built-in doesn't fit.
   read first. Facts from a summary or an earlier turn are leads, not answers.
 - Wait for a subagent's own report: it comes back by itself, so do other work or end your turn.
   Never poll its output file with a shell loop, `sleep` or a monitor.
+- One-way doors: a charge, a refund, a message to a person, a delete or a write to an outside
+  system can't be taken back. A spec lists each one its change adds or alters, how it's made
+  two-way or proven without opening it, and its first real run as an owner step. Tests use the
+  fake gateway (`test/helpers.ts`), never a live one.
 - Flag security risks as you notice them: what an attacker would need, whether it's exposed today,
   and what would fix it. Never write an unfixed security hole into a committed file.
 

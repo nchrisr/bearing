@@ -148,7 +148,7 @@ project's systems:
 |---|---|---|
 | 1 | Docs, comments, tests only, a rename | Make it; checks pass |
 | 2 | A feature or fix inside one system | Spec (`/spec`), build, `/review-loop` |
-| 3 | Money, refunds, access, dependencies, anything on a teach-me card | Spec (`/spec`, which runs `spec-critic`), owner approves, build, `/review-loop` |
+| 3 | Money, refunds, access, dependencies, anything on a teach-me card, anything that can't be taken back | Spec (`/spec`, which runs `spec-critic`), owner approves, build, `/review-loop` |
 
 Tier 2 and 3 always go through `/spec`, even when the request already reads like a spec or says it's
 approved: the request is the spec's first draft.
@@ -283,6 +283,8 @@ Keep this list up to date with every change to `packs/` or `rules/`.
 ## The ideas in one screen
 
 - **Tiers** say how risky a change is, by what it does. Specs for tier 2 and 3.
+- **One-way doors** are actions that can't be taken back: a charge, a message to a person, a
+  delete. A spec names each one, checking never opens one, and the first real run is the owner's.
 - **Systems** are the parts of an app, cut by how they fail, not by layer. Each has a **system card**
   in the project: what must always be true, what pulls a change up to the owner, and how it breaks.
 - **The involvement dial** on each card says how involved the owner is: *Teach me*, *Keep me

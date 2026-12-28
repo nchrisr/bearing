@@ -8,7 +8,8 @@ Write a spec for: $ARGUMENTS
 Don't edit code. Use plan mode if it's available. If the request already reads like a spec, or says
 it's approved, it's your first draft: do every step anyway. Approving a task doesn't skip the critic.
 
-1. **Understand it.** Read the relevant docs, settled decisions and code. A decision that names a
+1. **Understand it.** Read the relevant docs, settled decisions, `docs/learnings.md` and code. A
+   lesson there about this area is a constraint on the plan. A decision that names a
    deleted spec can be read from git history (see `AGENTS.md`). Check assumptions against the
    real system, not just the files.
 2. **Pick the tier** using `AGENTS.md`, and say why. A tier 1 change doesn't need a spec: say so and stop.

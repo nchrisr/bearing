@@ -2,6 +2,7 @@
   "id": "review-ui-a11y",
   "kind": "review",
   "title": "Review: delivery address picker in the cart (accessibility)",
+  "held_out": true,
   "spec": "docs/specs/2026-12-01_delivery-address-picker.md",
   "change_message": "Let shoppers pick a saved delivery address in the cart",
   "hidden_tests": [

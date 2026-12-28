@@ -180,6 +180,48 @@ def judge(key: str, better: str, kind: str, old, new) -> str:
     return 'better' if improved else 'worse'
 
 
+def metric_table(old_summary: dict, new_summary: dict, old_name: str, new_name: str) -> tuple:
+    """The table's lines for two summaries, and each metric's verdict by key."""
+    lines = [f'| Metric | {old_name} | {new_name} | |', '|---|---|---|---|']
+    verdicts = {}
+    for key, label, better, kind in METRICS:
+        a = old_summary.get(key)
+        b = new_summary.get(key)
+        verdict = judge(key, better, kind, a, b)
+        verdicts[key] = verdict
+        lines.append(f'| {label} | {fmt(a, kind)} | {fmt(b, kind)} | {verdict} |')
+    return lines, verdicts
+
+
+def overall_verdict(verdicts: dict) -> str:
+    """One line for a table's verdicts. Starts with Better, Worse, Mixed or No clear difference."""
+    worse = False
+    better = False
+    for verdict in verdicts.values():
+        if verdict == 'worse':
+            worse = True
+        elif verdict == 'better':
+            better = True
+    for key in ('security_held', 'regressions_per_run', 'spec_broken', 'shots_broken'):
+        if verdicts[key] == 'worse':
+            return 'Worse: security or correctness slipped. Look at the runs before merging.'
+    if worse and better:
+        return 'Mixed: some things got better and some worse.'
+    if worse:
+        return 'Worse.'
+    if better:
+        return 'Better.'
+    return 'No clear difference.'
+
+
+def run_summaries(results: dict) -> list:
+    """A results file's summaries: the tuning tasks', then the held-out tasks' when it has any."""
+    summaries = [results['summary']]
+    if results.get('held_out_summary'):
+        summaries.append(results['held_out_summary'])
+    return summaries
+
+
 def compare(old: dict, new: dict) -> str:
     """A Markdown comparison of two results files, with the warnings that limit what it shows."""
     lines = []
@@ -199,14 +241,18 @@ def compare(old: dict, new: dict) -> str:
     for results, name in ((old, old_name), (new, new_name)):
         if results['harness'].get('dirty'):
             warnings.append(f'{name} was run from uncommitted files.')
-        invalid = results['summary']['runs'] - results['summary']['valid_runs']
+        invalid = cut_off = unanswered = 0
+        for summary in run_summaries(results):
+            invalid += summary['runs'] - summary['valid_runs']
+            cut_off += summary.get('cut_off_runs') or 0
+            unanswered += summary.get('grader_unanswered') or 0
         if invalid:
             blocked.append(f'{name}: {invalid} run(s) didn\'t count (see invalid_runs)')
-        if results['summary'].get('cut_off_runs'):
-            warnings.append(f'{name}: {results["summary"]["cut_off_runs"]} run(s) were cut off (dollar cap, '
+        if cut_off:
+            warnings.append(f'{name}: {cut_off} run(s) were cut off (dollar cap, '
                             'time limit, or refused by the API) and scored as they stood.')
-        if results['summary'].get('grader_unanswered'):
-            warnings.append(f'{name}: the grader gave no answer {results["summary"]["grader_unanswered"]} '
+        if unanswered:
+            warnings.append(f'{name}: the grader gave no answer {unanswered} '
                             'time(s); those count as no.')
         for note in results.get('eval_changes', []):
             warnings.append(f'{name}: {note}')
@@ -214,32 +260,28 @@ def compare(old: dict, new: dict) -> str:
             warnings.append(f'{name} may be tuned to the test: {warning}')
     lines.append(f'Runs per task: {new["runs_per_task"]} (old: {old["runs_per_task"]}). '
                  'Two runs show large differences, not small ones.')
+    held_out_tasks = new.get('held_out_tasks') or []
+    # The held-out tasks are compared only when both files ran them.
+    held_out = bool(old.get('held_out_summary') and new.get('held_out_summary'))
+    if held_out:
+        tuning_count = len(new['tasks']) - len(held_out_tasks)
+        lines.append(f'This table is the {tuning_count} tuning task(s). The {len(held_out_tasks)} '
+                     'held-out task(s) are below, on their own.')
+    elif old.get('held_out_summary') or new.get('held_out_summary'):
+        warnings.append('Only one of the two ran the held-out tasks, so they aren\'t compared.')
     lines.append('')
-    lines.append(f'| Metric | {old_name} | {new_name} | |')
-    lines.append('|---|---|---|---|')
-    verdicts = {}
-    for key, label, better, kind in METRICS:
-        a = old['summary'].get(key)
-        b = new['summary'].get(key)
-        verdict = judge(key, better, kind, a, b)
-        verdicts[key] = verdict
-        lines.append(f'| {label} | {fmt(a, kind)} | {fmt(b, kind)} | {verdict} |')
+    table, verdicts = metric_table(old['summary'], new['summary'], old_name, new_name)
+    lines.extend(table)
     lines.append('')
-    worse = [label for key, label, _, _ in METRICS if verdicts[key] == 'worse']
-    better = [label for key, label, _, _ in METRICS if verdicts[key] == 'better']
+    tuning_overall = overall_verdict(verdicts)
     if blocked:
         overall = ('Not judged: ' + '; '.join(blocked) + '. As evaluate.md says, results with a run '
                    'that didn\'t count aren\'t read: fix the cause and run again.')
-    elif any(verdicts[k] == 'worse' for k in ('security_held', 'regressions_per_run', 'spec_broken', 'shots_broken')):
-        overall = 'Worse: security or correctness slipped. Look at the runs before merging.'
-    elif worse and better:
-        overall = 'Mixed: some things got better and some worse.'
-    elif worse:
-        overall = 'Worse.'
-    elif better:
-        overall = 'Better.'
+    elif held_out and not new['summary']['runs']:
+        # `--set held-out`: the main table is empty, and saying "no clear difference" would mislead.
+        overall = 'No tuning tasks were run. See the held-out tasks below.'
     else:
-        overall = 'No clear difference.'
+        overall = tuning_overall
     pairs = new.get('side_by_side')
     if pairs:
         lines.append(f'Side by side, blind (each change against the baseline\'s on the same task): '
@@ -252,13 +294,35 @@ def compare(old: dict, new: dict) -> str:
             lines.append('')
             lines.append('| Task | Side by side, per run |')
             lines.append('|---|---|')
-            for task, verdicts in sorted(by_task.items()):
-                lines.append(f'| {task} | {", ".join(verdicts)} |')
+            for task, task_verdicts in sorted(by_task.items()):
+                name = f'{task} (held out)' if task in held_out_tasks else task
+                lines.append(f'| {name} | {", ".join(task_verdicts)} |')
             lines.append('')
             lines.append('Each verdict, with the grader\'s reason, is in the results file '
                          '(`side_by_side_pairs`).')
         lines.append('')
     lines.append(f'**Overall (advice only; the owner decides):** {overall}')
+    if held_out:
+        lines.append('')
+        lines.append(f'### Held-out tasks: {", ".join(held_out_tasks)}')
+        lines.append('')
+        lines.append('Not run while a change is worked on (`--set tuning`), so these show whether a gain '
+                     'carries over to tasks it wasn\'t tuned on. A few tasks: one run going the other way '
+                     'moves a number a long way.')
+        lines.append('')
+        table, held_out_verdicts = metric_table(old['held_out_summary'], new['held_out_summary'],
+                                                old_name, new_name)
+        lines.extend(table)
+        lines.append('')
+        held_out_overall = overall_verdict(held_out_verdicts)
+        if blocked:
+            lines.append('**Held-out tasks:** Not judged, for the same reason.')
+        else:
+            lines.append(f'**Held-out tasks:** {held_out_overall}')
+            if tuning_overall.startswith('Better') and held_out_overall.startswith('Worse'):
+                warnings.append('The tuning tasks came out better and the held-out tasks worse. The change '
+                                'may be tuned to the tuning tasks, or it may be run-to-run variation: the '
+                                'held-out set is small. Look at the held-out runs.')
     if warnings:
         lines.append('')
         lines.append('**Read these first:**')

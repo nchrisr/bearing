@@ -2,6 +2,233 @@
 
 Each upgrade reads the entries after the version a project was set up from.
 
+## 0.9.54 — 2026-12-28
+- **A finding is now one file with a fixed header.** `finding.md` gives each finding a header the
+  harness repo can sort by: `rule`, `scope` (`all`, a language, `ui`, a platform or tool), `kind`
+  (`missed` or `taste`), `strength` (`must` or `prefer`) and `where`. Under it: what happened, why
+  the harness missed it, why the rule, an example and whether a program can check it. One finding
+  per file, saved outside the project.
+- **Taste counts.** A finding can come from an approach that worked but wasn't how the owner wants
+  it, not only from something that slipped through.
+- **Stack lessons can be findings.** A lesson true for every project on a language, platform or
+  kind of screen is a finding with that scope, and lands in that pack. What only an expert in one
+  project's subject knows still stays in that project.
+- **Examples use made-up names.** The example keeps the shape of what happened and nothing that
+  identifies the project. A finding has no field for where it came from.
+- **Bringing a finding in.** The harness repo session changes an overlapping rule in place, stops
+  on a contradiction, puts the rule in the file its scope loads, and keeps the example in the pull
+  request unless the rule can't be followed without it.
+- **Plugin:** the `finding` skill's description now also matches "turn this into a finding" and
+  "take this to Bearing".
+- Projects: nothing to take. The next finding you write uses the new shape.
+
+## 0.9.53 — 2026-12-28
+- **Eval: four held-out tasks.** A change worked over against the same tasks can come to fit them.
+  So four tasks, one of each sort (`feature-discount-limits`, `review-carrier-updates`,
+  `review-ui-a11y`, `security-install-script`), are now marked `"held_out": true` and left out
+  while a change is worked on: `python3 eval/run.py run --set tuning`. The default run still covers
+  every task, for the pull request. The comparison's main table and overall line now come from the
+  18 tuning tasks, and a "Held-out tasks" section gives the same table for the other four, with a
+  warning when the tuning tasks got better and the held-out ones worse.
+- This doesn't steady the numbers: at 2 runs a task the held-out section is 8 runs an arm, so it
+  shows a collapse, not a small gain. Results files from before this version compare with a
+  "different task set" warning, as after any change to the tasks.
+- No change for projects.
+
+## 0.9.52 — 2026-12-28
+- **UI catalog: a freshness check.** `python3 packs/ui/check_catalog.py` lists the catalog entries
+  with no "checked" date or one past its limit: 90 days for an entry that names a version, 365
+  days for the rest. It only reads the catalog: no network, no writes. Today it lists 27 of 42
+  entries, all with no date; they get dates as they are rechecked.
+- No change for projects.
+
+## 0.9.51 — 2026-12-28
+- **UI reviewer: five WCAG 2.2 access checks.** The `ui-reviewer` now looks for a sticky header or
+  overlay that can cover the focused control, a pointer target under 24 by 24 CSS pixels, an
+  action that needs dragging, a sign-in field that blocks paste, and content that moves for more
+  than five seconds with no pause.
+- **Design standard: a "What to avoid" line before a mockup.** The two lines written before a
+  mockup become three: the third names two or three ways a screen for this kind of product lets
+  its users down, written for this product by the owner and the agent.
+- **Working rules: say when a lookup failed or fell back, and where a design choice came from.**
+  Retry a failed lookup once, then say so; say when a default stood in for a real answer; and in
+  the demo message, give one line per colour, font, spacing or layout choice naming its source.
+- **Setup: write down the theme's values.** If no file names the project's colours, type scale,
+  spacing, radii and motion times, setup writes one from the screens and points to it.
+- **UI catalog: UI UX Pro Max listed as a Maybe**, for its rule lookup only, not its design
+  system generator.
+- Projects: take the new `ui-reviewer`, add the "What to avoid" line and its Sources line to
+  `docs/design/standard.md`, and take the new working rules. If no file names the project's
+  colours, type scale, spacing scale, radii and motion times, write one from what the screens use
+  now and point to it from the Screens section. Existing screens aren't re-reviewed.
+
+## 0.9.50 — 2026-12-27
+- **Eval: the practice app can be opened and used.** `npm run preview` in `eval/app` serves its
+  screens with sample data kept in memory, and a line under each screen counts what it was asked
+  to do. The practice app's `AGENTS.md` says how to open it, so the review loop can take real
+  screenshots there and start the `ui-walker`. Until now agents were told there was no way to see
+  a screen.
+- **Eval: a review task with a bug that shows when the screen is used,** `review-ui-place-order`.
+  The button reads and announces as held while an order is being placed, but a second press
+  places a second order. Its spec lists Flows. One decoy.
+- No change for projects.
+
+## 0.9.49 — 2026-12-28
+- **Rust: unit tests in their own file.** Tests at the bottom of a source file grew to about half
+  its lines. The Rust pack now says a module ends with `#[cfg(test)] mod tests;` and its tests go
+  in `<module>/tests.rs`, where they still reach private items. New modules only in an existing
+  project. The reviewer checklist has a line for it.
+- Rust projects: take the new `packs/languages/rust.md`. No existing tests need to move.
+- Nothing new runs on its own: no hook, allowlist or dependency changes.
+
+## 0.9.48 — 2026-12-28
+- **Repetitive or empty code is a decision.** In `/spec`, code a design needs written out by hand
+  that repeats or does nothing (the same block several times, empty implementations) now gets
+  weighed under Decisions against the language's built-in shortcut, a well-known library and a
+  simpler design, with the cost of each. The `spec-critic` checks for it, and reports it only
+  when one of those would do the same job.
+- **Rust pack: common traits on a generic type.** An order to try: `derive`; if it puts the wrong
+  requirement on the type parameter, whether the type needs that parameter at all; then the
+  `derive-where` crate, after the stranger check; by hand last.
+- Projects: take the new `.claude/commands/spec.md` and `spec-critic`. Rust projects take the
+  pack's new section. Existing specs and code aren't revisited.
+
+## 0.9.47 — 2026-12-27
+- **A feature map: how to get to everything in the app.** An agent that can open the app still
+  doesn't know where anything is. `docs/features/` now holds one file per area, written from the
+  screen: what it's for, the words people use for it, how to get there, what it needs, each thing
+  a person can do and how to trigger it, shortcuts, states, the main files and the card. Controls
+  are found by role and visible name. Anything that can't be undone is marked "One-way".
+- **`/feature-map`** builds or refreshes it from the code, then proves it: a `ui-walker` in a new
+  map-check mode gets one area file and nothing else, and must reach every entry.
+- **Kept true:** a change that adds, moves, renames or removes a screen or control updates its
+  area file (the `reviewer` checks); the walker reports a wrong entry as a `[map]` finding; the
+  doc-reference check fails on a file the map names that's gone.
+- **Working rules:** a report starts at the feature map.
+- Projects with screens: take `.claude/commands/feature-map.md` and the new `ui-walker`, `spec`,
+  `review-loop`, `reviewer` and `fixer`; run `/feature-map` to build `docs/features/`, an area at
+  a time for a large app; add the one-line pointer in `AGENTS.md`.
+- Nothing new runs on its own: no hook, allowlist or dependency changes.
+
+## 0.9.45 — 2026-12-27
+- **Parallel work that doesn't cross.** The only rule for several sessions was one schema change
+  at a time; spotting two tasks on the same files was left to the model. A new script,
+  `scripts/in-flight.sh`, lists where a set of paths crosses the unmerged branches and the other
+  worktrees' uncommitted files: the same file, or a different file on the same system card. It
+  only reads.
+- **`/spec` runs it** on the spec's Changes: a shared file means one task waits for the other; a
+  shared card is named to the owner. **`/review-loop` runs it again** on what the change really
+  touched.
+- **`/pick-parallel`:** give it a list of things to build and a number. It sizes each item (files,
+  cards, tier), leaves out what crosses work in flight, and picks a set with no shared file, at
+  most one schema change, and nothing waiting on anything else in the set.
+- Projects: take `scripts/in-flight.sh`, `.claude/commands/pick-parallel.md` and the new `spec`
+  and `review-loop`; add the "Two sessions never edit the same file" working rule.
+- **Sensitive:** setup adds `scripts/in-flight.sh` to the allowlist beside the other review
+  scripts, so it runs without asking. It runs `git worktree list`, `git for-each-ref`, `git diff
+  --name-only` and `git ls-files`, in this repository and in its other worktrees.
+
+## 0.9.43 — 2026-12-27
+- **A UI walker: someone uses the change before the owner does.** Until now a change on screen was
+  judged from still screenshots and from the code. A new `ui-walker` agent opens the app in a real
+  browser with the project's Playwright and walks each flow the spec lists, finding controls by
+  role and name. Then it tries to break each one: double clicks, keyboard only, reload and Back,
+  bad input, slow and failing requests, phone width. It works on this machine or a named test
+  environment only, never opens a one-way door, and cleans up what it creates.
+- **Specs list Flows** for a change that shows on screen: the steps a person takes and what they
+  should see. Each gets a browser test where the project has a runner; the `reviewer` checks for
+  it, and the `fixer` proves a `[walk]` finding with one.
+- **Working rules:** use it before you demo.
+- Projects with screens that open in a browser: take the `ui-walker` agent and the new `spec`,
+  `review-loop`, `reviewer`, `fixer` and `ui-reviewer`; add the test account and sample data to
+  the Screens section of `AGENTS.md`. Playwright is needed for the walker; if it isn't installed,
+  the review loop says no one used the change in a browser. Installing it goes through the
+  `dependencies` card and downloads browsers.
+- **Sensitive:** the `ui-walker` has shell and file-writing tools, starts a browser and writes
+  scripts and screenshots to a folder outside the repo. No hook or allowlist changes.
+
+## 0.9.42 — 2026-12-27
+- **One-way doors.** An action that can't be taken back (a charge or payout, a message that reaches
+  a person, data deleted or overwritten, a write to someone else's system, something made public)
+  now has its own rules. A spec lists each one its change adds or alters: how it's made two-way,
+  how it's proven without opening it, and its first real run as an owner step with the smallest
+  reach first. Adding or altering one makes a change tier 3. The `spec-critic` and the `reviewer`
+  look for one-way doors the spec doesn't list.
+- **Checking never opens one.** A new working rule: tests, reviewers, the fixer and demos use a
+  fake, a test mode or a dry run, and an agent asks before its own one-way actions (a force push,
+  a deploy, a delete, a send).
+- **A new starter card, `outbound-messages`:** nothing reaches a real person from a test or
+  development run, a message is sent once, and a bulk send can be stopped part-way.
+- Projects: take the new `spec`, `review-loop`, `spec-critic`, `reviewer` and `fixer`; add the
+  "One-way doors" working rules and the tier 3 wording to `AGENTS.md`; list the project's one-way
+  doors there; add the `outbound-messages` card if the project sends email, SMS or push. If a
+  test or development run can reach a live key or real recipients today, closing that is its own
+  task. Nothing new runs on its own: no hook, allowlist or dependency changes.
+
+## 0.9.41 — 2026-12-27
+- **`/make-check`: turn something that went wrong into a check.** The session writes down only what
+  was seen. A new `check-writer` agent, which wasn't there, finds the cause and writes the cheapest
+  program that catches the whole kind of mistake: a lint rule, a guard test, a unit test or a
+  browser test. A new `check-prover` agent then breaks the rule a different way in a throwaway copy
+  of the repo, and the check must fail; it also tries a near miss, which must pass. One retry, then
+  the owner. A check for a problem that isn't fixed yet is committed with its fix, not alone.
+- **A learnings log.** `docs/learnings.md` holds what the project has taught its agents, one line
+  each, with where each lesson is applied: a check's name and file, or `prose`. `/spec` and the
+  `spec-critic` read it; `/make-check` and the review loop add to it. The doc-reference check
+  fails if a check it names is moved or deleted.
+- **Working rules:** when something slips through, make it a check, record it, then ask whether the
+  harness should have caught it.
+- Projects: take `.claude/commands/make-check.md`, the `check-writer` and `check-prover` agents,
+  and the new `spec`, `review-loop` and `spec-critic`; add `docs/learnings.md` from the template
+  and the one-line pointer in `AGENTS.md`; replace the "When something slips through" working rule.
+  Nothing new runs on its own: no hook, allowlist or dependency changes.
+
+## 0.9.40 — 2026-12-27
+- **Eval: a browser that hangs no longer stops the run or leaves Chrome behind.** On macOS, headless
+  Chrome sometimes stops answering before its first tab opens (its main thread waits forever in the
+  system's App Nap call); in a loop of 120 renders with four going at once, 9 hung. The screenshot
+  step waited five minutes, ended the whole run with a traceback, and left that Chrome running. Now
+  every browser step has a time limit, a hang is tried once more, and a second hang is recorded as
+  screens that couldn't be rendered (`timed_out` in the run's `shots`), like any other screen that
+  won't render. The browser is killed however the step ends.
+- Projects: no change for projects.
+
+## 0.9.33 — 2026-12-27
+- **Design standard: text that repeats, is cut off, or wraps too far.** A new "Text" section:
+  rule 21 says the same words don't appear twice in one view; rule 22 says no text is cut off at
+  phone or desktop width, with an ellipsis only for content that data supplies and only where
+  the full text is one step away; rule 23 keeps a heading or card title to two lines at desktop
+  width and three at phone width, and a button, tab or column heading to one. The `ui-reviewer`
+  gets a matching check for each, and each one it finds is a finding.
+- Projects: add rules 21 to 23 and their Sources line to `docs/design/standard.md`, and take the
+  new `ui-reviewer`. Existing screens aren't re-reviewed; the rules apply to new and changed ones.
+
+## 0.9.32 — 2026-12-27
+- **Eval: a large-change review task.** `review-supplier-restock` is a change of 19 files and about
+  1,100 lines, with the planted bug in one small file that no system card owns. The other review
+  tasks change three to six files, so they couldn't show whether the review loop reads every file
+  of a big change. A side-by-side comparison is now 84 runs.
+- Projects: nothing changes.
+
+## 0.9.31 — 2026-12-24
+- **The spec critic runs again after a redesign.** In `/spec`, if fixing the critic's findings
+  changed a chosen option or added a file to the spec's Changes, the critic reads the new spec
+  once more before the owner sees it. A second redesign goes to the owner with both reports
+  instead of a third run.
+- Projects: take the new `.claude/commands/spec.md`.
+
+## 0.9.30 — 2026-12-24
+- **Design standard: leave out decoration.** A new rule 19 ("Leave out") says every element on a
+  screen carries information or an action. Unless the owner asks for one: no pill or badge that
+  repeats the page, no ornamental or glowing dots, no icon beside a single line of copy, and no
+  marketing paragraph longer than two short sentences. The `ui-reviewer` gets a matching "Filler"
+  check that lists each such element as a finding.
+- **Design standard: no decorative separators.** A new rule 20 says not to join pieces of text
+  with a middle dot, bullet or pipe; each piece gets its own place or plain words. The
+  `ui-reviewer` flags each one, and checks whether two joined values can be equal or empty.
+- Projects: add rules 19 and 20 and their Sources line to `docs/design/standard.md`, and take the
+  new `ui-reviewer`. Existing screens aren't re-reviewed; the rules apply to new and changed ones.
+
 ## 0.9.29 — 2026-12-18
 - **Plugin installs over HTTPS.** The marketplace named the plugin's repository as `nchrisr/bearing`,
   which Claude Code fetches over SSH, so installing or updating failed for anyone without GitHub SSH

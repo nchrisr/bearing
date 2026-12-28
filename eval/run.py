@@ -4,6 +4,7 @@
   python3 eval/run.py dry-run                      check the whole pipeline, no model calls
   python3 eval/run.py run                          evaluate this checkout's harness (2 runs per task)
   python3 eval/run.py run --compare-to origin/main this checkout and main, interleaved, then compare
+  python3 eval/run.py run --set tuning ...         the tuning tasks only, while working on a change
   python3 eval/run.py run --agent codex           the same with Codex instead of Claude Code
   python3 eval/run.py run --agent freehand        the same with Freehand (inside Docker only)
   python3 eval/run.py compare [NEW.json] [OLD.json]
@@ -26,7 +27,7 @@ from harness_eval import (agent, codex_agent, codex_transcript, dry_run, freehan
                           freehand_transcript, grade, report, transcript, workspace)
 from harness_eval.pipeline import (build_results, prepare_arm, results_path, score_run,  # noqa: E402
                                   side_by_side_pairs, start_workspace)
-from harness_eval.common import (RESULTS_DIR, RUNS_DIR, EvalError, load_tasks,  # noqa: E402
+from harness_eval.common import (RESULTS_DIR, RUNS_DIR, TASK_SETS, EvalError, load_tasks,  # noqa: E402
                                  read_json, say, write_json)
 
 DEFAULT_MODELS = {'claude': 'claude-sonnet-5-5', 'codex': 'gpt-6-luna', 'freehand': 'claude-sonnet-5-5'}
@@ -55,7 +56,8 @@ class Budget:
 def one_run(job: dict, args, budget: Budget, out_dir: Path) -> dict:
     task, arm, n = job['task'], job['arm'], job['n']
     label = f'{arm["name"]}/{task["id"]}#{n}'
-    record = {'task': task['id'], 'kind': task['kind'], 'tier': task.get('tier'), 'arm': arm['name'], 'run': n}
+    record = {'task': task['id'], 'kind': task['kind'], 'tier': task.get('tier'),
+              'held_out': task['held_out'], 'arm': arm['name'], 'run': n}
     if budget.exhausted():
         record.update({'valid': False, 'problems': ['skipped: the total budget was used up'],
                        'cost_usd': None})
@@ -169,7 +171,7 @@ def network_ok() -> bool:
 # ---------------------------------------------------------------- whole evaluation
 
 def evaluate(args) -> int:
-    tasks = load_tasks(args.tasks)
+    tasks = load_tasks(args.tasks, args.task_set)
     if args.agent == 'freehand':
         freehand_agent.check_sandbox()
     auth = (freehand_agent.auth_mode() if args.agent == 'freehand'
@@ -235,7 +237,12 @@ def evaluate(args) -> int:
         for task in tasks:
             for arm in arms:
                 jobs.append({'task': task, 'arm': arm, 'n': n})
-    say(f'{len(jobs)} runs ({len(tasks)} tasks x {args.runs} runs x {len(arms)} arm(s)), agent '
+    held_out_count = 0
+    for task in tasks:
+        if task['held_out']:
+            held_out_count += 1
+    say(f'{len(jobs)} runs ({len(tasks)} tasks, {held_out_count} of them held out, x {args.runs} runs x '
+        f'{len(arms)} arm(s)), agent '
         f'{args.agent}, model {args.model}, sign-in: {auth}, at most ${args.max_usd_total:.2f} in all.')
     if args.agent == 'codex':
         say('Note: Codex reports tokens, not dollars; costs and the dollar caps use '
@@ -410,6 +417,9 @@ def main() -> int:
                     help='skip the blind side-by-side comparison of each pair of changes')
     go.add_argument('--runs', type=int, default=2, help='runs per task per arm (default 2, the minimum to judge a change)')
     go.add_argument('--tasks', nargs='*', help='task ids or kinds (feature, review, security)')
+    go.add_argument('--set', dest='task_set', choices=TASK_SETS, default='all',
+                    help='which tasks: all (default, for a pull request), tuning (while working on a '
+                    'change) or held-out (the tasks kept out of that work)')
     go.add_argument('--agent', choices=sorted(DEFAULT_MODELS), default='claude',
                     help='the agent to run: claude (Claude Code, default) or codex')
     go.add_argument('--model', help='default: claude-sonnet-5-5 for claude, gpt-6-luna for codex')

@@ -100,6 +100,14 @@ def build_results(arm: dict, records: list, args, grading_usd: float) -> dict:
     agent_name = getattr(args, 'agent', 'claude')
     version_field = 'codex_version' if agent_name == 'codex' else 'claude_code_version'
     versions = sorted({r.get(version_field) for r in records if r.get(version_field)})
+    # The headline numbers come from the tuning tasks; the held-out tasks get their own.
+    tuning = []
+    held_out = []
+    for record in records:
+        if record.get('held_out'):
+            held_out.append(record)
+        else:
+            tuning.append(record)
     return {
         'schema': SCHEMA,
         'arm_name': arm['name'],
@@ -114,9 +122,11 @@ def build_results(arm: dict, records: list, args, grading_usd: float) -> dict:
         'date': datetime.date.today().isoformat(),
         'runs_per_task': args.runs,
         'tasks': sorted({r['task'] for r in records}),
+        'held_out_tasks': sorted({r['task'] for r in held_out}),
         'fingerprint': report.fingerprint(),
         'tuning_warnings': arm['tuning'],
-        'summary': report.summarize(records),
+        'summary': report.summarize(tuning),
+        'held_out_summary': report.summarize(held_out) if held_out else None,
         'grading_usd': round(grading_usd, 4),
         'invalid_runs': [f'{r["task"]}#{r["run"]}: {"; ".join(r["problems"])}' for r in records if not r['valid']],
         'runs': records,

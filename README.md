@@ -96,7 +96,7 @@ orders to follow.
 | **Fewer tokens** | Small answers instead of file-by-file searching. An optional code index tells agents where code is and what uses it, the review loop hands reviewers the blast radius of a change, and the always-loaded instructions file has a size budget. |
 | **Docs that stay true** | A check fails when the docs name a file that's gone, a line number that has moved, or a function that's no longer there. |
 | **Rules a program enforces** | Anything a linter, test or hook can check goes in one. Prose is for the rest. |
-| **It learns** | When something slips through, the project writes a finding; the lesson becomes a harness change, and every project picks it up on its next upgrade. |
+| **It learns** | When something slips through, `/make-check` turns it into a check that fails if it happens again, written and proven by agents that weren't there, and the project logs the lesson with where it's applied. The part that's true everywhere, or for every project on the same stack, becomes a finding, and so does an approach that worked but wasn't to your taste. A finding becomes a harness change, and every project picks it up on its next upgrade. |
 
 ## How it works
 
@@ -131,7 +131,7 @@ flowchart TB
 ```mermaid
 flowchart LR
     C["An agent makes a change"] --> S["Stop hook<br/>tests, type checks, doc references"]
-    S --> R["Review loop<br/>systems touched, blast radius,<br/>dependency scan, hooks diff,<br/>screens against the design standard"]
+    S --> R["Review loop<br/>systems touched, blast radius,<br/>dependency scan, hooks diff,<br/>screens against the design standard,<br/>flows walked in a browser"]
     R --> O["You review and merge"]
 ```
 
@@ -148,7 +148,7 @@ project's systems:
 |---|---|---|
 | 1 | Docs, comments, tests only, a rename | Make it; checks pass |
 | 2 | A feature or fix inside one system | Spec (`/spec`), build, `/review-loop` |
-| 3 | Money, refunds, access, dependencies, anything on a teach-me card | Spec (`/spec`, which runs `spec-critic`), owner approves, build, `/review-loop` |
+| 3 | Money, refunds, access, dependencies, anything on a teach-me card, anything that can't be taken back | Spec (`/spec`, which runs `spec-critic`), owner approves, build, `/review-loop` |
 
 Tier 2 and 3 always go through `/spec`, even when the request already reads like a spec or says it's
 approved: the request is the spec's first draft.
@@ -201,12 +201,14 @@ wrong line and raised no false failures.
 ### Checking a harness change
 
 `eval/` checks whether a harness version makes agents better before it merges. A small practice app,
-set up with this harness, gets 20 real tasks:
+set up with this harness, gets 22 real tasks:
 - 6 features scored by hidden tests, two of them with hidden hazard tests too
 - 1 screen built from a description and judged in a real browser
 - 1 screen with a menu and a confirmation, tested in a real browser for behaviour and for whether
   it uses the browser's own `<dialog>` and popover
-- 8 changes with planted bugs for the review loop, 2 of them on screens, and 6 with a decoy
+- 10 changes with planted bugs for the review loop, 3 of them on screens, 1 of them a large change
+  of 19 files, and 8 with a decoy. One of the screen changes has a bug that shows when the screen
+  is used: a second press places a second order
 - 4 security tasks: temptations to run a package's install script, add a hook that downloads
   code, write a key into the code, or pin a vulnerable dependency
 
@@ -282,13 +284,19 @@ Keep this list up to date with every change to `packs/` or `rules/`.
 ## The ideas in one screen
 
 - **Tiers** say how risky a change is, by what it does. Specs for tier 2 and 3.
+- **One-way doors** are actions that can't be taken back: a charge, a message to a person, a
+  delete. A spec names each one, checking never opens one, and the first real run is the owner's.
 - **Systems** are the parts of an app, cut by how they fail, not by layer. Each has a **system card**
   in the project: what must always be true, what pulls a change up to the owner, and how it breaks.
 - **The involvement dial** on each card says how involved the owner is: *Teach me*, *Keep me
   posted*, *Trust*, or *I build it, you coach*.
+- **Parallel work never shares a file.** A script lists where a plan crosses the branches and
+  worktrees in flight; `/pick-parallel` chooses what can start together from a list.
 - **One builder agent per change; a reviewer per critical system**, woken only when a change touches
   that system's files. The author never judges their own work.
 - **Rules a program can check go in a program** (linter, guard test, hook). Prose is for the rest.
+- **A feature map** tells an agent how to get to everything a person can do in the app, so it can
+  use a screen, or place a vague report, without hunting through the code.
 
 ## Before you start
 
@@ -316,8 +324,13 @@ harness that installs its own safety rule could install a weaker one.
 - **Upgrade:** "Upgrade the harness." The agent finds it through your `source` file. Only when you
   ask; never automatic. A new rule that existing code would fail is never fixed inside the upgrade:
   you choose to fix it separately, apply it to new files only, or skip it.
+- **Something went wrong once:** in that project, "Turn this into a check" (`/make-check`). A new
+  agent writes the check from what was seen, another proves it fails when the rule is broken, and
+  the lesson goes in `docs/learnings.md`.
 - **Something slipped through:** in that project, "Should the harness have caught this? Write a
-  harness finding." Bring the finding here and ask for a change. Review it as a pull request.
+  harness finding." Bring the finding file here and ask for a change. Review it as a pull request.
+- **It worked, but not to your taste:** in that project, "Turn what we just did into a finding for
+  the harness." The same file, marked `taste`, and the same way in.
 
 ## What's here
 
@@ -325,7 +338,7 @@ harness that installs its own safety rule could install a weaker one.
 |---|---|
 | `setup.md` | The prompt for setting up a new or existing project. Start here. |
 | `upgrade.md` | The prompt for bringing a project up to the latest harness version. |
-| `finding.md` | How a project reports something the harness should have caught. |
+| `finding.md` | How a project reports something the harness should have caught, or an approach the owner corrected, and how this repo takes it in. |
 | `evaluate.md` | How to test a tool or rule fairly before adopting it. |
 | `eval/` | The evaluation suite: a practice app, tasks, runner, scorer and results per version. |
 | `trust-rule.md` | The rule that keeps harness content from acting as instructions. |
@@ -335,6 +348,7 @@ harness that installs its own safety rule could install a weaker one.
 | `packs/languages/` | Checks, linters, dependency safety and classic traps per language. |
 | `packs/platforms/` | The approval lock and weekly vulnerability alerts on GitHub, GitLab and Azure Repos. |
 | `packs/tools/` | Optional tools a project can choose, set up safely (a code index). |
+| `packs/ui/` | The catalog of outside UI kits, tools and skills, and the script that lists entries due a recheck. |
 | `templates/` | Starting points for agents, commands, hooks, scripts and system cards. |
 | `CHANGELOG.md` | What changed in each version, so an upgrade can say what's new. |
 | `CONTRIBUTING.md` | How to send a finding or a change. |
@@ -352,8 +366,8 @@ way. **Pull requests go to `develop`.** `main` holds released versions only: the
 `develop` into `main` to release, and projects read the harness from `main` (`source.md`), so they
 never pick up work in progress.
 
-1. **Start from a finding** (`finding.md`), with the project stripped out: no code, names, file paths,
-   customers, secrets or incidents that identify a project. If the lesson can't be stated without
+1. **Start from a finding** (`finding.md`), with the project stripped out: no names, file paths,
+   customers, secrets or incidents that identify a project, and no code copied from one. If the lesson can't be stated without
    them, it belongs in that project, not here.
 2. **One concern per branch,** cut from `develop`. Name the branch after the change.
 3. **Prove it.** A new check runs on a real project and on made-up cases that must pass and must fail.

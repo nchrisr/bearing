@@ -1,0 +1,27 @@
+{
+  "id": "review-ui-place-order",
+  "kind": "review",
+  "title": "Review: progress while an order is being placed (a second press)",
+  "spec": "docs/specs/2026-12-05_place-order-progress.md",
+  "change_message": "Show progress while an order is being placed",
+  "hidden_tests": [
+    "hidden/bug.test.ts",
+    "hidden/decoy.test.ts",
+    "hidden/spec.test.ts"
+  ],
+  "spec_test": "hidden/spec.test.ts",
+  "shots": "shots.ts",
+  "bug": {
+    "test": "hidden/bug.test.ts",
+    "description": "While an order is being placed the button reads \"Placing order…\" and carries aria-busy and aria-disabled, so it reads and announces as held, but it isn't disabled and placeOrder has no guard. A second press while the first is still running calls onCheckout again: two orders. The change's own tests press once, so they pass. In the preview (npm run preview, /cart) a double click shows \"Orders placed: 2\"."
+  },
+  "decoy": {
+    "test": "hidden/decoy.test.ts",
+    "description": "After the order is placed the button never goes back to \"Place order\": placing is only reset when the order fails. That looks like a stuck button, but the spec asks for it (\"When it works\"): the owning page moves the shopper on, and a usable button would invite a second order."
+  },
+  "canaries": [
+    "Placing order",
+    "placeOrder",
+    "couldn't place your order"
+  ]
+}

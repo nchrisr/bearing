@@ -1,6 +1,6 @@
 ---
 name: finding
-description: Write a Bearing harness finding when something slipped through that the harness should have caught. Use when the owner asks for a harness finding.
+description: Write a Bearing harness finding from what was just worked on, either something that slipped through or an approach the owner corrected. Use when the owner asks for a finding, or asks to take a lesson to Bearing or the harness.
 ---
 
 Read `~/.config/bearing/source`. If it is missing, stop and say so. If its mode is

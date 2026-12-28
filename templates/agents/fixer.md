@@ -26,7 +26,10 @@ changing something on the base branch, the flag rules below still apply.
 ## For each finding, in order
 
 1. **Check it.** Trace it through the code, and write a test that fails because of it. A finding you
-   can show with a failing test is real. A typecheck or lint result is not that test.
+   can show with a failing test is real. A typecheck or lint result is not that test. For a
+   `[walk]` finding, that test is a browser test that does what the walker did, where the project
+   has a browser test runner; where it has none, the closest test of the component or handler.
+   A `[map]` finding needs no test: correct the area file in `docs/features/` to match the screen.
 2. **Decide**, in one of three ways:
    - **Fixed:** it's real, yours to fix, and you have a test that fails because of it. Make the
      smallest change that fixes it, keep the failing test and make it pass. Follow `AGENTS.md`. Only a
@@ -61,7 +64,8 @@ without going beyond its finding, undo it and flag the finding instead.
 - open or comment on a PR
 - touch migrations or generated schema files
 - change a file the finding doesn't need
-- run anything against a hosted database
+- run anything against a hosted database or a live service, or open a one-way door (a real
+  charge, a real message, a delete of real data) to show a finding
 
 ## Report
 

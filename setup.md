@@ -36,9 +36,14 @@ Find out:
 - Which coding agents the owner uses here: Claude Code, Codex, Gemini CLI. The pointers found in the
   glass case check are a good guide
 - **Its systems, cut by how they fail:** sign-in and access, data and schema, money and numbers,
-  privacy, payments, performance, state and timing, and anything this project has that those miss.
+  privacy, payments, outbound messages, performance, state and timing, and anything this project
+  has that those miss.
   For each: which files, and what has already gone wrong (git history, fix commits, docs)
 - Rules the code or history already implies, especially from past bugs
+- **Its one-way doors:** what it can do that can't be taken back (charges, messages to people,
+  deletes, writes to outside systems, publishing). For each: where the code is, and whether a test
+  or a development run could reach the live one today (which keys and addresses the test and
+  development settings hold; check, don't guess)
 - **Screens:** whether it has any (web pages, app screens), their UI kit, where shared components
   live, and how someone can see a screen with sample data: a dev server and its URLs, Storybook, an
   emulator, a screenshot test. If there's no way, say so
@@ -74,7 +79,8 @@ object to. A long question sheet wears the owner out; most technical choices are
    agents spend many tool calls finding code here; otherwise leave it out.
 
 **Decide and list** (one "here's what I chose" list, a line each, with the reason; I object line by line):
-- the systems, their cards, settings, files and tripwires; the tier 3 list
+- the systems, their cards, settings, files and tripwires; the tier 3 list, which includes every
+  one-way door found in Phase 1
 - the language packs and which lint rules go on now or later
 - the platform pack and its committed file
 - the agents to write files for (Phase 3), from the ones the owner uses
@@ -113,6 +119,8 @@ that says nothing specific to this project should be cut or rewritten.
 - **`scripts/systems-touched.sh`**, **`scripts/hooks-diff.sh`**, **`scripts/deps-check.sh`** and
   **`scripts/blast-radius.sh`** from the templates, unchanged: with no base given, they compare with
   where the branch left origin's default branch.
+- **`scripts/in-flight.sh`** from the template, unchanged. It lists where a set of paths crosses
+  the unmerged branches and the other worktrees' uncommitted files. It only reads.
 - **`scripts/doc-refs-check.py`** from the template, run by the Stop hook and in CI. It fails when
   `AGENTS.md` or `docs/` names a file that's gone, a line past a file's end, or a function no longer
   where the doc says, and when a card's `owns` path no longer exists. Write references it can follow:
@@ -122,19 +130,35 @@ that says nothing specific to this project should be cut or rewritten.
   installs, install scripts off except an approved list (proved by a full build and test run), and a
   weekly scan: on GitHub, Dependabot alerts and security updates (an owner step: free, but it's a
   setting); elsewhere, a scheduled pipeline. If OSV-Scanner isn't installed, say how to install it.
-- **`.claude/agents/`:** `reviewer`, `spec-critic`, `fixer`, `system-reviewer`, `large-reader` from
-  the templates, and `ui-reviewer` for a project with screens.
+- **`.claude/agents/`:** `reviewer`, `spec-critic`, `fixer`, `system-reviewer`, `large-reader`,
+  `check-writer`, `check-prover` from the templates, `ui-reviewer` for a project with screens, and
+  `ui-walker` for one whose screens open in a browser.
 - **Screens** (only if the project has any):
   - **`docs/design/standard.md`** from `<harness>/templates/design-standard.md`. Cross out, with a
     reason, any rule that doesn't fit; keep "Learned in this project" empty until the owner's picks
     fill it. Under "Approved screens", list the screens the owner says already look right; add
     each one the owner approves in a demo from then on.
+  - **Browser tests** (web projects): Playwright, from the catalog, through the `dependencies`
+    card. It downloads browsers: say so, and how big, before installing. One browser test per
+    flow, run in CI. If the project has no browser tests yet, say so in the owner steps and offer
+    the first one as a task; don't write a suite during setup.
+  - **`docs/features/`:** the feature map, from `<harness>/templates/feature-map.md` (its first
+    part becomes `docs/features/README.md`) and `.claude/commands/feature-map.md` from the
+    template. Build the first map with `/feature-map`: from the code, then proven by getting to
+    each entry in the browser where the app opens in one. A large app is mapped an area at a time:
+    start with the areas the owner works on most, and list the rest in the README as "not mapped".
+    `AGENTS.md` keeps one line: read the area's file before using a screen or chasing a report.
+  - **The theme's values, written down:** if no file names the project's colours, type scale,
+    spacing scale, radii and motion times (a theme file, or a `DESIGN.md`), write one from what the
+    screens use now, and point to it from the Screens section. With no screens yet, leave it until
+    the owner approves the first mockup, then write it from that.
   - **In `AGENTS.md`, a Screens section:** the UI kit and where shared components live; how to see a
-    screen (the exact command and URL, or "no way yet"); that new screens and mockups follow
+    screen (the exact command and URL, or "no way yet"); the test account and sample data a walk
+    signs in with, never a real one; that new screens and mockups follow
     `docs/design/standard.md`; and that kits not already in the project come from
     `<harness>/packs/ui/catalog.md`, defaults first, anything else only on the owner's yes, through
     the `dependencies` card.
-- **`.claude/commands/`:** `spec`, `review-loop` from the templates.
+- **`.claude/commands/`:** `spec`, `review-loop`, `make-check`, `pick-parallel` from the templates.
 - **`.claude/hooks/large-read-gate.sh`** from the template, unchanged. It stops reads of more than 350
   lines at once from a larger file (`LARGE_READ_LINES` changes it) and points the agent at a line
   range or `large-reader`.
@@ -145,7 +169,7 @@ that says nothing specific to this project should be cut or rewritten.
   of those tools' configs, and list them in the hook's `local_only`. A failure that names only files
   in those folders is reported to the owner without stopping the turn.
 - **`.claude/settings.json`**, merged with any existing settings: an allowlist of read-only git
-  commands and this project's check commands only; the Stop hook with a timeout longer than the checks
+  commands, the review scripts (`in-flight.sh` among them) and this project's check commands only; the Stop hook with a timeout longer than the checks
   and a status message; a PostToolUse formatter hook on `Edit|Write|MultiEdit` that never fails the edit;
   a PreToolUse hook on `Read` running `large-read-gate.sh`.
 - **Gemini CLI** (only if the owner uses it). The same pieces, in Gemini's places. Agents and commands
@@ -163,15 +187,24 @@ that says nothing specific to this project should be cut or rewritten.
     - `hooks.AfterTool` on `write_file|replace`: the formatter, never failing the edit.
   - **`.gemini/agents/`:** the agents from the templates, the same text with Gemini's frontmatter:
     `name`, `description`, and `tools` as a list of Gemini's tool names. Reviewers get
-    `[read_file, grep_search, glob, list_directory, run_shell_command]`; the fixer adds
-    `write_file` and `replace`.
-  - **`.gemini/commands/`:** `spec.toml` and `review-loop.toml`: `description`, and `prompt` holding
+    `[read_file, grep_search, glob, list_directory, run_shell_command]`; the fixer, the
+    check-writer and the check-prover add `write_file` and `replace`; the `ui-walker` adds
+    `write_file`.
+  - **`.gemini/commands/`:** `spec.toml`, `review-loop.toml`, `make-check.toml` and `pick-parallel.toml`: `description`, and `prompt` holding
     the template's text with `$ARGUMENTS` written as `{{args}}`. No `!{...}` shell injection in a
     prompt; the agent runs commands itself, where the allowlist applies.
   - An on-demand procedure becomes a skill in `.agents/skills/`, which Gemini and other agents both read.
+- **One-way doors:** in `AGENTS.md`, the list from Phase 1 with where each lives, and the working
+  rules for them. Where a test or development run could reach a live one, say so in the owner
+  steps: closing that is the first task, not part of setup. Where the project has a test runner, a
+  guard test that fails if the test settings hold a live key or a real sender.
 - **Linter settings** I approved from the language packs.
 - **Decisions doc** (for example `docs/decisions.md`): each entry gives the decision, its date, why, and
   what was rejected. Seed it with the review loop and the systems approach.
+- **`docs/learnings.md`** from `<harness>/templates/learnings.md`: what the project has taught its
+  agents, one line each, with where each lesson is applied. Start it empty unless Phase 1 found
+  past bugs that already have a test: list those, naming the test. `AGENTS.md` keeps one line: read
+  it before a spec, and when something slips through, run `/make-check` and add a line.
 - **`docs/specs/README.md`:** the folder holds work in progress only. Files are named
   `YYYY-MM-DD_short-name.md`: the date, one underscore, then lowercase words joined by dashes
   (`^\d{4}-\d{2}-\d{2}_[a-z0-9]+(-[a-z0-9]+)*\.md$`). A spec records decisions when written and isn't
@@ -203,12 +236,19 @@ Don't just say it's done. Check and report each, including what you couldn't che
    For Gemini CLI, run it once more with `GEMINI_PROJECT_DIR` set instead of `CLAUDE_PROJECT_DIR`,
    and confirm `.gemini/settings.json` is valid JSON too.
    For a project with screens, take one screenshot the way `AGENTS.md` says and look at it: it shows
-   the screen with its data, not an error page or a blank one.
+   the screen with its data, not an error page or a blank one. Where the app opens in a browser,
+   start the `ui-walker` on one existing flow, written as three or four steps: it should finish the
+   flow, save its screenshots outside the repo, and leave nothing behind. Then give a new
+   `ui-walker`, in map-check mode, one area file and nothing else: it should reach every entry, or
+   name the exact step that failed.
 2. Run `scripts/systems-touched.sh` on a sample change touching one card's files, and on one that
    trips another card's tripwire. Confirm both cards are listed with the right setting. Then test
    **every** `watch` pattern with two added lines: one that creates the risky thing (must trip) and one
    that only mentions it, such as a message or a comparison (must not trip). Tighten any pattern that
    trips on the mention.
+   Run `scripts/in-flight.sh` from a second worktree with one uncommitted edit: from the first,
+   naming that file must print "same file" and the second worktree's branch; naming an untouched
+   file must print nothing. Remove the worktree.
 3. Run `scripts/hooks-diff.sh` on a sample change that adds one hook command; confirm the command
    appears word for word. Confirm CI, the formatter and the linter pass with the new files.
    Run `scripts/doc-refs-check.py`. If it fails on docs the project already had, don't fix them here:
@@ -220,6 +260,10 @@ Don't just say it's done. Check and report each, including what you couldn't che
    fix it; the recheck should see only the fixer's changes. Tell me before deleting the branch.
    With Gemini CLI as well, run the dry run in Gemini too, and check that each reviewer saw only what
    the loop gave it: Gemini's docs don't say how much of the conversation a subagent receives.
+5. Dry-run `/make-check` on the same throwaway branch, on a small made-up mistake that a guard test
+   can catch. The check-writer should get only what was seen; its check should fail on the mistake;
+   the check-prover should break the rule a second way in its throwaway copy and report Holds; and
+   the throwaway copy should be gone afterwards (`git worktree list`).
 
 Hooks, agents and commands may only load in a new session; tell me if so. Then give me numbered owner
 steps: the approval lock's platform settings and a first real task to try. List what you created and what you skipped, and why. Wait

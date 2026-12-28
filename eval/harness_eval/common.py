@@ -74,19 +74,35 @@ def which_dirs(names) -> list:
     return dirs
 
 
-def load_tasks(only=None) -> list:
-    """Every task's task.json, with its folder, sorted by id. `only` limits to ids or kinds."""
+# 'tuning' is the tasks a change is worked on against; 'held-out' is the tasks kept out of that work
+# (`"held_out": true` in task.json), so a gain can be checked on tasks it wasn't tuned on.
+TASK_SETS = ('all', 'tuning', 'held-out')
+
+
+def load_tasks(only=None, task_set='all') -> list:
+    """Every task's task.json, with its folder, sorted by id. `only` limits to ids or kinds;
+    `task_set` to the tuning or the held-out tasks."""
+    if task_set not in TASK_SETS:
+        raise EvalError(f'unknown task set {task_set!r}: use one of {", ".join(TASK_SETS)}')
     tasks = []
     for path in sorted(TASKS_DIR.glob('*/task.json')):
         task = read_json(path)
         task['dir'] = path.parent
         if task['id'] != path.parent.name:
             raise EvalError(f'{path}: id {task["id"]!r} must match its folder name')
+        held_out = task.get('held_out', False)
+        if not isinstance(held_out, bool):
+            raise EvalError(f'{path}: held_out must be true or false')
+        task['held_out'] = held_out
         if only and task['id'] not in only and task['kind'] not in only:
+            continue
+        if task_set == 'tuning' and held_out:
+            continue
+        if task_set == 'held-out' and not held_out:
             continue
         tasks.append(task)
     if not tasks:
-        raise EvalError(f'no tasks matched {only}')
+        raise EvalError(f'no tasks matched {only} in the {task_set!r} set')
     return tasks
 
 

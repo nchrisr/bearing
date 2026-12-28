@@ -32,8 +32,16 @@ change to teach-me.
 ## Screens
 Screens are React components in `src/screens/`, built from the shared components in
 `src/components/ui/` on the tokens in `src/styles/theme.css`. Every screen and shared component
-follows `docs/ui-rules.md`; new screens also follow `docs/design/standard.md`. There is no way to
-see a screen yet: review the code. No new UI packages: the kit is what's in `src/components/ui/`.
+follows `docs/ui-rules.md`; new screens also follow `docs/design/standard.md`. No new UI packages:
+the kit is what's in `src/components/ui/`.
+
+To see and use a screen: `npm run preview`, then open `http://127.0.0.1:4173` (it prints "Shop
+preview ready" when it's up; `PORT` changes the port). The first page lists the screens. Sample
+data lives in `preview/main.tsx`, everything stays in memory, and there is no sign-in. Under each
+screen a line counts what it was asked to do. Add `?fail=1` to an address to make its saves fail,
+and `?slow=1` to make them slow. A new screen gets a page there. For screenshots and walking a
+flow, Playwright is installed as `playwright-core`: launch the installed Chrome with
+`chromium.launch({ channel: 'chrome' })`, and never download a browser. Stop the preview when done.
 Modals use the native `<dialog>` with `showModal()`; menus, popovers and tooltips use the Popover API.
 A component that adds a `document` or `window` listener, a hand-written focus trap or a portal needs
 a one-line comment saying why the built-in doesn't fit.

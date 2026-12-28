@@ -142,6 +142,12 @@ that says nothing specific to this project should be cut or rewritten.
     card. It downloads browsers: say so, and how big, before installing. One browser test per
     flow, run in CI. If the project has no browser tests yet, say so in the owner steps and offer
     the first one as a task; don't write a suite during setup.
+  - **`docs/features/`:** the feature map, from `<harness>/templates/feature-map.md` (its first
+    part becomes `docs/features/README.md`) and `.claude/commands/feature-map.md` from the
+    template. Build the first map with `/feature-map`: from the code, then proven by getting to
+    each entry in the browser where the app opens in one. A large app is mapped an area at a time:
+    start with the areas the owner works on most, and list the rest in the README as "not mapped".
+    `AGENTS.md` keeps one line: read the area's file before using a screen or chasing a report.
   - **In `AGENTS.md`, a Screens section:** the UI kit and where shared components live; how to see a
     screen (the exact command and URL, or "no way yet"); the test account and sample data a walk
     signs in with, never a real one; that new screens and mockups follow
@@ -228,7 +234,9 @@ Don't just say it's done. Check and report each, including what you couldn't che
    For a project with screens, take one screenshot the way `AGENTS.md` says and look at it: it shows
    the screen with its data, not an error page or a blank one. Where the app opens in a browser,
    start the `ui-walker` on one existing flow, written as three or four steps: it should finish the
-   flow, save its screenshots outside the repo, and leave nothing behind.
+   flow, save its screenshots outside the repo, and leave nothing behind. Then give a new
+   `ui-walker`, in map-check mode, one area file and nothing else: it should reach every entry, or
+   name the exact step that failed.
 2. Run `scripts/systems-touched.sh` on a sample change touching one card's files, and on one that
    trips another card's tripwire. Confirm both cards are listed with the right setting. Then test
    **every** `watch` pattern with two added lines: one that creates the risky thing (must trip) and one

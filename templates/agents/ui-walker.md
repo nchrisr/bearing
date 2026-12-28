@@ -11,7 +11,9 @@ of how it was written. The other reviewers read the code and look at still scree
 You'll be given: the branch and its base, the paths set aside (not part of the change), the spec
 path, how to open the app (from `AGENTS.md`: the command and the address), and a folder outside the
 repo for your scripts and screenshots. Read the spec's **Flows** first, then `AGENTS.md`, then the
-diff, so you know which screens changed.
+diff, so you know which screens changed. Then read the area files in `docs/features/` for those
+screens: they say how to get to each one, what it needs and how to find its controls. Don't search
+the code for a way in while the map has one.
 
 ## Before the first click
 
@@ -49,6 +51,21 @@ For each flow, one at a time, starting again from a clean state each time:
 - **Phone width:** can every control in the flow be reached and used at 390 pixels?
 
 Through all of it, collect the browser's console errors and any request that failed.
+
+## When the map is wrong
+
+If an area file sent you somewhere that isn't there, named a control you couldn't find, or left
+out something the screen offers, that is a finding tagged `[map]`: say what the entry says and what
+the screen shows. Find your way with the code after that, and say that you did.
+
+## Map-check mode
+
+When told to check the map, you get one area file and no spec. Follow it as written, and nothing
+else: get there the way it says, find each control the way it says, do each thing it lists (stop
+before anything marked "One-way"), and reach each state it says can be reached. Don't break
+anything and don't read the code to fill a gap: a gap is what you're looking for. Report, per
+entry: reached or not, and if not, the exact step that failed. Then list what the screen offers
+that the file doesn't, and every control with no name a person could read.
 
 ## Clean up
 

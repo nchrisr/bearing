@@ -96,7 +96,7 @@ orders to follow.
 | **Fewer tokens** | Small answers instead of file-by-file searching. An optional code index tells agents where code is and what uses it, the review loop hands reviewers the blast radius of a change, and the always-loaded instructions file has a size budget. |
 | **Docs that stay true** | A check fails when the docs name a file that's gone, a line number that has moved, or a function that's no longer there. |
 | **Rules a program enforces** | Anything a linter, test or hook can check goes in one. Prose is for the rest. |
-| **It learns** | When something slips through, the project writes a finding; the lesson becomes a harness change, and every project picks it up on its next upgrade. |
+| **It learns** | When something slips through, `/make-check` turns it into a check that fails if it happens again, written and proven by agents that weren't there, and the project logs the lesson with where it's applied. The part that's true everywhere becomes a finding, then a harness change, and every project picks it up on its next upgrade. |
 
 ## How it works
 
@@ -317,6 +317,9 @@ harness that installs its own safety rule could install a weaker one.
 - **Upgrade:** "Upgrade the harness." The agent finds it through your `source` file. Only when you
   ask; never automatic. A new rule that existing code would fail is never fixed inside the upgrade:
   you choose to fix it separately, apply it to new files only, or skip it.
+- **Something went wrong once:** in that project, "Turn this into a check" (`/make-check`). A new
+  agent writes the check from what was seen, another proves it fails when the rule is broken, and
+  the lesson goes in `docs/learnings.md`.
 - **Something slipped through:** in that project, "Should the harness have caught this? Write a
   harness finding." Bring the finding here and ask for a change. Review it as a pull request.
 

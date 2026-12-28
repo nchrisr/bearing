@@ -60,4 +60,10 @@ Copied into a project's `AGENTS.md` at setup, adapted to its words.
   chat. Write it up once fixed.
 
 ## When something slips through
-Ask: should the harness have caught this? If yes, write a harness finding (`finding.md`).
+- **Make it a check first.** If a program could have caught it, run `/make-check`: agents that
+  weren't there write the check and prove it fails. A sentence in a doc is the fallback, for what
+  no program can check.
+- **Then record it** in `docs/learnings.md`: what happened, the rule, and where it's applied.
+- **Then ask:** should the harness have caught this, in any project? If yes, write a harness
+  finding (`finding.md`).
+- **The owner corrects the same thing twice:** that is a lesson too. Record it, and offer a check.

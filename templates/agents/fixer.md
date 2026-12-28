@@ -63,7 +63,8 @@ without going beyond its finding, undo it and flag the finding instead.
 - open or comment on a PR
 - touch migrations or generated schema files
 - change a file the finding doesn't need
-- run anything against a hosted database
+- run anything against a hosted database or a live service, or open a one-way door (a real
+  charge, a real message, a delete of real data) to show a finding
 
 ## Report
 

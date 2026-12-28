@@ -53,6 +53,22 @@ Copied into a project's `AGENTS.md` at setup, adapted to its words.
 - When a change needs someone else to act, end with numbered steps: exact commands and buttons,
   where they are, what to wait for, how to check it worked, and side effects.
 
+## One-way doors
+A one-way door is an action that can't be taken back: a charge or payout, a message that reaches a
+person, data deleted or overwritten, a write to someone else's system, something made public. A
+two-way door can be undone: a local edit, a branch, a flag, a soft delete.
+- **Name them.** Every spec lists the one-way doors its change adds or alters. Adding or altering
+  one makes the change tier 3.
+- **Make it two-way where you can:** a soft delete, a send delay that can be cancelled, a flag that
+  starts off, an idempotency key, a backup taken first. Fewer one-way doors beats more checks.
+- **Checking never opens one.** Tests, reviewers, the fixer and demos use a fake, the provider's
+  test mode or a dry run. No agent works against real customers' data, a live payment key or a
+  real list of recipients.
+- **The first real run is the owner's,** written as numbered owner steps with the smallest reach
+  first: one internal recipient, one small amount, one row.
+- **Your own one-way actions too.** A force push, a deploy, deleting a branch or a database,
+  sending anything to anyone: ask first, each time, saying what it will reach.
+
 ## Security
 - Flag security risks as you notice them: what an attacker would need, whether it's exposed today
   (check, don't guess), and what would fix it. Explain any jargon.

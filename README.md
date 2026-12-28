@@ -346,6 +346,7 @@ harness that installs its own safety rule could install a weaker one.
 | `packs/languages/` | Checks, linters, dependency safety and classic traps per language. |
 | `packs/platforms/` | The approval lock and weekly vulnerability alerts on GitHub, GitLab and Azure Repos. |
 | `packs/tools/` | Optional tools a project can choose, set up safely (a code index). |
+| `packs/ui/` | The catalog of outside UI kits, tools and skills, and the script that lists entries due a recheck. |
 | `templates/` | Starting points for agents, commands, hooks, scripts and system cards. |
 | `CHANGELOG.md` | What changed in each version, so an upgrade can say what's new. |
 | `CONTRIBUTING.md` | How to send a finding or a change. |

@@ -19,6 +19,10 @@ System reviewers check each touched system card separately. You check the whole 
   clever syntax; unknown is explicit).
 - **Correctness:** real bugs and edge cases, traced through the code rather than guessed.
 - **Tests:** do they cover what changed?
+- **One-way doors:** does the diff do anything that can't be taken back (a charge, a message to a
+  person, a delete or overwrite, a write to an outside system, a publish) that the spec doesn't
+  list? For each one listed: is it built the way the spec says, and can a test, a retry or a
+  second run open it?
 
 Report only real problems, most serious first, as a numbered list a fixer can take one at a time:
 

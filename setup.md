@@ -148,6 +148,10 @@ that says nothing specific to this project should be cut or rewritten.
     each entry in the browser where the app opens in one. A large app is mapped an area at a time:
     start with the areas the owner works on most, and list the rest in the README as "not mapped".
     `AGENTS.md` keeps one line: read the area's file before using a screen or chasing a report.
+  - **The theme's values, written down:** if no file names the project's colours, type scale,
+    spacing scale, radii and motion times (a theme file, or a `DESIGN.md`), write one from what the
+    screens use now, and point to it from the Screens section. With no screens yet, leave it until
+    the owner approves the first mockup, then write it from that.
   - **In `AGENTS.md`, a Screens section:** the UI kit and where shared components live; how to see a
     screen (the exact command and URL, or "no way yet"); the test account and sample data a walk
     signs in with, never a real one; that new screens and mockups follow

@@ -33,6 +33,11 @@ Judge the change only as it shows on screen:
   asks for. Say which of them you saw and which you didn't.
 - **Access:** controls a screen reader can't name, fields without a tied label, a control that acts
   like a standard one but doesn't say its role or state.
+- **Access, from WCAG 2.2:** a sticky header, banner or overlay that can cover the control that has
+  keyboard focus (2.4.11); a pointer target smaller than 24 by 24 CSS pixels with no spacing to make
+  up for it (2.5.8); an action that needs dragging, with no click or keyboard way to do it (2.5.7);
+  a sign-in field that blocks paste or a password manager (3.3.8); content that moves or rotates by
+  itself for more than five seconds with no way to pause it (2.2.2).
 - **Built-ins:** a modal, menu, popover or tooltip built by hand (`document` or `window` listeners,
   a hand-written focus trap, a portal to escape stacking, ARIA roles on plain elements) where the
   browser's `<dialog>` or Popover API would do, with no comment saying why.

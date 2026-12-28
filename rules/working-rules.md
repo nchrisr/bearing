@@ -14,6 +14,12 @@ Copied into a project's `AGENTS.md` at setup, adapted to its words.
 - **Check before you state.** Before telling the owner a fact about data, a pull request, a branch or
   a deploy, check it with a read: a query, `gh pr view`, `git log`. Facts from a summary or an
   earlier turn are leads, not answers.
+- **Retry a lookup once, then say so.** A search of docs, a catalog or the code that comes back
+  empty or off-topic gets one narrower retry. After that, say nothing verified was found, and don't
+  write the unverified answer into a file.
+- **Say when you fell back.** When a lookup or a tool finds nothing and you carry on with a default
+  or a guess, say so in the same message, next to the result. A default that looks like an answer
+  is worse than no answer.
 
 ## Several sessions at once (an event loop, not interrupts)
 - **The inbox is the session list.** A session that needs the owner ends its turn with its question;
@@ -55,6 +61,9 @@ Copied into a project's `AGENTS.md` at setup, adapted to its words.
 - **Use it before you demo.** A screenshot shows how a screen looks, not whether it works. Where
   the app opens in a browser, do each flow you changed yourself, start to finish, before showing
   it: click it, don't read it.
+- **Say where a design choice came from.** In the demo message, one line for each colour, font,
+  spacing value and layout pattern a new screen or mockup introduces: the theme token, the approved
+  screen, the owner's reference or the kit it came from, or "my pick".
 - After restarting a server, prove it restarted before asking for a retest.
 - Never run git commands that move or discard uncommitted work without saying so first.
 - When a change needs someone else to act, end with numbered steps: exact commands and buttons,

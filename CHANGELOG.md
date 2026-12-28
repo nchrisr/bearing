@@ -10,6 +10,18 @@ Each upgrade reads the entries after the version a project was set up from.
 - Rust projects: take the new `packs/languages/rust.md`. No existing tests need to move.
 - Nothing new runs on its own: no hook, allowlist or dependency changes.
 
+## 0.9.48 — 2026-12-28
+- **Repetitive or empty code is a decision.** In `/spec`, code a design needs written out by hand
+  that repeats or does nothing (the same block several times, empty implementations) now gets
+  weighed under Decisions against the language's built-in shortcut, a well-known library and a
+  simpler design, with the cost of each. The `spec-critic` checks for it, and reports it only
+  when one of those would do the same job.
+- **Rust pack: common traits on a generic type.** An order to try: `derive`; if it puts the wrong
+  requirement on the type parameter, whether the type needs that parameter at all; then the
+  `derive-where` crate, after the stranger check; by hand last.
+- Projects: take the new `.claude/commands/spec.md` and `spec-critic`. Rust projects take the
+  pack's new section. Existing specs and code aren't revisited.
+
 ## 0.9.47 — 2026-12-27
 - **A feature map: how to get to everything in the app.** An agent that can open the app still
   doesn't know where anything is. `docs/features/` now holds one file per area, written from the

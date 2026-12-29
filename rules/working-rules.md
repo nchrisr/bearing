@@ -50,11 +50,12 @@ Copied into a project's `AGENTS.md` at setup, adapted to its words.
   create and delete it, checking the delete worked. They isolate or reset any rate limiter they
   hit. The suite passes twice in a row on the same database.
 - **Look before you demo.** Before showing the owner a screen or mockup, take screenshots of every
-  screen you changed, at desktop and phone width, and put each beside the nearest screen the owner
-  already approved (`docs/design/standard.md`, "Approved screens"). List the differences in look and
-  layout. Anything not asked for is fixed, or named in the demo message. A redesign keeps a screen's
-  layout pattern unless the owner asked to change it: a changed pattern is a question, not a
-  surprise. Removing shared chrome (a header, a menu): say where each of its controls went.
+  screen you changed, at desktop, large monitor and phone width (1280, 1920 and 390 pixels), and
+  put each beside the nearest screen the owner already approved (`docs/design/standard.md`,
+  "Approved screens"). List the differences in look and layout. Anything not asked for is fixed, or
+  named in the demo message. A redesign keeps a screen's layout pattern unless the owner asked to
+  change it: a changed pattern is a question, not a surprise. Removing shared chrome (a header, a
+  menu): say where each of its controls went.
 - **A report starts at the feature map.** Given "the sidebar is slow", a screenshot or a question
   mark, find the area in `docs/features/` first: what it is, how to get there, which files. Then
   open it and see the problem yourself before reading the code.

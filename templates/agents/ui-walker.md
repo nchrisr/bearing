@@ -32,9 +32,10 @@ the code for a way in while the map has one.
 
 For each flow in the spec, do the steps as a person would, finding each control by its role and
 visible name (the way a screen reader would), not by a class or test id. A control you can't find
-that way is a finding in itself. After each step, save a screenshot at desktop and phone width
-(1280 and 390 pixels), named by flow, step and width. At the end, check the outcome the spec states
-is what the screen shows, and that it is still there after a reload when it should be.
+that way is a finding in itself. After each step, save a screenshot at desktop, large monitor and
+phone width (1280, 1920 and 390 pixels), named by flow, step and width. At the end, check the
+outcome the spec states is what the screen shows, and that it is still there after a reload when it
+should be.
 
 ## Then try to break it
 

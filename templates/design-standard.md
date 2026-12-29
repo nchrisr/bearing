@@ -66,8 +66,11 @@ minimal.
     fix it.
 16. **No leftover scaffolding.** No placeholder text, default framework styling, or unstyled native
     controls next to styled ones.
-17. **Uses a wide screen.** At desktop width, content doesn't sit in a narrow column on one side
-    with empty space beside it, unless the approved screens do the same.
+17. **Uses a wide screen.** At desktop width and on a large monitor (1920 pixels), the page doesn't
+    stop growing and leave large areas empty: a narrow column on one side, wide margins either side
+    of the content, a card half empty beside its text. Keep the limit on the length of a line of
+    text, and use the room it leaves (a side column, say). Empty space is fine where the approved
+    screens have it or the spec asks for it.
 18. **Belongs with the approved screens.** A changed screen looks like it comes from the same app
     as the approved screens below: the same style, header, spacing and layout patterns. A redesign
     keeps a screen's layout pattern (a card grid stays a grid) unless the owner asked to change it.

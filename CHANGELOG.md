@@ -2,6 +2,22 @@
 
 Each upgrade reads the entries after the version a project was set up from.
 
+## 0.9.55 — 2026-12-28
+One finding from one project: every page stopped growing at 1280 pixels, so on a 1920 monitor the
+content sat between wide empty margins, and the owner found it, not the review. Not yet measured.
+- **Screenshots at 1920 as well.** The UI review and the walkthrough took screenshots at 1280 and
+  390 pixels only, and a page that stops at 1280 looks full at 1280. `/review-loop`, the `ui-walker`
+  and "Look before you demo" now take them at 1280, 1920 and 390.
+- **Rule 17 covers too much room.** It named only a narrow column on one side. It now also names
+  wide margins either side of the content and a card half empty beside its text, at desktop width
+  and at 1920. A limit on line length stays; the room it leaves is used. Empty space the approved
+  screens have, or the spec asks for, is fine.
+- **The `ui-reviewer` looks at each 1920 screenshot** for large empty areas, and says so when it
+  was given none.
+- Projects: replace rule 17 in `docs/design/standard.md` with the new wording, and take the new
+  `/review-loop`, `ui-walker`, `ui-reviewer` and working rule. Reviews of screens take one more
+  screenshot per screen and state.
+
 ## 0.9.54 — 2026-12-28
 - **A finding is now one file with a fixed header.** `finding.md` gives each finding a header the
   harness repo can sort by: `rule`, `scope` (`all`, a language, `ui`, a platform or tool), `kind`

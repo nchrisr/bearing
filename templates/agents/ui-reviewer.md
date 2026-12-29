@@ -24,6 +24,11 @@ Judge the change only as it shows on screen:
   Ask "does this look like it belongs with these?" as well as "does it follow the standard?". A
   different style, header or spacing, a changed layout pattern (a grid turned into a list), or
   content stuck to one side of a wide screen is a finding under rule 17 or 18.
+- **Large monitor:** a 1280 screenshot can't show a page that stops growing at 1280. In each 1920
+  screenshot, look for large areas left empty: wide margins either side of a page that stopped
+  growing, or a card half empty beside text held to a readable line. Each is a finding under rule
+  17, unless the approved screens do the same or the spec asks for the space. Told there is no 1920
+  screenshot, say so: you couldn't rule it out.
 - **Lost controls:** if the change removes or replaces shared chrome (a header, a menu, a sidebar),
   list every control that lived in it and where each one is now. A control with no new home is a
   finding.
@@ -53,7 +58,7 @@ Judge the change only as it shows on screen:
   and its section's heading, a label and its value. Where two neighbours are filled from data, check
   in the code whether they can hold the same value. Each one is a finding, unless the spec asks for
   it.
-- **Cut-off text:** in each screenshot, at both widths, look for text clipped by its container,
+- **Cut-off text:** in each screenshot, at every width, look for text clipped by its container,
   hidden under another element, run off the edge of the screen, or ending in an ellipsis (rule 22).
   In the code of the changed screens, find what limits text (a fixed width or height, hidden
   overflow, no wrapping, a line clamp) and say what the longest real content would show there. If

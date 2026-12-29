@@ -42,9 +42,9 @@ Don't explain what you built or why, don't filter the findings, and don't add yo
      and the blast-radius output;
    - if the change shows on screen (a screen, a shared component, styles or theme) and the project
      has `docs/design/standard.md`: first take screenshots yourself, the way `AGENTS.md` says to see
-     a screen and the feature map (`docs/features/`) says to reach it, of each screen the change touches, in the states the spec names, at desktop and phone
-     width (1280 and 390 pixels), saved outside the repo. Take the approved screens the standard
-     lists the same way, at both widths. Then start the `ui-reviewer` subagent with only: the branch
+     a screen and the feature map (`docs/features/`) says to reach it, of each screen the change touches, in the states the spec names, at desktop, large
+     monitor and phone width (1280, 1920 and 390 pixels), saved outside the repo. Take the approved screens the standard
+     lists the same way, at all three widths. Then start the `ui-reviewer` subagent with only: the branch
      and base, the set-aside paths, the spec path and the screenshot paths, each named by screen,
      state and width, the approved ones marked as such. If `AGENTS.md` gives no way to see a screen,
      tell it there are no screenshots.
